@@ -1,9 +1,9 @@
 # Shared data model: Jollibye
 
 Created: 2026-11-21T15:17:42+08:00
-Updated: 2026-11-21T15:34:27+08:00
-Revision: 3
-Status: Draft
+Updated: 2026-11-21T17:04:09+08:00
+Revision: 4
+Status: Approved
 
 ## Entities and ownership
 
@@ -15,7 +15,7 @@ Status: Draft
 | name | text | For example "Premium Hillside". |
 | basePrice | number | Price of a plain plot in this section. |
 
-A section owns its rows, and each row holds its plots as a linked list in physical order.
+A section owns its rows, and each row holds its plots in a `java.util.LinkedList` in physical order.
 
 ### Plot
 
@@ -25,7 +25,7 @@ A section owns its rows, and each row holds its plots as a linked list in physic
 | sectionId | text | The owning section. |
 | row | whole number | Row within the section. |
 | position | whole number | Position within the row. |
-| status | choice | Available, Reserved, or Occupied. |
+| status | choice | Available, Reserved, or Occupied; saved with the plot. |
 
 ### Booking
 
@@ -65,12 +65,16 @@ Each section has its own first-in, first-out waitlist queue.
 
 | Field | Type | Notes |
 | --- | --- | --- |
+| id | text | For example `A-0123`; unique and generated. |
 | action | choice | Add, Update, Delete, Approve, Cancel, and similar. |
 | description | text | Human-readable summary. |
 | timestamp | date and time | When it happened. |
-| undo data | internal | Enough to reverse the action. |
+| recordType | choice | Booking, Plot, or Waitlist entry. |
+| before | internal | The affected record before the action; empty for an add. |
+| after | internal | The affected record after the action; empty for a delete. |
 
-Activity entries are kept in a stack, newest on top.
+Activity entries are kept in a stack, newest on top, and are saved so they survive restarts.
+Undo is allowed only while the record still matches `after`, and then restores `before`.
 
 ### Staff account
 
@@ -87,19 +91,23 @@ Headstone materials and add-ons are fixed lists with names and prices, defined b
 - Staff can add, update, delete, approve, and cancel bookings and edit plots.
 - Validation follows `CONSTRAINTS.md`.
 - A plot can have at most one active booking.
+- Booking actions keep plot status in step: a new booking sets Reserved, marking it Occupied sets Occupied, and cancelling or deleting sets Available.
+- Staff may edit plot status directly, except that a plot with an active booking cannot be set to Available.
 
 ## Storage and recovery
 
 - Each entity type is saved in its own plain-text file, one record per line, with fields separated by `|`.
-- Proposed files: `sections.txt`, `plots.txt`, `bookings.txt`, `waitlist.txt`, and `activity.txt`.
+- Files: `sections.txt`, `plots.txt`, `bookings.txt`, `waitlist.txt`, and `activity.txt`.
+- All records, including the activity log and undo history, persist across restarts; nothing resets on start.
+- The pending-approval queue is rebuilt on start from Pending bookings in `createdAt` order.
+- The storage rules in `ARCHITECTURE.md` define file format, atomic saving, and load checks.
 - Files are read into Java data structures on startup and written back after every change and on exit.
-- Missing files fall back to seeded sample data.
+- Missing files fall back to seeded sample data, and existing files are never replaced by seed data.
 - Malformed lines are skipped and reported without stopping the load.
 
 ## Open questions and approval
 
 Open:
-- Whether the activity log and undo history should persist between runs or reset on each start; resetting is proposed so undo cannot act on stale data.
 - Final headstone and add-on lists and prices.
 
-Approval: not yet approved.
+Approval: Len approved revision 4 in chat on 2026-11-21T17:11:32+08:00.

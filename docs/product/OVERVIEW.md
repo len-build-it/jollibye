@@ -1,9 +1,9 @@
 # Product overview: Jollibye
 
 Created: 2026-11-21T15:17:42+08:00
-Updated: 2026-11-21T15:34:27+08:00
-Revision: 4
-Status: Draft
+Updated: 2026-11-21T16:48:32+08:00
+Revision: 5
+Status: Approved
 
 ## Purpose and users
 
@@ -125,7 +125,6 @@ Open:
 - Whether the instructor is comfortable with a parody of a real brand.
 - Which two sorting algorithms to implement; merge sort and insertion sort are proposed.
 - The secret staff trigger; clicking the logo five times or pressing `Ctrl+Shift+A` is proposed.
-- Whether the instructor accepts local text-file saving; Len should confirm with the instructor.
 - Team task assignments are tracked outside these documents.
 
-Approval: not yet approved.
+Approval: Len approved revision 5 in chat on 2026-11-21T17:11:32+08:00.
