@@ -272,7 +272,7 @@ Checkpoint message: `feat: add in-memory state and text-file persistence`
 ## Phase 5: Feature services
 
 Requirements: FEAT-002, FEAT-004 to FEAT-009 service logic, REQ-030 to REQ-040.
-State: Approved, not started
+State: Complete
 
 - REQ-030: `BookingService.placeOrder` validates, computes the total, creates a Pending booking, sets the plot Reserved, adds it to the pending queue, pushes an activity entry, saves, and returns the booking.
 - REQ-031: `BookingService.placeFamilyDeal` checks D-10, then places one booking per plot sharing the lead's `bundleId`, and returns the `FamilyBundle`.
@@ -289,19 +289,19 @@ State: Approved, not started
 
 ### Tasks
 
-- [ ] Write the services in their feature packages from ARCHITECTURE r5, each taking `CemeteryState`, `DataStore`, and `Clock`.
-- [ ] Choose the demo credentials (D-19) and tell Len in chat.
-- [ ] Write one check class per service, using `InMemoryDataStore` and a fixed `Clock`, covering each REQ above, including undo of add, update, delete, approve, cancel, and waitlist join, and undo refused after a later change.
-- [ ] Write a restart check: act, save, reload into a new state, then undo still works.
+- [x] Write the services in their feature packages from ARCHITECTURE r5, each taking `CemeteryState`, `DataStore`, and `Clock`.
+- [x] Choose the demo credentials (D-19) and tell Len in chat.
+- [x] Write one check class per service, using `InMemoryDataStore` and a fixed `Clock`, covering each REQ above, including undo of add, update, delete, approve, cancel, and waitlist join, and undo refused after a later change.
+- [x] Write a restart check: act, save, reload into a new state, then undo still works.
 
 ### Verification
 
-- [ ] `.\scripts\check.ps1` passes and exits 0.
-- [ ] Results go in `docs/evidence/PHASE-05.md`.
+- [x] `.\scripts\check.ps1` passes and exits 0.
+- [x] Results go in `docs/evidence/PHASE-05.md`.
 
 ### Review and checkpoint
 
-- [ ] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
+- [x] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
 
 Checkpoint message: `feat: add booking, approval, records, waitlist, activity, analytics, and auth services`
 

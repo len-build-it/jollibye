@@ -1,8 +1,8 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-11-25T10:41:35+08:00
-State: In progress - phase 4 complete, starting phase 5
+Updated: 2026-11-25T10:48:00+08:00
+State: In progress - phase 5 complete, starting phase 6
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
 
@@ -70,8 +70,8 @@ The untracked `.idea/` folder is Len's IntelliJ setup; phase 1 reconciles it and
 | 1 Project skeleton and checks | Complete | `chore: set up JavaFX project skeleton and check runner` (`cb5b962`) |
 | 2 Search and sort algorithms | Complete | `feat: add hand-written search and sort algorithms` (`823ba49`) |
 | 3 Domain model and validation | Complete | `feat: add domain model, catalog, validation, and family bundle recursion` (`77d2294`) |
-| 4 State and persistence | Complete | `feat: add in-memory state and text-file persistence` |
-| 5 Feature services | Not started | - |
+| 4 State and persistence | Complete | `feat: add in-memory state and text-file persistence` (`6f67668`) |
+| 5 Feature services | Complete | `feat: add booking, approval, records, waitlist, activity, analytics, and auth services` |
 | 6 UI foundation and staff access | Not started | - |
 | 7 Kiosk ordering | Not started | - |
 | 8 Staff back office | Not started | - |
@@ -84,6 +84,7 @@ The untracked `.idea/` folder is Len's IntelliJ setup; phase 1 reconciles it and
 - Phase 2 (`docs/evidence/PHASE-02.md`): `.\scripts\check.ps1` passed `ArchitectureChecks` and `AlgorithmChecks` (2 passed, 0 failed, zero warnings).
 - Phase 3 (`docs/evidence/PHASE-03.md`): `.\scripts\check.ps1` passed 5 checks including `DomainChecks`, `ValidatorChecks`, and `FamilyBundleChecks` (0 failed, zero warnings).
 - Phase 4 (`docs/evidence/PHASE-04.md`): `.\scripts\check.ps1` passed 6 checks including `PersistenceChecks` (0 failed, zero warnings).
+- Phase 5 (`docs/evidence/PHASE-05.md`): `.\scripts\check.ps1` passed 14 checks covering all feature services and close-and-reopen undo persistence (`RestartChecks`) (0 failed, zero warnings).
 The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 500 (Bye-Bee) and 1280 by 420 (logo) and checked by eye.
 
 ## Pending Len checks
@@ -103,4 +104,4 @@ Do not reset a count on a new session or silently reinterpret a failed check as 
 
 ## Next action
 
-Execute phase 5 (feature services) and continue through phase 10.
+Execute phase 6 (UI foundation, kiosk shell, and staff access) and continue through phase 10.

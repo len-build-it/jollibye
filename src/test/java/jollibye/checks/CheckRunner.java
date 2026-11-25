@@ -15,6 +15,14 @@ public final class CheckRunner {
         checks.add(new ValidatorChecks());
         checks.add(new FamilyBundleChecks());
         checks.add(new PersistenceChecks());
+        checks.add(new BookingServiceChecks());
+        checks.add(new ApprovalServiceChecks());
+        checks.add(new RecordsServiceChecks());
+        checks.add(new WaitlistServiceChecks());
+        checks.add(new ActivityServiceChecks());
+        checks.add(new AnalyticsServiceChecks());
+        checks.add(new AuthServiceChecks());
+        checks.add(new RestartChecks());
 
         int passed = 0;
         int failed = 0;
