@@ -1,7 +1,6 @@
 package jollibye.ui.staff;
 
 import javafx.application.Platform;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -18,20 +17,17 @@ import jollibye.ui.common.UiControls;
 
 import java.util.EnumMap;
 import java.util.Map;
-import java.util.function.Function;
 
 /**
  * S14: Staff back-office shell with left navigation menu, Logout, and confirmed Exit System (REQ-055).
  */
 public final class StaffShell {
     private final Navigator nav;
-    private final Function<StaffSection, Node> contentBuilder;
     private final BorderPane root = new BorderPane();
     private final Map<StaffSection, Button> navButtons = new EnumMap<>(StaffSection.class);
 
-    public StaffShell(Navigator nav, Function<StaffSection, Node> contentBuilder) {
+    public StaffShell(Navigator nav) {
         this.nav = nav;
-        this.contentBuilder = contentBuilder;
         root.getStyleClass().add("staff");
         root.setLeft(buildSideMenu());
     }
@@ -50,8 +46,20 @@ public final class StaffShell {
             }
         }
         refreshPendingBadge();
-        Node content = contentBuilder.apply(section);
+        Node content = switch (section) {
+            case DASHBOARD -> DashboardView.build(nav);
+            case BOOKINGS -> BookingsView.build(nav, this, this::showSubView);
+            case PLOTS -> PlotsView.build(nav);
+            case PENDING -> PendingApprovalsView.build(nav, this);
+            case WAITLISTS -> WaitlistsView.build(nav, this, this::showSubView);
+            case ACTIVITY -> ActivityLogView.build(nav, this);
+        };
         root.setCenter(content);
+    }
+
+    public void showSubView(Node node) {
+        refreshPendingBadge();
+        root.setCenter(node);
     }
 
     public void refreshPendingBadge() {
@@ -115,15 +123,5 @@ public final class StaffShell {
             }
             Platform.exit();
         }
-    }
-
-    public static Node placeholderSection(StaffSection section) {
-        Label heading = new Label(section.label());
-        heading.getStyleClass().add("h2");
-        Label note = new Label("Staff module ready for phase 8 screen implementation.");
-        note.getStyleClass().addAll("body", "muted");
-        VBox box = new VBox(16, heading, note);
-        box.setPadding(new Insets(36));
-        return box;
     }
 }

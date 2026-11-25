@@ -369,7 +369,7 @@ Checkpoint message: `feat: add kiosk ordering, waitlist, and family meal deal sc
 ## Phase 8: Staff back office
 
 Requirements: FEAT-005 (staff side), FEAT-007, FEAT-008, FEAT-009, screens S13, S15 to S21, S25, S26, REQ-070 to REQ-075.
-State: Approved, not started
+State: Complete
 
 - REQ-070: The dashboard shows the analytics from REQ-039 with built-in pie, bar, and line charts labeled per D-18.
 - REQ-071: Bookings records show a `TableView` with header sorting turned off, a search bar, a sort control (field, direction, algorithm), a find-by-ID box using binary search, and Add, View, Update, Delete, and Clear Fields; the table shows a copy of the results.
@@ -380,19 +380,19 @@ State: Approved, not started
 
 ### Tasks
 
-- [ ] Build S13, S15 to S21 as small components; reuse the booking form between Add and Update.
-- [ ] Show the algorithm used and the time taken in the status line after each sort and search, to support the presentation.
+- [x] Build S13, S15 to S21 as small components; reuse the booking form between Add and Update.
+- [x] Show the algorithm used and the time taken in the status line after each sort and search, to support the presentation.
 
 ### Verification
 
-- [ ] `.\scripts\check.ps1` passes and exits 0.
-- [ ] `.\scripts\smoke.ps1` exits 0.
+- [x] `.\scripts\check.ps1` passes and exits 0.
+- [x] `.\scripts\smoke.ps1` exits 0.
 - [ ] Pending Len: Add, View, Update, Delete (confirm), Search, Sort with both algorithms both directions, find by ID, approve next, cancel next, offer a freed plot, undo, undo refused, and field validation states; screenshot each screen.
-- [ ] Results go in `docs/evidence/PHASE-08.md`.
+- [x] Results go in `docs/evidence/PHASE-08.md`.
 
 ### Review and checkpoint
 
-- [ ] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
+- [x] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
 
 Checkpoint message: `feat: add staff dashboard, records, queues, and activity log`
 

@@ -76,7 +76,7 @@ public class App extends Application {
                 () -> StaffLoginScreen.build(navigator),
                 key -> {
                     StaffSection section = StaffSection.valueOf(key);
-                    StaffShell shell = new StaffShell(navigator, StaffShell::placeholderSection);
+                    StaffShell shell = new StaffShell(navigator);
                     navigator.showRoot(() -> shell.view(section));
                 },
                 () -> PlotMenuScreen.build(navigator),
