@@ -239,7 +239,7 @@ Checkpoint message: `feat: add domain model, catalog, validation, and family bun
 ## Phase 4: In-memory state and text-file persistence
 
 Requirements: FEAT-010, REQ-020 to REQ-027.
-State: Approved, not started
+State: Complete
 
 - REQ-020: `CemeteryState` holds `ArrayList`s of sections, plots, bookings, and waitlist entries; one `LinkedList<Plot>` per row; one `Queue<WaitlistEntry>` per section; the pending `Queue<Booking>`; and the activity `Deque<ActivityEntry>` used only as a stack.
 - REQ-021: Each of the five files starts with a format line such as `#jollibye-bookings v1` and stores one record per line with `|` separators and money in centavos.
@@ -252,20 +252,20 @@ State: Approved, not started
 
 ### Tasks
 
-- [ ] Write `jollibye.store.CemeteryState`, `DataStore`, and `LoadReport`.
-- [ ] Write `jollibye.persistence.TextFileDataStore` and one codec per record type: `SectionCodec`, `PlotCodec`, `BookingCodec`, `WaitlistCodec`, `ActivityCodec`.
-- [ ] Write `SeedData`: the five sections from D-05, all 176 plots, Sunrise Lawn fully Reserved or Occupied, about 20 bookings across statuses including `B-0042` Ana Dela Cruz on `HILL-R2-07`, 3 Pending bookings, 2 waitlist entries for `SUNR`, and an empty activity log; all names and numbers fictional.
-- [ ] Write `InMemoryDataStore` in `src/test/java` for service checks.
-- [ ] Write `PersistenceChecks`: save then reload every file and compare, a malformed line, a missing file, an orphaned booking, and the plot mismatch report, using a temporary folder.
+- [x] Write `jollibye.store.CemeteryState`, `DataStore`, and `LoadReport`.
+- [x] Write `jollibye.persistence.TextFileDataStore` and one codec per record type: `SectionCodec`, `PlotCodec`, `BookingCodec`, `WaitlistCodec`, `ActivityCodec`.
+- [x] Write `SeedData`: the five sections from D-05, all 176 plots, Sunrise Lawn fully Reserved or Occupied, about 20 bookings across statuses including `B-0042` Ana Dela Cruz on `HILL-R2-07`, 3 Pending bookings, 2 waitlist entries for `SUNR`, and an empty activity log; all names and numbers fictional.
+- [x] Write `InMemoryDataStore` in `src/test/java` for service checks.
+- [x] Write `PersistenceChecks`: save then reload every file and compare, a malformed line, a missing file, an orphaned booking, and the plot mismatch report, using a temporary folder.
 
 ### Verification
 
-- [ ] `.\scripts\check.ps1` passes and exits 0.
-- [ ] Results go in `docs/evidence/PHASE-04.md`.
+- [x] `.\scripts\check.ps1` passes and exits 0.
+- [x] Results go in `docs/evidence/PHASE-04.md`.
 
 ### Review and checkpoint
 
-- [ ] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
+- [x] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
 
 Checkpoint message: `feat: add in-memory state and text-file persistence`
 

@@ -14,6 +14,7 @@ public final class CheckRunner {
         checks.add(new DomainChecks());
         checks.add(new ValidatorChecks());
         checks.add(new FamilyBundleChecks());
+        checks.add(new PersistenceChecks());
 
         int passed = 0;
         int failed = 0;
