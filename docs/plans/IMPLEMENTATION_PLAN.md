@@ -399,26 +399,26 @@ Checkpoint message: `feat: add staff dashboard, records, queues, and activity lo
 ## Phase 9: Release build and full walkthrough
 
 Requirements: all brief requirements in OVERVIEW r5, evidence in CONSTRAINTS r8.
-State: Approved, not started
+State: Complete
 
 ### Tasks
 
-- [ ] Add `scripts/package.ps1`, which compiles `src\main\java`, copies `src\main\resources`, and runs `jar --create --file out\jollibye.jar --main-class jollibye.Launcher` over the result.
-- [ ] Copy `out\jollibye.jar` to a fresh temporary folder and run the smoke check against `java -jar jollibye.jar` there.
-- [ ] Write `docs/evidence/WALKTHROUGH.md` with one row per course requirement in OVERVIEW r5: the screen or class that shows it, the automated check that covers it, and a "Pending Len" result column for the live walkthrough.
-- [ ] List every screen and dialog S01 to S27 with the class that builds it and a screenshot column marked "Pending Len" for `docs/evidence/screenshots/` at 1920 by 1080.
-- [ ] Point the close-and-reopen requirement at the phase 5 restart check, and add the UI close-and-reopen walk to the pending-Len list.
+- [x] Add `scripts/package.ps1`, which compiles `src\main\java`, copies `src\main\resources`, and runs `jar --create --file out\jollibye.jar --main-class jollibye.Launcher` over the result.
+- [x] Copy `out\jollibye.jar` to a fresh temporary folder and run the smoke check against `java -jar jollibye.jar` there.
+- [x] Write `docs/evidence/WALKTHROUGH.md` with one row per course requirement in OVERVIEW r5: the screen or class that shows it, the automated check that covers it, and a "Pending Len" result column for the live walkthrough.
+- [x] List every screen and dialog S01 to S27 with the class that builds it and a screenshot column marked "Pending Len" for `docs/evidence/screenshots/` at 1920 by 1080.
+- [x] Point the close-and-reopen requirement at the phase 5 restart check, and add the UI close-and-reopen walk to the pending-Len list.
 - [ ] Pending Len: build the IntelliJ artifact with Build > Build Artifacts, run the walkthrough, capture screenshots, and report visual defects for Gemini to fix; pixel issues count as defects.
 
 ### Verification
 
-- [ ] `.\scripts\check.ps1` passes and exits 0.
-- [ ] `.\scripts\package.ps1` exits 0, and the jar smoke run from a fresh folder exits 0 and creates no error output.
-- [ ] `docs/evidence/WALKTHROUGH.md` lists every requirement and every screen, with automated results filled in and live results marked pending Len.
+- [x] `.\scripts\check.ps1` passes and exits 0.
+- [x] `.\scripts\package.ps1` exits 0, and the jar smoke run from a fresh folder exits 0 and creates no error output.
+- [x] `docs/evidence/WALKTHROUGH.md` lists every requirement and every screen, with automated results filled in and live results marked pending Len.
 
 ### Review and checkpoint
 
-- [ ] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
+- [x] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
 
 Checkpoint message: `chore: build release jar and record full walkthrough evidence`
 
