@@ -9,6 +9,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import jollibye.domain.ActivityEntry;
 import jollibye.domain.ValidationException;
@@ -38,10 +39,11 @@ public final class ActivityLogView {
         List<ActivityEntry> entries = nav.services().activity().entriesNewestFirst();
         ActivityEntry top = nav.services().activity().peekLast();
 
-        Label topSummary = new Label(top == null
+        Label topSummary = UiControls.wrapLabel(top == null
                 ? "Stack is empty - nothing to undo."
-                : "Top of stack: " + top.id() + " [" + top.action().displayName() + "] - " + top.description());
+                : "Top of stack: " + top.id() + " [" + top.action().displayName() + "] - " + top.description(), "body");
         topSummary.setStyle("-fx-font-weight: bold;");
+        HBox.setHgrow(topSummary, Priority.ALWAYS);
 
         Button undoBtn = UiControls.primaryButton("Undo Last Action", () -> {
             try {
@@ -55,8 +57,9 @@ public final class ActivityLogView {
             }
         });
         undoBtn.setDisable(top == null);
+        undoBtn.setMinWidth(Region.USE_PREF_SIZE);
 
-        HBox topBar = new HBox(16, topSummary, UiControls.spacer(), undoBtn);
+        HBox topBar = new HBox(16, topSummary, undoBtn);
         topBar.setAlignment(Pos.CENTER_LEFT);
         VBox topCard = UiControls.staffCard(topBar);
 

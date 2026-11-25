@@ -2,12 +2,16 @@ package jollibye.ui.kiosk;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import jollibye.domain.AddOn;
 import jollibye.domain.Booking;
@@ -17,12 +21,13 @@ import jollibye.domain.ValidationException;
 import jollibye.store.PersistenceException;
 import jollibye.ui.common.Copy;
 import jollibye.ui.common.Navigator;
+import jollibye.ui.common.ProductCatalogUi;
 import jollibye.ui.common.UiControls;
 
 import java.util.stream.Collectors;
 
 /**
- * S08: Order Confirmation review screen before saving the booking (REQ-063).
+ * S08: Order Confirmation review screen showing visual product thumbnails and full non-truncated details (REQ-063).
  */
 public final class OrderConfirmScreen {
     private OrderConfirmScreen() {
@@ -31,18 +36,42 @@ public final class OrderConfirmScreen {
     public static Parent build(Navigator nav, OrderDraft draft) {
         BorderPane root = new BorderPane();
         root.getStyleClass().add("kiosk");
-        root.setTop(UiControls.kioskTopBar("Review Your Order", nav::back, nav::goHome, nav::recordLogoClick));
+
+        VBox topArea = new VBox(
+                UiControls.kioskTopBar("Review Your Order", nav::back, nav::goHome, nav::recordLogoClick),
+                draft.isFamilyDeal()
+                        ? UiControls.stepperBar(3, "Pick Plots & Combo", "Family Details", "Review")
+                        : UiControls.stepperBar(5, "Choose Neighborhood", "Pick Plot", "Build Combo", "Guest Details", "Review")
+        );
+        root.setTop(topArea);
 
         Label heading = new Label(draft.isFamilyDeal() ? "Confirm Family Meal Deal" : "Confirm Plot Order");
         heading.getStyleClass().add("h2");
 
+        // Visual summary strip showing Section + Headstone thumbnails
+        FlowPane visualStrip = new FlowPane(12, 10);
+        visualStrip.getChildren().add(miniThumb(
+                ProductCatalogUi.sectionVisual(draft.section().id(), 72, 52, 8),
+                draft.section().name(),
+                draft.section().basePrice().format() + " / plot"));
+        visualStrip.getChildren().add(miniThumb(
+                ProductCatalogUi.headstoneVisual(draft.headstone(), 72, 52, 8),
+                draft.headstone().displayName(),
+                draft.headstone().price().format()));
+        for (AddOn addOn : draft.addOns()) {
+            visualStrip.getChildren().add(miniThumb(
+                    ProductCatalogUi.addOnVisual(addOn, 72, 52, 8),
+                    addOn.displayName(),
+                    "+" + addOn.price().format()));
+        }
+
         String plotIds = draft.plots().stream().map(Plot::id).collect(Collectors.joining(", "));
         String addOnText = draft.addOns().isEmpty()
                 ? "None"
-                : draft.addOns().stream().map(AddOn::displayName).collect(Collectors.joining(", "));
+                : draft.addOns().stream().map(a -> a.displayName() + " (" + a.description() + ")").collect(Collectors.joining(", "));
         String occupantText = String.join(", ", draft.occupantNames());
 
-        VBox details = new VBox(12,
+        VBox details = new VBox(10,
                 row("Section", draft.section().name() + " (" + draft.section().id() + ")"),
                 row(draft.isFamilyDeal() ? "Adjacent Plots (" + draft.plots().size() + ")" : "Plot", plotIds),
                 row("Buyer Name", draft.buyerName()),
@@ -57,25 +86,40 @@ public final class OrderConfirmScreen {
         Label totalLabel = new Label("Grand Total");
         totalLabel.getStyleClass().add("h3");
         Label totalVal = new Label(draft.totalPrice().format());
-        totalVal.getStyleClass().add("h1");
-        totalVal.setStyle("-fx-text-fill: -jb-red;");
+        totalVal.getStyleClass().addAll("h1", "price-red");
+        totalVal.setMinWidth(Region.USE_PREF_SIZE);
         HBox totalRow = new HBox(16, totalLabel, UiControls.spacer(), totalVal);
         totalRow.setAlignment(Pos.CENTER_LEFT);
 
-        Button editBtn = UiControls.secondaryButton("Edit Order", nav::back);
+        Button editBtn = UiControls.secondaryButton("<- Edit Order", nav::back);
         Button confirmBtn = UiControls.primaryButton("Confirm & Place Order", () -> placeOrder(nav, draft));
 
-        HBox actions = new HBox(20, editBtn, UiControls.spacer(), confirmBtn);
+        HBox actions = new HBox(16, editBtn, UiControls.spacer(), confirmBtn);
         actions.setAlignment(Pos.CENTER);
 
-        VBox card = UiControls.card(heading, new Separator(), details, new Separator(), totalRow, actions);
-        card.setMaxWidth(960);
+        VBox card = UiControls.card(heading, visualStrip, new Separator(), details, new Separator(), totalRow, actions);
+        card.setMaxWidth(920);
 
         VBox center = new VBox(card);
-        center.setAlignment(Pos.CENTER);
-        center.setPadding(new Insets(36));
-        root.setCenter(center);
+        center.setAlignment(Pos.TOP_CENTER);
+        center.setPadding(new Insets(22, 36, 32, 36));
+        root.setCenter(UiControls.cleanScroll(center));
         return root;
+    }
+
+    private static HBox miniThumb(Node visual, String title, String sub) {
+        Label t = new Label(title);
+        t.getStyleClass().add("small");
+        t.setStyle("-fx-font-weight: bold;");
+        Label s = new Label(sub);
+        s.getStyleClass().add("caption");
+        VBox text = new VBox(2, t, s);
+        text.setAlignment(Pos.CENTER_LEFT);
+        HBox chip = new HBox(10, visual, text);
+        chip.setAlignment(Pos.CENTER_LEFT);
+        chip.setStyle("-fx-background-color: -jb-cream; -fx-background-radius: 12px; -fx-padding: 6 12 6 6; "
+                + "-fx-border-color: -jb-line; -fx-border-radius: 12px;");
+        return chip;
     }
 
     private static void placeOrder(Navigator nav, OrderDraft draft) {
@@ -118,12 +162,12 @@ public final class OrderConfirmScreen {
 
     private static HBox row(String key, String value) {
         Label k = new Label(key);
-        k.getStyleClass().addAll("body", "muted");
-        k.setMinWidth(240);
-        Label v = new Label(value);
-        v.getStyleClass().add("body");
+        k.getStyleClass().addAll("small", "muted");
+        k.setMinWidth(180);
+        k.setPrefWidth(180);
+        Label v = UiControls.wrapLabel(value, "body");
         v.setStyle("-fx-font-weight: bold;");
-        v.setWrapText(true);
+        HBox.setHgrow(v, Priority.ALWAYS);
         HBox h = new HBox(16, k, v);
         h.setAlignment(Pos.TOP_LEFT);
         return h;

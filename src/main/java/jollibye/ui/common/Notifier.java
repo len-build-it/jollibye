@@ -112,7 +112,7 @@ public final class Notifier {
         }
 
         StackPane.setAlignment(banner, Pos.TOP_CENTER);
-        StackPane.setMargin(banner, new Insets(24, 24, 0, 24));
+        StackPane.setMargin(banner, new Insets(86, 24, 0, 24));
         return banner;
     }
 

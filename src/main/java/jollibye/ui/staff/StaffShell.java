@@ -71,14 +71,14 @@ public final class StaffShell {
     }
 
     private VBox buildSideMenu() {
-        ImageView logo = Images.view(Images.LOGO, 200);
+        ImageView logo = Images.view(Images.LOGO, 176);
         String user = nav.services().auth().isLoggedIn()
                 ? nav.services().auth().currentSession().username()
                 : "staff";
         Label staffBadge = new Label("Signed in as: " + user);
-        staffBadge.setStyle("-fx-text-fill: #F6EADB; -fx-font-size: 13px; -fx-padding: 0 0 12 4;");
+        staffBadge.setStyle("-fx-text-fill: #F6EADB; -fx-font-size: 12px; -fx-padding: 0 0 8 4;");
 
-        VBox menu = new VBox(8, logo, staffBadge);
+        VBox menu = new VBox(6, logo, staffBadge);
         menu.getStyleClass().add("side-menu");
         menu.setAlignment(Pos.TOP_LEFT);
 

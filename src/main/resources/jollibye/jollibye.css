@@ -1,12 +1,6 @@
 /*
- * Jollibye JavaFX stylesheet - design tokens and base styles.
- * Draft revision 1 from the Jollibye kiosk mockups (exploration, not approved).
- * Load once on the Scene: scene.getStylesheets().add(getClass().getResource("/jollibye/jollibye.css").toExternalForm());
- *
- * JavaFX CSS notes:
- * - Looked-up colors (-jb-*) only hold paints, so sizes, radii and shadows are written literally in each rule.
- * - "error" is a custom pseudo-class: node.pseudoClassStateChanged(PseudoClass.getPseudoClass("error"), true).
- * - Kiosk screens add the style class "kiosk" to their root; staff screens add "staff".
+ * Jollibye JavaFX stylesheet - responsive design tokens and POS styles.
+ * Tuned to fit cleanly from 1280x720 / 1366x768 (scaled laptops) up to 1920x1080.
  */
 
 /* ---------- Tokens ---------- */
@@ -14,6 +8,7 @@
     /* Brand */
     -jb-red: #C7253E;
     -jb-red-pressed: #9E1B2F;
+    -jb-red-soft: #FFF1F3;
     -jb-honey: #FFCB3D;
     -jb-honey-edge: #D99E0B;
     -jb-honey-soft: #FFE7A3;
@@ -45,142 +40,207 @@
     -jb-cancelled: #EFE7DC;
 
     -fx-font-family: "Segoe UI";
-    -fx-font-size: 16px;
+    -fx-font-size: 15px;
     -fx-text-fill: -jb-ink;
     -fx-background-color: -jb-cream;
     -fx-focus-color: -jb-sky-deep;
     -fx-faint-focus-color: #D6EEFB80;
 }
 
-.kiosk { -fx-background-color: -jb-cream; -fx-font-size: 20px; }
-.staff { -fx-background-color: -jb-staff-ground; -fx-font-size: 15px; }
+.kiosk { -fx-background-color: -jb-cream; -fx-font-size: 16px; }
+.staff { -fx-background-color: -jb-staff-ground; -fx-font-size: 14px; }
+
+/* Prevent Modena ladder() from turning labels white inside transparent ScrollPanes */
+.label { -fx-text-fill: -jb-ink; }
+.check-box { -fx-text-fill: -jb-ink; }
+.clean-scroll { -fx-background-color: transparent; -fx-padding: 0; }
+.clean-scroll > .viewport { -fx-background-color: transparent; }
+.clean-scroll > .corner { -fx-background-color: transparent; }
 
 /* ---------- Type scale ---------- */
-.h-display { -fx-font-size: 88px; -fx-font-weight: 800; -fx-text-fill: -jb-ink; }
-.h1        { -fx-font-size: 56px; -fx-font-weight: 800; -fx-text-fill: -jb-ink; }
-.h2        { -fx-font-size: 40px; -fx-font-weight: bold; -fx-text-fill: -jb-ink; }
-.h3        { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: -jb-ink; }
-.body-l    { -fx-font-size: 24px; }
-.body      { -fx-font-size: 20px; }
-.small     { -fx-font-size: 16px; }
-.caption   { -fx-font-size: 14px; -fx-text-fill: -jb-muted; }
+.h-display { -fx-font-size: 56px; -fx-font-weight: 800; -fx-text-fill: -jb-ink; }
+.h1        { -fx-font-size: 38px; -fx-font-weight: 800; -fx-text-fill: -jb-ink; }
+.h2        { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -jb-ink; }
+.h3        { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: -jb-ink; }
+.body-l    { -fx-font-size: 18px; -fx-text-fill: -jb-ink; }
+.body      { -fx-font-size: 16px; -fx-text-fill: -jb-ink; }
+.small     { -fx-font-size: 14px; -fx-text-fill: -jb-ink; }
+.caption   { -fx-font-size: 13px; -fx-text-fill: -jb-muted; }
 .muted     { -fx-text-fill: -jb-muted; }
-.order-number { -fx-font-size: 120px; -fx-font-weight: 800; -fx-text-fill: -jb-red; }
+.price-red { -fx-text-fill: -jb-red; -fx-font-weight: 800; }
+.order-number { -fx-font-size: 76px; -fx-font-weight: 800; -fx-text-fill: -jb-red; }
 
 /* ---------- Surfaces ---------- */
 .card {
     -fx-background-color: -jb-surface;
-    -fx-background-radius: 28px;
-    -fx-padding: 32px;
-    -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.10), 14, 0, 0, 4);
+    -fx-background-radius: 20px;
+    -fx-padding: 22px;
+    -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.09), 12, 0, 0, 3);
 }
 .card-s {
     -fx-background-color: -jb-line-soft, -jb-surface;
     -fx-background-insets: 0, 1;
     -fx-background-radius: 14px, 13px;
-    -fx-padding: 20px;
-    -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.08), 8, 0, 0, 2);
+    -fx-padding: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.07), 8, 0, 0, 2);
 }
 .kiosk-bar {
     -fx-background-color: -jb-surface;
-    -fx-min-height: 120px;
-    -fx-padding: 0 64px;
-    -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.08), 10, 0, 0, 2);
+    -fx-min-height: 76px;
+    -fx-padding: 10px 36px;
+    -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.08), 8, 0, 0, 2);
 }
 
-/* ---------- Buttons (kiosk: 72px tall, staff: 44px) ---------- */
-.button {
-    -fx-font-size: 26px;
+/* POS selectable product cards (headstones, add-ons, menu items) */
+.pos-card {
+    -fx-background-color: -jb-line, -jb-surface;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 18px, 16px;
+    -fx-padding: 14px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.07), 8, 0, 0, 2);
+}
+.pos-card:hover {
+    -fx-background-color: -jb-honey-edge, -jb-surface;
+}
+.pos-card-selected {
+    -fx-background-color: -jb-red, -jb-red-soft;
+    -fx-background-insets: 0, 3;
+    -fx-background-radius: 18px, 15px;
+    -fx-effect: dropshadow(gaussian, rgba(199,37,62,0.18), 12, 0, 0, 4);
+}
+
+/* Stepper bar for guided POS flow */
+.stepper-bar {
+    -fx-background-color: -jb-sand;
+    -fx-padding: 10px 36px;
+    -fx-border-color: transparent transparent -jb-line transparent;
+}
+.step-pill {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 6px 16px;
+    -fx-background-radius: 999px;
+    -fx-background-color: -jb-surface;
+    -fx-text-fill: -jb-muted;
+}
+.step-pill-active {
+    -fx-background-color: -jb-red;
+    -fx-text-fill: white;
     -fx-font-weight: bold;
-    -fx-min-height: 72px;
-    -fx-padding: 0 40px;
+}
+.step-pill-done {
+    -fx-background-color: -jb-success-soft;
+    -fx-text-fill: -jb-success;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Buttons (kiosk: 52px tall, staff: 40px) ---------- */
+.button {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-min-height: 52px;
+    -fx-padding: 0 26px;
     -fx-background-radius: 999px;
     -fx-cursor: hand;
+    -fx-text-fill: -jb-ink;
 }
 .button.btn-primary {
     -fx-background-color: -jb-red-pressed, -jb-red;
-    -fx-background-insets: 0, 0 0 6 0;
+    -fx-background-insets: 0, 0 0 4 0;
     -fx-text-fill: white;
 }
-.button.btn-primary:pressed { -fx-background-insets: 0, 6 0 0 0; }
+.button.btn-primary:pressed { -fx-background-insets: 0, 4 0 0 0; }
 .button.btn-accent {
     -fx-background-color: -jb-honey-edge, -jb-honey;
-    -fx-background-insets: 0, 0 0 6 0;
+    -fx-background-insets: 0, 0 0 4 0;
     -fx-text-fill: -jb-ink;
 }
-.button.btn-accent:pressed { -fx-background-insets: 0, 6 0 0 0; }
+.button.btn-accent:pressed { -fx-background-insets: 0, 4 0 0 0; }
 .button.btn-secondary {
     -fx-background-color: -jb-line, -jb-surface;
-    -fx-background-insets: 0, 3;
+    -fx-background-insets: 0, 2;
     -fx-text-fill: -jb-ink;
 }
 .button.btn-ghost { -fx-background-color: transparent; -fx-text-fill: -jb-ink; }
 .button.btn-danger { -fx-background-color: -jb-error; -fx-text-fill: white; }
-.button:disabled { -fx-opacity: 1; -fx-background-color: -jb-cancelled; -fx-text-fill: -jb-muted; }
+.button.btn-compact {
+    -fx-font-size: 15px;
+    -fx-min-height: 40px;
+    -fx-padding: 0 18px;
+}
+.button:disabled { -fx-opacity: 0.72; -fx-background-color: -jb-cancelled; -fx-text-fill: -jb-muted; }
 
 .staff .button {
-    -fx-font-size: 16px;
+    -fx-font-size: 14px;
     -fx-font-weight: 600;
-    -fx-min-height: 44px;
-    -fx-padding: 0 20px;
+    -fx-min-height: 40px;
+    -fx-padding: 0 16px;
     -fx-background-radius: 10px;
 }
-.staff .button.btn-primary { -fx-background-color: -jb-red; -fx-background-insets: 0; }
-.staff .button.btn-secondary { -fx-background-color: -jb-line-strong, -jb-surface; -fx-background-insets: 0, 1; -fx-background-radius: 10px, 9px; }
+.staff .button.btn-primary { -fx-background-color: -jb-red; -fx-background-insets: 0; -fx-text-fill: white; }
+.staff .button.btn-secondary { -fx-background-color: -jb-line-strong, -jb-surface; -fx-background-insets: 0, 1; -fx-background-radius: 10px, 9px; -fx-text-fill: -jb-ink; }
+.staff .button.btn-danger { -fx-background-color: -jb-error; -fx-text-fill: white; }
 
 /* ---------- Inputs ---------- */
-.label.field-label { -fx-font-size: 20px; -fx-font-weight: bold; }
+.label.field-label { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -jb-ink; }
 .text-field, .text-area, .combo-box, .date-picker {
-    -fx-font-size: 24px;
-    -fx-pref-height: 68px;
+    -fx-font-size: 17px;
+    -fx-pref-height: 48px;
     -fx-background-color: -jb-line, -jb-surface;
-    -fx-background-insets: 0, 3;
-    -fx-background-radius: 16px, 13px;
-    -fx-padding: 0 22px;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 12px, 10px;
+    -fx-padding: 0 16px;
     -fx-text-fill: -jb-ink;
     -fx-prompt-text-fill: -jb-muted;
 }
-.text-area { -fx-pref-height: 120px; -fx-padding: 12px; }
+.combo-box .list-cell { -fx-text-fill: -jb-ink; }
+.text-area { -fx-pref-height: 86px; -fx-padding: 10px; }
 .text-area .content { -fx-background-color: transparent; }
 .text-field:focused, .text-area:focused {
     -fx-background-color: -jb-halo-sky, -jb-sky-deep, -jb-surface;
-    -fx-background-insets: -4, 0, 3;
-    -fx-background-radius: 20px, 16px, 13px;
+    -fx-background-insets: -3, 0, 2;
+    -fx-background-radius: 15px, 12px, 10px;
 }
 .text-field:error, .text-area:error {
     -fx-background-color: -jb-error, #FFFBFA;
 }
-.label.help { -fx-font-size: 16px; -fx-text-fill: -jb-muted; }
-.label.field-error { -fx-font-size: 17px; -fx-font-weight: 600; -fx-text-fill: -jb-error; }
+.label.help { -fx-font-size: 13px; -fx-text-fill: -jb-muted; }
+.label.field-error { -fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: -jb-error; }
 
 .staff .text-field, .staff .combo-box, .staff .date-picker {
-    -fx-font-size: 16px;
-    -fx-pref-height: 44px;
+    -fx-font-size: 14px;
+    -fx-pref-height: 40px;
     -fx-background-color: -jb-line-strong, -jb-surface;
     -fx-background-insets: 0, 1;
     -fx-background-radius: 8px, 7px;
-    -fx-padding: 0 14px;
+    -fx-padding: 0 12px;
 }
+.staff .text-area { -fx-font-size: 14px; -fx-pref-height: 78px; }
 .staff .text-field:error { -fx-background-color: -jb-error, -jb-surface; -fx-background-insets: 0, 2; }
 
-/* Choice chips (headstone material, add-ons): ToggleButton */
+/* Choice chips & filter tabs */
 .toggle-button.chip {
-    -fx-font-size: 20px;
+    -fx-font-size: 15px;
     -fx-font-weight: 600;
-    -fx-min-height: 64px;
-    -fx-padding: 0 24px;
+    -fx-min-height: 44px;
+    -fx-padding: 0 18px;
     -fx-background-color: -jb-line, -jb-surface;
-    -fx-background-insets: 0, 3;
+    -fx-background-insets: 0, 2;
     -fx-background-radius: 999px;
     -fx-text-fill: -jb-ink;
+    -fx-cursor: hand;
 }
-.toggle-button.chip:selected { -fx-background-color: -jb-red, #FFF0F0; }
+.toggle-button.chip:selected {
+    -fx-background-color: -jb-red, -jb-red-soft;
+    -fx-text-fill: -jb-red;
+}
 
 /* ---------- Badges ---------- */
 .badge {
-    -fx-font-size: 16px;
+    -fx-font-size: 13px;
     -fx-font-weight: bold;
-    -fx-padding: 6px 14px;
+    -fx-padding: 4px 12px;
     -fx-background-radius: 999px;
 }
 .badge-available { -fx-background-color: -jb-sky-deep, white; -fx-background-insets: 0, 2; -fx-text-fill: -jb-sky-deep; }
@@ -190,69 +250,73 @@
 .badge-pending   { -fx-background-color: -jb-honey-soft; -fx-text-fill: -jb-pending-text; }
 .badge-approved  { -fx-background-color: -jb-success-soft; -fx-text-fill: -jb-success; }
 .badge-cancelled { -fx-background-color: -jb-cancelled; -fx-text-fill: -jb-occupied; }
-.badge-sample    { -fx-background-color: -jb-halo-sky; -fx-text-fill: -jb-sky-deep; -fx-font-size: 13px; }
+.badge-sample    { -fx-background-color: -jb-halo-sky; -fx-text-fill: -jb-sky-deep; -fx-font-size: 12px; }
+.badge-gold      { -fx-background-color: -jb-honey; -fx-text-fill: -jb-ink; -fx-font-size: 12px; }
 
-/* ---------- Plot map cells: Button ---------- */
+/* ---------- Plot map cells ---------- */
 .button.plot {
-    -fx-min-width: 84px; -fx-min-height: 84px;
-    -fx-font-size: 18px;
-    -fx-background-radius: 14px;
-    -fx-padding: 0;
+    -fx-min-width: 66px; -fx-min-height: 58px;
+    -fx-font-size: 14px;
+    -fx-background-radius: 12px;
+    -fx-padding: 0 6px;
 }
-.button.plot-available { -fx-background-color: -jb-sky-deep, white; -fx-background-insets: 0, 3; -fx-text-fill: -jb-sky-deep; }
+.button.plot-available { -fx-background-color: -jb-sky-deep, white; -fx-background-insets: 0, 2; -fx-text-fill: -jb-sky-deep; }
 .button.plot-reserved  { -fx-background-color: -jb-honey; -fx-text-fill: -jb-ink; }
 .button.plot-occupied  { -fx-background-color: -jb-occupied; -fx-text-fill: white; }
-.button.plot-selected  { -fx-background-color: -jb-red, white, -jb-red; -fx-background-insets: -9, -5, 0; -fx-background-radius: 22px, 18px, 14px; -fx-text-fill: white; }
+.button.plot-selected  { -fx-background-color: -jb-red, white, -jb-red; -fx-background-insets: -6, -3, 0; -fx-background-radius: 16px, 14px, 12px; -fx-text-fill: white; }
 
 /* ---------- Staff side menu ---------- */
-.side-menu { -fx-background-color: -jb-ink; -fx-pref-width: 288px; -fx-padding: 28px 20px; -fx-spacing: 6px; }
-.side-menu .button { /* set maxWidth to Double.MAX_VALUE in code so items fill the menu */
+.side-menu { -fx-background-color: -jb-ink; -fx-pref-width: 236px; -fx-min-width: 224px; -fx-padding: 20px 14px; -fx-spacing: 6px; }
+.side-menu .button {
     -fx-background-color: transparent;
     -fx-text-fill: #F6EADB;
-    -fx-font-size: 17px;
-    -fx-min-height: 52px;
+    -fx-font-size: 15px;
+    -fx-min-height: 42px;
+    -fx-padding: 0 14px;
     -fx-alignment: center-left;
-    -fx-background-radius: 12px;
+    -fx-background-radius: 10px;
 }
 .side-menu .button.active { -fx-background-color: -jb-honey; -fx-text-fill: -jb-ink; }
 
-/* ---------- Tables (sorting is done with the sort control, not headers) ---------- */
+/* ---------- Tables ---------- */
 .table-view {
     -fx-background-color: -jb-line-soft, -jb-surface;
     -fx-background-insets: 0, 1;
     -fx-background-radius: 14px;
-    -fx-font-size: 15px;
+    -fx-font-size: 14px;
 }
 .table-view .column-header-background { -fx-background-color: -jb-table-head; }
 .table-view .column-header { -fx-background-color: transparent; -fx-border-color: transparent transparent -jb-line transparent; }
 .table-view .column-header .label { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -jb-muted; -fx-alignment: center-left; }
-.table-row-cell { -fx-background-color: -jb-line-soft, white; -fx-background-insets: 0, 0 0 1 0; -fx-cell-size: 48px; }
+.table-row-cell { -fx-background-color: -jb-line-soft, white; -fx-background-insets: 0, 0 0 1 0; -fx-cell-size: 42px; }
 .table-row-cell:selected { -fx-background-color: -jb-line-soft, -jb-honey-soft; }
 .table-row-cell:selected .text { -fx-fill: -jb-ink; }
-.table-cell { -fx-padding: 0 16px; -fx-alignment: center-left; }
+.table-cell { -fx-padding: 0 12px; -fx-alignment: center-left; }
 .table-cell.num { -fx-alignment: center-right; }
 
 /* ---------- Notifications ---------- */
 .banner {
-    -fx-padding: 18px 24px;
-    -fx-spacing: 16px;
-    -fx-font-size: 20px;
-    -fx-background-radius: 16px;
-    -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.16), 24, 0, 0, 8);
+    -fx-padding: 14px 20px;
+    -fx-spacing: 14px;
+    -fx-font-size: 16px;
+    -fx-background-radius: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.16), 20, 0, 0, 6);
 }
-.banner-success { -fx-background-color: -jb-success, -jb-success-soft; -fx-background-insets: 0, 2; -fx-text-fill: #1D4F32; }
-.banner-error   { -fx-background-color: -jb-error, -jb-error-soft;     -fx-background-insets: 0, 2; -fx-text-fill: #7F1A14; }
+.banner-success { -fx-background-color: -jb-success, -jb-success-soft; -fx-background-insets: 0, 2; }
+.banner-success .label { -fx-text-fill: #1D4F32; -fx-font-weight: 600; }
+.banner-error   { -fx-background-color: -jb-error, -jb-error-soft; -fx-background-insets: 0, 2; }
+.banner-error .label { -fx-text-fill: #7F1A14; -fx-font-weight: 600; }
 
 .dialog-pane {
     -fx-background-color: white;
-    -fx-background-radius: 28px;
-    -fx-padding: 40px;
-    -fx-effect: dropshadow(gaussian, rgba(43,26,18,0.35), 60, 0, 0, 24);
+    -fx-background-radius: 22px;
+    -fx-padding: 28px;
+    -fx-effect: dropshadow(gaussian, rgba(43,26,18,0.35), 48, 0, 0, 18);
 }
-.dialog-pane > .content.label { -fx-font-size: 20px; -fx-text-fill: -jb-ink; }
+.dialog-pane > .content.label { -fx-font-size: 16px; -fx-text-fill: -jb-ink; }
 .scrim { -fx-background-color: rgba(43,26,18,0.55); }
 
-/* Segmented control for sort direction and algorithm: ToggleButtons in an HBox */
-.segmented { -fx-background-color: -jb-sand; -fx-background-radius: 10px; -fx-padding: 4px; -fx-spacing: 4px; }
-.segmented .toggle-button { -fx-background-color: transparent; -fx-text-fill: -jb-occupied; -fx-font-weight: 600; -fx-background-radius: 8px; -fx-min-height: 36px; }
+/* Segmented control for sort direction and algorithm */
+.segmented { -fx-background-color: -jb-sand; -fx-background-radius: 10px; -fx-padding: 3px; -fx-spacing: 4px; }
+.segmented .toggle-button { -fx-background-color: transparent; -fx-text-fill: -jb-occupied; -fx-font-size: 13px; -fx-font-weight: 600; -fx-background-radius: 8px; -fx-min-height: 34px; -fx-padding: 0 12px; }
 .segmented .toggle-button:selected { -fx-background-color: white; -fx-text-fill: -jb-ink; -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.15), 3, 0, 0, 1); }

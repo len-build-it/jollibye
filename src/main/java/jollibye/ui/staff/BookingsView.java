@@ -9,7 +9,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import jollibye.booking.CancellationResult;
@@ -44,18 +44,17 @@ public final class BookingsView {
 
         TextField searchField = new TextField();
         searchField.setPromptText("Linear search (ID, buyer, occupant, phone, plot)...");
-        searchField.setPrefWidth(320);
+        searchField.setPrefWidth(280);
 
         TextField findIdField = new TextField();
         findIdField.setPromptText("Exact ID (e.g. B-0042)");
-        findIdField.setPrefWidth(190);
+        findIdField.setPrefWidth(170);
 
         ComboBox<BookingSortField> sortFieldBox = new ComboBox<>();
         sortFieldBox.getItems().addAll(BookingSortField.values());
         sortFieldBox.setValue(BookingSortField.ID);
 
-        Label statusLine = new Label();
-        statusLine.getStyleClass().add("caption");
+        Label statusLine = UiControls.wrapLabel("", "caption");
 
         TableView<Booking> table = buildTable();
         table.setPlaceholder(UiControls.emptyState("No matching bookings", Copy.EMPTY_SEARCH));
@@ -115,10 +114,10 @@ public final class BookingsView {
             applySort.run();
         });
 
-        HBox searchRow = new HBox(10, searchField, searchBtn, findIdField, findBtn, clearBtn);
+        FlowPane searchRow = new FlowPane(8, 8, searchField, searchBtn, findIdField, findBtn, clearBtn);
         searchRow.setAlignment(Pos.CENTER_LEFT);
 
-        HBox sortRow = new HBox(10, new Label("Sort by:"), sortFieldBox, dirRef[0].view(), algRef[0].view(),
+        FlowPane sortRow = new FlowPane(8, 8, new Label("Sort by:"), sortFieldBox, dirRef[0].view(), algRef[0].view(),
                 UiControls.secondaryButton("Apply Sort", applySort));
         sortRow.setAlignment(Pos.CENTER_LEFT);
 
@@ -170,13 +169,13 @@ public final class BookingsView {
             }
         });
 
-        HBox actionRow = new HBox(10, addBtn, viewBtn, updateBtn, cancelBtn, deleteBtn);
+        FlowPane actionRow = new FlowPane(10, 8, addBtn, viewBtn, updateBtn, cancelBtn, deleteBtn);
         actionRow.setAlignment(Pos.CENTER_LEFT);
 
         applySort.run();
 
-        VBox layout = new VBox(14, heading, searchRow, sortRow, statusLine, table, actionRow);
-        layout.setPadding(new Insets(24, 28, 24, 28));
+        VBox layout = new VBox(12, heading, searchRow, sortRow, statusLine, table, actionRow);
+        layout.setPadding(new Insets(20, 24, 20, 24));
         return layout;
     }
 

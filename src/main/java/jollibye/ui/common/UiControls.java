@@ -6,6 +6,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Control;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -61,7 +62,26 @@ public final class UiControls {
     public static Label badge(String text, String styleClass) {
         Label lbl = new Label(text);
         lbl.getStyleClass().addAll("badge", styleClass);
+        lbl.setMinWidth(Region.USE_PREF_SIZE);
         return lbl;
+    }
+
+    public static Label wrapLabel(String text, String... styleClasses) {
+        Label lbl = new Label(text);
+        if (styleClasses != null && styleClasses.length > 0) {
+            lbl.getStyleClass().addAll(styleClasses);
+        }
+        lbl.setWrapText(true);
+        lbl.setMinHeight(Region.USE_PREF_SIZE);
+        return lbl;
+    }
+
+    public static ScrollPane cleanScroll(Node content) {
+        ScrollPane scroll = new ScrollPane(content);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scroll.getStyleClass().add("clean-scroll");
+        return scroll;
     }
 
     public static Label plotStatusBadge(PlotStatus status) {
@@ -84,13 +104,14 @@ public final class UiControls {
     public static VBox fieldGroup(String labelText, Control field, Label errorLabel, String helpText) {
         Label label = new Label(labelText);
         label.getStyleClass().add("field-label");
-        VBox box = new VBox(6, label, field);
+        VBox box = new VBox(5, label, field);
         if (helpText != null && !helpText.isBlank()) {
-            Label help = new Label(helpText);
-            help.getStyleClass().add("help");
+            Label help = wrapLabel(helpText, "help");
             box.getChildren().add(help);
         }
         errorLabel.getStyleClass().add("field-error");
+        errorLabel.setWrapText(true);
+        errorLabel.setMinHeight(Region.USE_PREF_SIZE);
         errorLabel.setVisible(false);
         errorLabel.setManaged(false);
         box.getChildren().add(errorLabel);
@@ -106,7 +127,7 @@ public final class UiControls {
     }
 
     public static HBox kioskTopBar(String titleText, Runnable onBack, Runnable onHome, Runnable onSecretClick) {
-        ImageView logo = Images.viewByHeight(Images.LOGO, 64);
+        ImageView logo = Images.viewByHeight(Images.LOGO, 46);
         logo.setOnMouseClicked(e -> {
             if (onSecretClick != null) {
                 onSecretClick.run();
@@ -115,33 +136,64 @@ public final class UiControls {
 
         Label title = new Label(titleText);
         title.getStyleClass().add("h2");
+        title.setMinWidth(0);
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        HBox bar = new HBox(24, logo, title, spacer);
+        HBox bar = new HBox(16, logo, title, spacer);
         bar.setAlignment(Pos.CENTER_LEFT);
         bar.getStyleClass().add("kiosk-bar");
 
         if (onBack != null) {
-            bar.getChildren().add(secondaryButton("Back", onBack));
+            Button backBtn = secondaryButton("Back", onBack);
+            backBtn.getStyleClass().add("btn-compact");
+            backBtn.setMinWidth(Region.USE_PREF_SIZE);
+            bar.getChildren().add(backBtn);
         }
         if (onHome != null) {
-            bar.getChildren().add(accentButton("Home", onHome));
+            Button homeBtn = accentButton("Home", onHome);
+            homeBtn.getStyleClass().add("btn-compact");
+            homeBtn.setMinWidth(Region.USE_PREF_SIZE);
+            bar.getChildren().add(homeBtn);
+        }
+        return bar;
+    }
+
+    public static HBox stepperBar(int activeStep, String... labels) {
+        HBox bar = new HBox(10);
+        bar.setAlignment(Pos.CENTER_LEFT);
+        bar.getStyleClass().add("stepper-bar");
+        for (int i = 0; i < labels.length; i++) {
+            int stepNo = i + 1;
+            String prefix = stepNo < activeStep ? "OK  " : (stepNo + ". ");
+            Label pill = new Label(prefix + labels[i]);
+            pill.getStyleClass().add("step-pill");
+            pill.setMinWidth(Region.USE_PREF_SIZE);
+            if (stepNo == activeStep) {
+                pill.getStyleClass().add("step-pill-active");
+            } else if (stepNo < activeStep) {
+                pill.getStyleClass().add("step-pill-done");
+            }
+            bar.getChildren().add(pill);
+            if (i < labels.length - 1) {
+                Label arrow = new Label(">");
+                arrow.getStyleClass().add("caption");
+                bar.getChildren().add(arrow);
+            }
         }
         return bar;
     }
 
     public static VBox emptyState(String title, String subtitle) {
-        ImageView mascot = Images.view(Images.BYEBEE_SORRY, 160);
+        ImageView mascot = Images.view(Images.BYEBEE_SORRY, 128);
         Label heading = new Label(title);
         heading.getStyleClass().add("h3");
-        Label sub = new Label(subtitle);
-        sub.getStyleClass().addAll("body", "muted");
-        sub.setWrapText(true);
-        VBox box = new VBox(12, mascot, heading, sub);
+        Label sub = wrapLabel(subtitle, "body", "muted");
+        sub.setAlignment(Pos.CENTER);
+        VBox box = new VBox(10, mascot, heading, sub);
         box.setAlignment(Pos.CENTER);
-        box.setStyle("-fx-padding: 40px;");
+        box.setStyle("-fx-padding: 28px;");
         return box;
     }
 
@@ -153,7 +205,7 @@ public final class UiControls {
     }
 
     public static VBox card(Node... children) {
-        VBox box = new VBox(16, children);
+        VBox box = new VBox(14, children);
         box.getStyleClass().add("card");
         return box;
     }

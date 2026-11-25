@@ -2,6 +2,8 @@ package jollibye.ui.common;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Rectangle;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -12,19 +14,45 @@ public final class Images {
     public static final String BYEBEE_CELEBRATE = "/jollibye/images/byebee-celebrate.png";
     public static final String BYEBEE_SORRY = "/jollibye/images/byebee-sorry.png";
 
+    public static final String HERO_SINGLE_PLOT = "/jollibye/images/hero-single-plot.png";
+    public static final String HERO_FAMILY_DEAL = "/jollibye/images/hero-family-deal.png";
+
+    public static final String SECTION_HILL = "/jollibye/images/section-hill.png";
+    public static final String SECTION_GRDN = "/jollibye/images/section-grdn.png";
+    public static final String SECTION_SUNR = "/jollibye/images/section-sunr.png";
+    public static final String SECTION_FAMT = "/jollibye/images/section-famt.png";
+    public static final String SECTION_QUIE = "/jollibye/images/section-quie.png";
+
+    public static final String HEADSTONE_GRANITE = "/jollibye/images/headstone-granite.png";
+    public static final String HEADSTONE_MARBLE = "/jollibye/images/headstone-marble.png";
+    public static final String HEADSTONE_BRONZE = "/jollibye/images/headstone-bronze.png";
+
+    public static final String ADDON_SPOOKGHETTI = "/jollibye/images/addon-spookghetti.png";
+    public static final String ADDON_PEACHPIE = "/jollibye/images/addon-peachpie.png";
+    public static final String ADDON_BURIALSTEAK = "/jollibye/images/addon-burialsteak.png";
+    public static final String ADDON_TOMBBURGER = "/jollibye/images/addon-tombburger.png";
+    public static final String ADDON_COFFINJOY = "/jollibye/images/addon-coffinjoy.png";
+
     private static final Map<String, Image> CACHE = new HashMap<>();
 
     private Images() {
     }
 
+    public static boolean exists(String resourcePath) {
+        return load(resourcePath) != null;
+    }
+
     public static Image load(String resourcePath) {
-        return CACHE.computeIfAbsent(resourcePath, path -> {
-            var url = Images.class.getResource(path);
-            if (url == null) {
-                return null;
-            }
-            return new Image(url.toExternalForm());
-        });
+        if (resourcePath == null) {
+            return null;
+        }
+        if (CACHE.containsKey(resourcePath)) {
+            return CACHE.get(resourcePath);
+        }
+        var url = Images.class.getResource(resourcePath);
+        Image img = url == null ? null : new Image(url.toExternalForm());
+        CACHE.put(resourcePath, img);
+        return img;
     }
 
     public static ImageView view(String resourcePath, double fitWidth) {
@@ -43,5 +71,31 @@ public final class Images {
         view.setSmooth(true);
         view.setFitHeight(fitHeight);
         return view;
+    }
+
+    public static StackPane coverFrame(String resourcePath, double width, double height, double radius) {
+        Image img = load(resourcePath);
+        if (img == null || img.getWidth() <= 0 || img.getHeight() <= 0) {
+            return null;
+        }
+        ImageView view = new ImageView(img);
+        view.setSmooth(true);
+        view.setPreserveRatio(true);
+        double imgRatio = img.getWidth() / img.getHeight();
+        double boxRatio = width / height;
+        if (imgRatio > boxRatio) {
+            view.setFitHeight(height);
+        } else {
+            view.setFitWidth(width);
+        }
+        StackPane frame = new StackPane(view);
+        frame.setMinSize(width, height);
+        frame.setPrefSize(width, height);
+        frame.setMaxSize(width, height);
+        Rectangle clip = new Rectangle(width, height);
+        clip.setArcWidth(radius * 2);
+        clip.setArcHeight(radius * 2);
+        frame.setClip(clip);
+        return frame;
     }
 }

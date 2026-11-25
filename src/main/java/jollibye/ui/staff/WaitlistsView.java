@@ -8,7 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import jollibye.domain.Plot;
@@ -136,11 +136,11 @@ public final class WaitlistsView {
         sectionBox.setOnAction(e -> refresh.run());
         refresh.run();
 
-        HBox controls = new HBox(12, new Label("Section:"), sectionBox, new Label("Freed Plot:"), freedPlotBox, offerBtn);
+        FlowPane controls = new FlowPane(10, 8, new Label("Section:"), sectionBox, new Label("Freed Plot:"), freedPlotBox, offerBtn);
         controls.setAlignment(Pos.CENTER_LEFT);
 
-        VBox layout = new VBox(14, new VBox(4, heading, subtitle), controls, infoLabel, table);
-        layout.setPadding(new Insets(24, 28, 24, 28));
+        VBox layout = new VBox(12, new VBox(4, heading, subtitle), controls, infoLabel, table);
+        layout.setPadding(new Insets(20, 24, 20, 24));
         return layout;
     }
 }

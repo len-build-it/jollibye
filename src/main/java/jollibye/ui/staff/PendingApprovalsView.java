@@ -7,7 +7,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import jollibye.booking.CancellationResult;
@@ -44,13 +44,11 @@ public final class PendingApprovalsView {
             nextCard = UiControls.staffCard(UiControls.emptyState("No Pending Approvals", Copy.EMPTY_PENDING));
         } else {
             Label badge = UiControls.badge("NEXT IN QUEUE (FIFO HEAD)", "badge-pending");
-            Label title = new Label(next.id() + "  -  " + next.buyerName() + "  (Plot " + next.plotId() + ")");
-            title.getStyleClass().add("h3");
-            Label detail = new Label("Occupant: " + next.occupantName()
+            Label title = UiControls.wrapLabel(next.id() + "  -  " + next.buyerName() + "  (Plot " + next.plotId() + ")", "h3");
+            Label detail = UiControls.wrapLabel("Occupant: " + next.occupantName()
                     + "  |  Headstone: " + next.headstone().displayName()
                     + "  |  Total: " + next.total().format()
-                    + "  |  Arrived: " + next.createdAt().format(DATE_FMT));
-            detail.getStyleClass().add("caption");
+                    + "  |  Arrived: " + next.createdAt().format(DATE_FMT), "caption");
 
             Button approveBtn = UiControls.primaryButton("Approve Next (" + next.id() + ")", () -> {
                 try {
@@ -81,7 +79,7 @@ public final class PendingApprovalsView {
                 }
             });
 
-            HBox buttons = new HBox(12, approveBtn, cancelBtn);
+            FlowPane buttons = new FlowPane(10, 8, approveBtn, cancelBtn);
             buttons.setAlignment(Pos.CENTER_LEFT);
             nextCard = UiControls.staffCard(badge, title, detail, buttons);
             nextCard.setStyle("-fx-border-color: -jb-honey-edge; -fx-border-width: 2; -fx-border-radius: 13;");

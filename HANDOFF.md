@@ -1,8 +1,8 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-11-25T11:04:15+08:00
-State: Phases 1 to 10 complete (automated gates passed); pending Len live walkthrough, screenshots, and final export
+Updated: 2026-11-25T13:42:30+08:00
+State: Phases 1 to 10 + UI/POS responsive overhaul complete (automated + JavaFX responsive gates passed); pending Len AI product images, live walkthrough, and final export
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
 
@@ -90,6 +90,7 @@ The untracked `.idea/` folder is Len's IntelliJ setup; phase 1 reconciles it and
 - Phase 8 (`docs/evidence/PHASE-08.md`): `.\scripts\check.ps1` passed 15 checks (zero warnings) and `.\scripts\smoke.ps1` exited 0 with all staff back-office screens wired.
 - Phase 9 (`docs/evidence/PHASE-09.md`, `docs/evidence/WALKTHROUGH.md`): `.\scripts\check.ps1` passed 15 checks, `.\scripts\package.ps1` built `out\jollibye.jar`, and fresh-folder `java -jar jollibye.jar` smoke check passed (exit 0).
 - Phase 10 (`docs/evidence/PHASE-10.md`): Verified all 9 sections in `DOCUMENTATION.md`, all cited source paths exist, zero credential/hash leaks, `.\scripts\check.ps1` passed 15 checks, and `.\scripts\smoke.ps1` exited 0.
+- Post-phase UI & POS Flow Overhaul (approved in chat on 2026-11-25T13:29:38+08:00): Fixed Modena transparent-ScrollPane white-text bug, scaled responsive CSS tokens for 1280x720 to 1920x1080, rebuilt Kiosk flow into a Jollibee-style guided stepper with visual product cards, pure-Java live `HeadstonePreview`, and non-truncating Order Tray, made all Staff screens responsive, and added `docs/design/PRODUCT_IMAGES.md` for AI product mockups. Verified on 2026-11-25T13:42:13+08:00: `.\scripts\check.ps1` passed 15 checks (0 warnings), `.\scripts\responsive-test.ps1` passed across 1280x720 / 1366x768 / 1920x1080 for all Kiosk and Staff screens, `.\scripts\smoke.ps1` passed (exit 0), and `.\scripts\package.ps1` rebuilt `out\jollibye.jar`.
 The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 500 (Bye-Bee) and 1280 by 420 (logo) and checked by eye.
 
 ## Pending Len checks
@@ -114,4 +115,4 @@ Do not reset a count on a new session or silently reinterpret a failed check as 
 
 ## Next action
 
-Len runs the pending manual checks listed above (IntelliJ SDK/artifact confirmation, live walkthrough + screenshots S01 to S27, and PDF/PowerPoint export) and reports any visual or UX defects for Gemini to fix.
+Len optionally generates the 13 AI product PNGs listed in `docs/design/PRODUCT_IMAGES.md` into `src/main/resources/jollibye/images/`, runs the pending manual walkthrough and screenshots (S01 to S27), and completes PDF/PowerPoint export.

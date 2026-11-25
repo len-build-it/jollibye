@@ -7,6 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import jollibye.ui.common.Copy;
 import jollibye.ui.common.Images;
@@ -25,40 +26,31 @@ public final class AboutScreen {
         root.getStyleClass().add("kiosk");
         root.setTop(UiControls.kioskTopBar("About Jollibye", nav::back, nav::goHome, nav::recordLogoClick));
 
-        ImageView mascot = Images.view(Images.BYEBEE_CELEBRATE, 220);
+        ImageView mascot = Images.view(Images.BYEBEE_CELEBRATE, 170);
 
-        Label title = new Label(Copy.BRAND_NAME + " - " + Copy.TAGLINE);
-        title.getStyleClass().add("h2");
-        title.setStyle("-fx-text-fill: -jb-red;");
-
-        Label slogan = new Label("\"" + Copy.SLOGAN + "\"");
-        slogan.getStyleClass().add("h3");
-
+        Label title = UiControls.wrapLabel(Copy.BRAND_NAME + " - " + Copy.TAGLINE, "h2", "price-red");
+        Label slogan = UiControls.wrapLabel("\"" + Copy.SLOGAN + "\"", "h3");
         Label disclaimerTitle = new Label("Student Parody Disclaimer");
         disclaimerTitle.getStyleClass().add("h3");
+        Label disclaimerBody = UiControls.wrapLabel(Copy.DISCLAIMER_FULL, "body");
+        Label courseNote = UiControls.wrapLabel(
+                "Built with Java 21 and JavaFX (BellSoft Liberica Full JDK 21) for CC 104: Data Structures and Algorithms.",
+                "small", "muted");
 
-        Label disclaimerBody = new Label(Copy.DISCLAIMER_FULL);
-        disclaimerBody.getStyleClass().add("body");
-        disclaimerBody.setWrapText(true);
-        disclaimerBody.setMaxWidth(820);
-
-        Label courseNote = new Label("Built with Java 21 and JavaFX (BellSoft Liberica Full JDK 21) for CC 104: Data Structures and Algorithms.");
-        courseNote.getStyleClass().addAll("small", "muted");
-        courseNote.setWrapText(true);
-
-        VBox textCol = new VBox(16, title, slogan, disclaimerTitle, disclaimerBody, courseNote);
+        VBox textCol = new VBox(12, title, slogan, disclaimerTitle, disclaimerBody, courseNote);
         textCol.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(textCol, Priority.ALWAYS);
 
-        HBox cardBody = new HBox(40, mascot, textCol);
-        cardBody.setAlignment(Pos.CENTER);
+        HBox cardBody = new HBox(28, mascot, textCol);
+        cardBody.setAlignment(Pos.CENTER_LEFT);
 
         VBox card = UiControls.card(cardBody);
-        card.setMaxWidth(1160);
+        card.setMaxWidth(980);
 
         VBox center = new VBox(card);
-        center.setAlignment(Pos.CENTER);
-        center.setPadding(new Insets(48));
-        root.setCenter(center);
+        center.setAlignment(Pos.TOP_CENTER);
+        center.setPadding(new Insets(28, 36, 36, 36));
+        root.setCenter(UiControls.cleanScroll(center));
 
         return root;
     }

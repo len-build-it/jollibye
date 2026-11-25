@@ -8,7 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 import jollibye.domain.Booking;
 import jollibye.domain.FamilyBundle;
@@ -44,7 +44,7 @@ public final class ReceiptScreen {
         root.getStyleClass().add("kiosk");
         root.setTop(UiControls.kioskTopBar("Order Receipt", null, nav::goHome, nav::recordLogoClick));
 
-        ImageView mascot = Images.view(Images.BYEBEE_CELEBRATE, 200);
+        ImageView mascot = Images.view(Images.BYEBEE_CELEBRATE, 136);
 
         Label orderUp = new Label(Copy.RECEIPT_HEADER);
         orderUp.getStyleClass().add("h1");
@@ -52,38 +52,35 @@ public final class ReceiptScreen {
         Label orderCode = new Label(orderNumber);
         orderCode.getStyleClass().add("order-number");
 
-        Label payNote = new Label(Copy.RECEIPT_PAYMENT_NOTE);
-        payNote.getStyleClass().add("h3");
-        payNote.setWrapText(true);
+        Label payNote = UiControls.wrapLabel(Copy.RECEIPT_PAYMENT_NOTE, "h3");
         payNote.setAlignment(Pos.CENTER);
 
-        Label details = new Label(detailLine);
-        details.getStyleClass().addAll("body", "muted");
-        details.setWrapText(true);
+        Label details = UiControls.wrapLabel(detailLine, "body", "muted");
+        details.setAlignment(Pos.CENTER);
 
-        Label total = new Label("Amount due at counter: " + totalFormatted);
-        total.getStyleClass().add("h2");
-        total.setStyle("-fx-text-fill: -jb-red;");
+        Label total = UiControls.wrapLabel("Amount due at counter: " + totalFormatted, "h2", "price-red");
+        total.setAlignment(Pos.CENTER);
 
         VBox card = UiControls.card(mascot, orderUp, orderCode, payNote, new Separator(), details, total);
+        card.setSpacing(12);
         if (extraNote != null) {
             Label note = UiControls.badge(extraNote, "badge-sample");
             card.getChildren().add(note);
         }
 
-        Button homeBtn = UiControls.primaryButton("Done - Back to Home", nav::goHome);
         Button anotherBtn = UiControls.accentButton("Browse More Plots", nav::goPlotMenu);
-        HBox buttons = new HBox(20, anotherBtn, homeBtn);
+        Button homeBtn = UiControls.primaryButton("Done - Back to Home", nav::goHome);
+        FlowPane buttons = new FlowPane(16, 12, anotherBtn, homeBtn);
         buttons.setAlignment(Pos.CENTER);
         card.getChildren().add(buttons);
 
         card.setAlignment(Pos.CENTER);
-        card.setMaxWidth(920);
+        card.setMaxWidth(820);
 
         VBox center = new VBox(card);
-        center.setAlignment(Pos.CENTER);
-        center.setPadding(new Insets(32));
-        root.setCenter(center);
+        center.setAlignment(Pos.TOP_CENTER);
+        center.setPadding(new Insets(24, 36, 32, 36));
+        root.setCenter(UiControls.cleanScroll(center));
         return root;
     }
 }

@@ -17,6 +17,7 @@ import jollibye.store.PersistenceException;
 import jollibye.ui.common.Copy;
 import jollibye.ui.common.Images;
 import jollibye.ui.common.Navigator;
+import jollibye.ui.common.ProductCatalogUi;
 import jollibye.ui.common.UiControls;
 import jollibye.waitlist.WaitlistJoinResult;
 
@@ -42,10 +43,11 @@ public final class WaitlistScreen {
             Button browse = UiControls.primaryButton("Go to Plot Menu", nav::goPlotMenu);
             empty.getChildren().add(browse);
             empty.setAlignment(Pos.CENTER);
-            empty.setMaxWidth(760);
+            empty.setMaxWidth(720);
             VBox center = new VBox(empty);
             center.setAlignment(Pos.CENTER);
-            root.setCenter(center);
+            center.setPadding(new Insets(24));
+            root.setCenter(UiControls.cleanScroll(center));
             return root;
         }
 
@@ -74,6 +76,16 @@ public final class WaitlistScreen {
         }
         sectionBox.setValue(initial);
 
+        VBox previewHost = new VBox();
+        Runnable refreshPreview = () -> {
+            Section s = sectionBox.getValue();
+            if (s != null) {
+                previewHost.getChildren().setAll(ProductCatalogUi.sectionVisual(s.id(), 640, 130, 14));
+            }
+        };
+        sectionBox.setOnAction(e -> refreshPreview.run());
+        refreshPreview.run();
+
         TextField nameField = new TextField();
         nameField.setPromptText("Full name");
         Label nameErr = new Label();
@@ -82,9 +94,7 @@ public final class WaitlistScreen {
         phoneField.setPromptText("0917 123 4567");
         Label phoneErr = new Label();
 
-        Label subtitle = new Label(Copy.WAITLIST_SUBTITLE);
-        subtitle.getStyleClass().addAll("body", "muted");
-        subtitle.setWrapText(true);
+        Label subtitle = UiControls.wrapLabel(Copy.WAITLIST_SUBTITLE, "body", "muted");
 
         Button clearBtn = UiControls.secondaryButton("Clear Fields", () -> {
             nameField.clear();
@@ -101,7 +111,7 @@ public final class WaitlistScreen {
                 WaitlistJoinResult res = nav.services().waitlist().join(
                         sec.id(), nameField.getText(), phoneField.getText());
                 nav.notifier().showSuccess(Copy.waitlistJoinedBanner(res.entry().id(), res.positionInLine()));
-                root.setCenter(confirmationCard(nav, sec, res));
+                root.setCenter(UiControls.cleanScroll(confirmationCard(nav, sec, res)));
             } catch (ValidationException ex) {
                 if ("customerName".equals(ex.field())) {
                     UiControls.setFieldError(nameField, nameErr, ex.getMessage());
@@ -117,41 +127,41 @@ public final class WaitlistScreen {
 
         HBox actions = new HBox(16, clearBtn, UiControls.spacer(), joinBtn);
         VBox card = UiControls.card(
+                previewHost,
                 subtitle,
                 UiControls.fieldGroup("Sold-Out Section", sectionBox, new Label(), null),
                 UiControls.fieldGroup("Your Name", nameField, nameErr, null),
                 UiControls.fieldGroup("Contact Number", phoneField, phoneErr, "11 digits starting with 09 (spaces allowed)."),
                 actions
         );
-        card.setMaxWidth(760);
+        card.setMaxWidth(700);
 
         VBox center = new VBox(card);
-        center.setAlignment(Pos.CENTER);
-        center.setPadding(new Insets(36));
-        root.setCenter(center);
+        center.setAlignment(Pos.TOP_CENTER);
+        center.setPadding(new Insets(22, 36, 32, 36));
+        root.setCenter(UiControls.cleanScroll(center));
         return root;
     }
 
     private static VBox confirmationCard(Navigator nav, Section section, WaitlistJoinResult result) {
-        ImageView mascot = Images.view(Images.BYEBEE_CELEBRATE, 180);
+        ImageView mascot = Images.view(Images.BYEBEE_CELEBRATE, 140);
         Label heading = new Label("You are in line!");
         heading.getStyleClass().add("h1");
         Label ticket = new Label(result.entry().id());
         ticket.getStyleClass().add("order-number");
-        Label pos = new Label("Place in line: #" + result.positionInLine() + " for " + section.name());
-        pos.getStyleClass().add("h3");
-        Label contact = new Label("We will reach out to " + result.entry().customerName()
-                + " at " + result.entry().contactNumber() + " as soon as a plot frees up.");
-        contact.getStyleClass().addAll("body", "muted");
-        contact.setWrapText(true);
+        Label pos = UiControls.wrapLabel("Place in line: #" + result.positionInLine() + " for " + section.name(), "h3");
+        pos.setAlignment(Pos.CENTER);
+        Label contact = UiControls.wrapLabel("We will reach out to " + result.entry().customerName()
+                + " at " + result.entry().contactNumber() + " as soon as a plot frees up.", "body", "muted");
+        contact.setAlignment(Pos.CENTER);
         Button homeBtn = UiControls.primaryButton("Back to Home", nav::goHome);
 
         VBox card = UiControls.card(mascot, heading, ticket, pos, contact, homeBtn);
         card.setAlignment(Pos.CENTER);
-        card.setMaxWidth(820);
+        card.setMaxWidth(760);
         VBox wrap = new VBox(card);
-        wrap.setAlignment(Pos.CENTER);
-        wrap.setPadding(new Insets(36));
+        wrap.setAlignment(Pos.TOP_CENTER);
+        wrap.setPadding(new Insets(24, 36, 32, 36));
         return wrap;
     }
 }

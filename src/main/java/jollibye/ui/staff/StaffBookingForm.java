@@ -7,11 +7,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import jollibye.domain.AddOn;
 import jollibye.domain.Booking;
@@ -224,32 +224,40 @@ public final class StaffBookingForm {
         });
 
         Button cancelBtn = UiControls.secondaryButton("Back to Bookings", onDone);
-        HBox actions = new HBox(12, cancelBtn, clearBtn, UiControls.spacer(), totalLabel, saveBtn);
+        FlowPane actions = new FlowPane(12, 10, cancelBtn, clearBtn, totalLabel, saveBtn);
         actions.setAlignment(Pos.CENTER_LEFT);
 
-        HBox row1 = new HBox(16,
-                UiControls.fieldGroup("Plot", plotBox, plotErr, null),
-                UiControls.fieldGroup("Status", statusBox, statusErr, null));
-        HBox row2 = new HBox(16,
-                UiControls.fieldGroup("Buyer Name", buyerField, buyerErr, null),
-                UiControls.fieldGroup("Contact Number (09XXXXXXXXX)", contactField, contactErr, null));
-        HBox row3 = new HBox(16,
-                UiControls.fieldGroup("Occupant Name", occupantField, occupantErr, null),
-                UiControls.fieldGroup("Headstone Material", headstoneBox, hsErr, null));
+        GridPane fieldsGrid = new GridPane();
+        fieldsGrid.setHgap(16);
+        fieldsGrid.setVgap(12);
+        ColumnConstraints c1 = new ColumnConstraints();
+        c1.setPercentWidth(50);
+        ColumnConstraints c2 = new ColumnConstraints();
+        c2.setPercentWidth(50);
+        fieldsGrid.getColumnConstraints().addAll(c1, c2);
+
+        statusBox.setMaxWidth(Double.MAX_VALUE);
+        headstoneBox.setMaxWidth(Double.MAX_VALUE);
+        fieldsGrid.add(UiControls.fieldGroup("Plot", plotBox, plotErr, null), 0, 0);
+        fieldsGrid.add(UiControls.fieldGroup("Status", statusBox, statusErr, null), 1, 0);
+        fieldsGrid.add(UiControls.fieldGroup("Buyer Name", buyerField, buyerErr, null), 0, 1);
+        fieldsGrid.add(UiControls.fieldGroup("Contact Number (09XXXXXXXXX)", contactField, contactErr, null), 1, 1);
+        fieldsGrid.add(UiControls.fieldGroup("Occupant Name", occupantField, occupantErr, null), 0, 2);
+        fieldsGrid.add(UiControls.fieldGroup("Headstone Material", headstoneBox, hsErr, null), 1, 2);
+
+        Label addOnsLabel = new Label("Add-Ons");
+        addOnsLabel.getStyleClass().add("field-label");
 
         VBox formCard = UiControls.staffCard(
-                heading, row1, row2, row3,
+                heading, fieldsGrid,
                 UiControls.fieldGroup("Epitaph (optional, max 120 chars)", epitaphArea, epitaphErr, null),
-                new VBox(6, new Label("Add-Ons"), addOnPane),
+                new VBox(6, addOnsLabel, addOnPane),
                 actions
         );
         VBox wrap = new VBox(formCard);
-        wrap.setPadding(new Insets(24, 28, 32, 28));
+        wrap.setPadding(new Insets(20, 24, 28, 24));
 
-        ScrollPane scroll = new ScrollPane(wrap);
-        scroll.setFitToWidth(true);
-        scroll.setStyle("-fx-background-color: transparent; -fx-background: transparent;");
-        return scroll;
+        return UiControls.cleanScroll(wrap);
     }
 
     private static List<AddOn> selectedAddOns(Map<AddOn, CheckBox> map) {

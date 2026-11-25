@@ -11,7 +11,6 @@ import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -52,42 +51,43 @@ public final class DashboardView {
 
         VBox pieCard = UiControls.staffCard(sectionHeading("Occupancy Breakdown"), buildOccupancyPie(m));
         VBox barCard = UiControls.staffCard(sectionHeading("Sales by Section (Pesos)"), buildSectionBar(m));
+        pieCard.setMinWidth(0);
+        barCard.setMinWidth(0);
         HBox.setHgrow(pieCard, Priority.ALWAYS);
         HBox.setHgrow(barCard, Priority.ALWAYS);
-        HBox chartRow1 = new HBox(18, pieCard, barCard);
+        HBox chartRow1 = new HBox(16, pieCard, barCard);
 
         VBox lineCard = UiControls.staffCard(sectionHeading("Daily Confirmed Revenue Trend"), buildRevenueLine(m));
         VBox addOnCard = UiControls.staffCard(sectionHeading("Popular Add-On Upsells"), buildAddOnList(m));
+        lineCard.setMinWidth(0);
         HBox.setHgrow(lineCard, Priority.ALWAYS);
-        addOnCard.setPrefWidth(360);
-        HBox chartRow2 = new HBox(18, lineCard, addOnCard);
+        addOnCard.setPrefWidth(320);
+        addOnCard.setMinWidth(280);
+        HBox chartRow2 = new HBox(16, lineCard, addOnCard);
 
-        VBox content = new VBox(20, new VBox(4, heading, subtitle), kpis, chartRow1, chartRow2);
-        content.setPadding(new Insets(24, 28, 32, 28));
+        VBox content = new VBox(18, new VBox(4, heading, subtitle), kpis, chartRow1, chartRow2);
+        content.setPadding(new Insets(20, 24, 28, 24));
 
-        ScrollPane scroll = new ScrollPane(content);
-        scroll.setFitToWidth(true);
-        scroll.setStyle("-fx-background-color: transparent; -fx-background: transparent;");
-        return scroll;
+        return UiControls.cleanScroll(content);
     }
 
     private static VBox kpiCard(String title, String value, String note, String colorToken) {
         Label t = new Label(title);
         t.getStyleClass().add("caption");
         Label v = new Label(value);
-        v.setStyle("-fx-font-size: 28px; -fx-font-weight: 800; -fx-text-fill: " + colorToken + ";");
+        v.setStyle("-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: " + colorToken + ";");
         Label n = new Label(note);
         n.getStyleClass().add("caption");
         n.setWrapText(true);
         VBox card = UiControls.staffCard(t, v, n);
-        card.setPrefWidth(238);
-        card.setMinHeight(118);
+        card.setPrefWidth(226);
+        card.setMinHeight(112);
         return card;
     }
 
     private static Label sectionHeading(String text) {
         Label l = new Label(text);
-        l.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
+        l.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -jb-ink;");
         return l;
     }
 

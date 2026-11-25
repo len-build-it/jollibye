@@ -9,7 +9,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import jollibye.algorithms.SortAlgorithm;
@@ -41,18 +41,17 @@ public final class PlotsView {
 
         TextField searchField = new TextField();
         searchField.setPromptText("Linear search (plot ID, section, status)...");
-        searchField.setPrefWidth(300);
+        searchField.setPrefWidth(260);
 
         TextField findIdField = new TextField();
         findIdField.setPromptText("Exact Plot ID (e.g. HILL-R2-07)");
-        findIdField.setPrefWidth(220);
+        findIdField.setPrefWidth(200);
 
         ComboBox<PlotSortField> sortFieldBox = new ComboBox<>();
         sortFieldBox.getItems().addAll(PlotSortField.values());
         sortFieldBox.setValue(PlotSortField.SECTION);
 
-        Label statusLine = new Label();
-        statusLine.getStyleClass().add("caption");
+        Label statusLine = UiControls.wrapLabel("", "caption");
 
         TableView<Plot> table = new TableView<>();
         table.getColumns().addAll(
@@ -122,11 +121,11 @@ public final class PlotsView {
             applySort.run();
         });
 
-        HBox searchRow = new HBox(10, searchField, UiControls.secondaryButton("Search", runSearch),
+        FlowPane searchRow = new FlowPane(8, 8, searchField, UiControls.secondaryButton("Search", runSearch),
                 findIdField, UiControls.secondaryButton("Find Plot ID", runFind), clearBtn);
         searchRow.setAlignment(Pos.CENTER_LEFT);
 
-        HBox sortRow = new HBox(10, new Label("Sort by:"), sortFieldBox, dirRef[0].view(), algRef[0].view(),
+        FlowPane sortRow = new FlowPane(8, 8, new Label("Sort by:"), sortFieldBox, dirRef[0].view(), algRef[0].view(),
                 UiControls.secondaryButton("Apply Sort", applySort));
         sortRow.setAlignment(Pos.CENTER_LEFT);
 
@@ -154,13 +153,13 @@ public final class PlotsView {
             }
         });
 
-        HBox editBar = new HBox(12, new Label("Change selected plot status to:"), statusEditBox, updateStatusBtn);
+        FlowPane editBar = new FlowPane(10, 8, new Label("Change selected plot status to:"), statusEditBox, updateStatusBtn);
         editBar.setAlignment(Pos.CENTER_LEFT);
 
         applySort.run();
 
-        VBox layout = new VBox(14, heading, searchRow, sortRow, statusLine, table, editBar);
-        layout.setPadding(new Insets(24, 28, 24, 28));
+        VBox layout = new VBox(12, heading, searchRow, sortRow, statusLine, table, editBar);
+        layout.setPadding(new Insets(20, 24, 20, 24));
         return layout;
     }
 }

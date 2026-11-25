@@ -29,12 +29,10 @@ public final class StaffLoginScreen {
         root.getStyleClass().add("kiosk");
         root.setTop(UiControls.kioskTopBar("Staff Login", nav::back, nav::goHome, null));
 
-        ImageView logo = Images.view(Images.LOGO, 280);
+        ImageView logo = Images.view(Images.LOGO, 220);
         Label heading = new Label("Back Counter Access");
         heading.getStyleClass().add("h2");
-        Label sub = new Label("Authorized staff only. Enter your credentials to open the management console.");
-        sub.getStyleClass().addAll("small", "muted");
-        sub.setWrapText(true);
+        Label sub = UiControls.wrapLabel("Authorized staff only. Enter your credentials to open the management console.", "small", "muted");
 
         TextField userField = new TextField();
         userField.setPromptText("Username");
@@ -90,9 +88,9 @@ public final class StaffLoginScreen {
         card.setAlignment(Pos.CENTER_LEFT);
 
         VBox center = new VBox(card);
-        center.setAlignment(Pos.CENTER);
-        center.setPadding(new Insets(36));
-        root.setCenter(center);
+        center.setAlignment(Pos.TOP_CENTER);
+        center.setPadding(new Insets(24, 36, 32, 36));
+        root.setCenter(UiControls.cleanScroll(center));
 
         return root;
     }
