@@ -425,25 +425,25 @@ Checkpoint message: `chore: build release jar and record full walkthrough eviden
 ## Phase 10: Course deliverables and teammate guide
 
 Requirements: CONSTRAINTS r8 course deliverables.
-State: Approved, not started
+State: Complete
 
 ### Tasks
 
-- [ ] Write `docs/deliverables/DOCUMENTATION.md` with the nine required sections in CONSTRAINTS r8 order, citing real class and file paths, with a marked placeholder for each screenshot Len captures.
-- [ ] Write `docs/deliverables/PRESENTATION.md`, one heading per slide with its talking points and the demo step it shows, covering every presentation item in CONSTRAINTS r8.
-- [ ] Finish `docs/team/TEAM_GUIDE.md`: replace planned paths with real ones and leave names and speaking parts as placeholders for Len; describe parts neutrally.
-- [ ] Write the demo data reset step: delete `data/` before the demo to start from seed data.
+- [x] Write `docs/deliverables/DOCUMENTATION.md` with the nine required sections in CONSTRAINTS r8 order, citing real class and file paths, with a marked placeholder for each screenshot Len captures.
+- [x] Write `docs/deliverables/PRESENTATION.md`, one heading per slide with its talking points and the demo step it shows, covering every presentation item in CONSTRAINTS r8.
+- [x] Finish `docs/team/TEAM_GUIDE.md`: replace planned paths with real ones and leave names and speaking parts as placeholders for Len; describe parts neutrally.
+- [x] Write the demo data reset step: delete `data/` before the demo to start from seed data.
 - [ ] Pending Len: export the documentation to PDF, build the PowerPoint from the slide outline, insert screenshots, and fill in names and speaking parts.
 
 ### Verification
 
-- [ ] Each of the nine documentation sections exists in order, and every class or file path it names exists in the repository.
-- [ ] Every presentation item from the brief maps to a slide heading and a demo step.
-- [ ] `.\scripts\check.ps1` still passes and exits 0.
+- [x] Each of the nine documentation sections exists in order, and every class or file path it names exists in the repository.
+- [x] Every presentation item from the brief maps to a slide heading and a demo step.
+- [x] `.\scripts\check.ps1` still passes and exits 0.
 
 ### Review and checkpoint
 
-- [ ] Review, update plan and handoff, stage only phase paths, commit, and verify.
+- [x] Review, update plan and handoff, stage only phase paths, commit, and verify.
 
 Checkpoint message: `docs: add project documentation, presentation, and team guide`
 
