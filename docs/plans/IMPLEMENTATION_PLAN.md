@@ -141,39 +141,39 @@ Warned, not failed:
 ## Phase 1: Project skeleton runs and checks run
 
 Requirements: FEAT-001 (window only), project setup from ARCHITECTURE r5.
-State: Approved, not started
+State: Complete
 
 ### Tasks
 
-- [ ] Confirm Liberica Full JDK 21 is installed and on `PATH`; if not, stop and ask Len to install it.
-- [ ] Commit the uncommitted planning files and design assets first, if Len has not, as `docs: add implementation plan, handoff, team guide, and design assets`, so phase 1 starts from a clean tree.
-- [ ] Reconcile the untracked `.idea/` folder: rename the module to `jollibye` (`jollibye.iml`), set the project SDK to Liberica 21 and language level 21, and mark `src/main/java`, `src/main/resources`, and `src/test/java` as roots.
-- [ ] The SDK name in `misc.xml` must match what Len's IntelliJ calls the Liberica 21 SDK; record the name used and add "open the project in IntelliJ and confirm the SDK resolves" to the pending-Len list.
-- [ ] Add `out/` and `data/` to the root `.gitignore`; `.idea/.gitignore` already ignores `workspace.xml` and `shelf/`; then commit only the shared `.idea` files.
-- [ ] Create `jollibye.Launcher` with `main` that calls `Application.launch(App.class, args)`.
-- [ ] Create `jollibye.App` that opens a full-screen stage with the logo and loads `/jollibye/jollibye.css`.
-- [ ] Create `jollibye.checks.CheckRunner`, a small `Check` interface, and a tiny assertion helper, all in `src/test/java`.
-- [ ] Add `ArchitectureChecks`, the boundary check: fail if `javafx` is imported outside `jollibye.ui`, `jollibye.App`, and `jollibye.Launcher`, or if `java.io` or `java.nio.file` is imported outside `jollibye.persistence` and `jollibye.checks`, plus every rule in "Architecture guardrails".
-- [ ] Give `ArchitectureChecks` its own self-check: run its scanner over a few in-memory sample sources (one clean, one per rule) and confirm it flags exactly the bad ones.
-- [ ] Add the file-size warning for every Java file over 300 lines.
-- [ ] Add `scripts/check.ps1`, `scripts/run.ps1`, and `scripts/smoke.ps1`.
-- [ ] Add shared IntelliJ run configurations "Jollibye" and "Checks".
-- [ ] Add the IntelliJ JAR artifact `jollibye.jar` with `Main-Class: jollibye.Launcher` and resources included.
+- [x] Confirm Liberica Full JDK 21 is installed and on `PATH`; if not, stop and ask Len to install it.
+- [x] Commit the uncommitted planning files and design assets first, if Len has not, as `docs: add implementation plan, handoff, team guide, and design assets`, so phase 1 starts from a clean tree.
+- [x] Reconcile the untracked `.idea/` folder: rename the module to `jollibye` (`jollibye.iml`), set the project SDK to Liberica 21 and language level 21, and mark `src/main/java`, `src/main/resources`, and `src/test/java` as roots.
+- [x] The SDK name in `misc.xml` must match what Len's IntelliJ calls the Liberica 21 SDK; record the name used and add "open the project in IntelliJ and confirm the SDK resolves" to the pending-Len list.
+- [x] Add `out/` and `data/` to the root `.gitignore`; `.idea/.gitignore` already ignores `workspace.xml` and `shelf/`; then commit only the shared `.idea` files.
+- [x] Create `jollibye.Launcher` with `main` that calls `Application.launch(App.class, args)`.
+- [x] Create `jollibye.App` that opens a full-screen stage with the logo and loads `/jollibye/jollibye.css`.
+- [x] Create `jollibye.checks.CheckRunner`, a small `Check` interface, and a tiny assertion helper, all in `src/test/java`.
+- [x] Add `ArchitectureChecks`, the boundary check: fail if `javafx` is imported outside `jollibye.ui`, `jollibye.App`, and `jollibye.Launcher`, or if `java.io` or `java.nio.file` is imported outside `jollibye.persistence` and `jollibye.checks`, plus every rule in "Architecture guardrails".
+- [x] Give `ArchitectureChecks` its own self-check: run its scanner over a few in-memory sample sources (one clean, one per rule) and confirm it flags exactly the bad ones.
+- [x] Add the file-size warning for every Java file over 300 lines.
+- [x] Add `scripts/check.ps1`, `scripts/run.ps1`, and `scripts/smoke.ps1`.
+- [x] Add shared IntelliJ run configurations "Jollibye" and "Checks".
+- [x] Add the IntelliJ JAR artifact `jollibye.jar` with `Main-Class: jollibye.Launcher` and resources included.
 
 ### Verification
 
-- [ ] `.\scripts\check.ps1` prints the boundary and size checks as passed and exits 0.
-- [ ] Break one rule on purpose in a scratch file, confirm `check.ps1` exits non-zero and names it, then delete the scratch file; record the output.
-- [ ] `.\scripts\smoke.ps1` exits 0.
+- [x] `.\scripts\check.ps1` prints the boundary and size checks as passed and exits 0.
+- [x] Break one rule on purpose in a scratch file, confirm `check.ps1` exits non-zero and names it, then delete the scratch file; record the output.
+- [x] `.\scripts\smoke.ps1` exits 0.
 - [ ] Pending Len: `.\scripts\run.ps1` opens a full-screen window showing the logo; screenshot.
-- [ ] Results go in `docs/evidence/PHASE-01.md`.
+- [x] Results go in `docs/evidence/PHASE-01.md`.
 
 ### Review and checkpoint
 
-- [ ] Review correctness, scope, dependencies, and unrelated changes.
-- [ ] Update plan, evidence, and `HANDOFF.md`.
-- [ ] Stage only reviewed phase-related paths and verify the staged diff.
-- [ ] Commit and verify Git reports success.
+- [x] Review correctness, scope, dependencies, and unrelated changes.
+- [x] Update plan, evidence, and `HANDOFF.md`.
+- [x] Stage only reviewed phase-related paths and verify the staged diff.
+- [x] Commit and verify Git reports success.
 
 Checkpoint message: `chore: set up JavaFX project skeleton and check runner`
 

@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Jollibye" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="jollibye.Launcher" />
+    <module name="jollibye" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

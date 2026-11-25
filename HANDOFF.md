@@ -1,8 +1,8 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-11-25T10:00:27+08:00
-State: Approved, ready for phase 1 once the JDK is installed
+Updated: 2026-11-25T10:33:00+08:00
+State: In progress - phase 1 complete, starting phase 2
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
 
@@ -67,7 +67,7 @@ The untracked `.idea/` folder is Len's IntelliJ setup; phase 1 reconciles it and
 
 | Phase | State | Checkpoint commit |
 | --- | --- | --- |
-| 1 Project skeleton and checks | Not started | - |
+| 1 Project skeleton and checks | Complete | `chore: set up JavaFX project skeleton and check runner` |
 | 2 Search and sort algorithms | Not started | - |
 | 3 Domain model and validation | Not started | - |
 | 4 State and persistence | Not started | - |
@@ -80,25 +80,24 @@ The untracked `.idea/` folder is Len's IntelliJ setup; phase 1 reconciles it and
 
 ## Checks and evidence
 
-No checks have run; there is no code yet.
+- Phase 1 (`docs/evidence/PHASE-01.md`): Liberica Full JDK 21.0.13.1 and `javafx.controls` verified, `.\scripts\check.ps1` passed (1 passed, 0 failed), intentional scratch boundary violation failed with exit 1 as expected, and `.\scripts\smoke.ps1` passed (exit 0).
 The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 500 (Bye-Bee) and 1280 by 420 (logo) and checked by eye.
-Environment observed on 2026-11-25T09:48:22+08:00: `java -version` reports Oracle JDK 24.0.2, and Liberica Full JDK 21 is not installed.
 
 ## Pending Len checks
 
 Gemini adds each check that needs a person here, with its phase and evidence file.
 
-- None yet.
+- Phase 1 (`docs/evidence/PHASE-01.md`): Open the project in IntelliJ IDEA and confirm SDK `liberica-21` resolves.
+- Phase 1 (`docs/evidence/PHASE-01.md`): Run `.\scripts\run.ps1`, confirm the full-screen window shows the logo cleanly, and take a screenshot.
 
 ## Blockers and attempts
 
 | Problem | Fix-and-check attempts used (maximum 3) | Changes tried and observed result | Required decision or access |
 | --- | --- | --- | --- |
-| Liberica Full JDK 21 not installed | 0 | Not a code problem; observed with `java -version` | Len installs it, for example with `winget install BellSoft.LibericaJDK.21.Full`, and puts it first on `PATH` |
+| None currently active | 0 | Liberica Full JDK 21 installed and verified on 2026-11-25T10:30:05+08:00 | None |
 
 Do not reset a count on a new session or silently reinterpret a failed check as passing.
 
 ## Next action
 
-Len installs Liberica Full JDK 21; then Gemini starts phase 1 by running `java -version` and `java --list-modules | findstr javafx`.
-If either still shows no Liberica 21 or no `javafx.controls`, Gemini stops and reports without writing code.
+Execute phase 2 (hand-written search and sort algorithms) and continue through phase 10.

@@ -1,0 +1,12 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="jollibye:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/jollibye_jar</output-path>
+    <root id="archive" name="jollibye.jar">
+      <element id="module-output" name="jollibye" />
+      <element id="dir-copy" path="$PROJECT_DIR$/src/main/resources" />
+      <element id="directory" name="META-INF">
+        <element id="file-copy" path="$PROJECT_DIR$/META-INF/MANIFEST.MF" output-file-name="MANIFEST.MF" />
+      </element>
+    </root>
+  </artifact>
+</component>
