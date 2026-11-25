@@ -23,6 +23,7 @@ public final class CheckRunner {
         checks.add(new AnalyticsServiceChecks());
         checks.add(new AuthServiceChecks());
         checks.add(new RestartChecks());
+        checks.add(new UiCommonChecks());
 
         int passed = 0;
         int failed = 0;

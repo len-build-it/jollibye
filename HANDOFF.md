@@ -1,8 +1,8 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-11-25T10:48:00+08:00
-State: In progress - phase 5 complete, starting phase 6
+Updated: 2026-11-25T10:51:45+08:00
+State: In progress - phase 6 complete, starting phase 7
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
 
@@ -71,8 +71,8 @@ The untracked `.idea/` folder is Len's IntelliJ setup; phase 1 reconciles it and
 | 2 Search and sort algorithms | Complete | `feat: add hand-written search and sort algorithms` (`823ba49`) |
 | 3 Domain model and validation | Complete | `feat: add domain model, catalog, validation, and family bundle recursion` (`77d2294`) |
 | 4 State and persistence | Complete | `feat: add in-memory state and text-file persistence` (`6f67668`) |
-| 5 Feature services | Complete | `feat: add booking, approval, records, waitlist, activity, analytics, and auth services` |
-| 6 UI foundation and staff access | Not started | - |
+| 5 Feature services | Complete | `feat: add booking, approval, records, waitlist, activity, analytics, and auth services` (`39b2d28`) |
+| 6 UI foundation and staff access | Complete | `feat: add kiosk shell, navigation, notifications, and staff login` |
 | 7 Kiosk ordering | Not started | - |
 | 8 Staff back office | Not started | - |
 | 9 Release build and walkthrough | Not started | - |
@@ -85,6 +85,7 @@ The untracked `.idea/` folder is Len's IntelliJ setup; phase 1 reconciles it and
 - Phase 3 (`docs/evidence/PHASE-03.md`): `.\scripts\check.ps1` passed 5 checks including `DomainChecks`, `ValidatorChecks`, and `FamilyBundleChecks` (0 failed, zero warnings).
 - Phase 4 (`docs/evidence/PHASE-04.md`): `.\scripts\check.ps1` passed 6 checks including `PersistenceChecks` (0 failed, zero warnings).
 - Phase 5 (`docs/evidence/PHASE-05.md`): `.\scripts\check.ps1` passed 14 checks covering all feature services and close-and-reopen undo persistence (`RestartChecks`) (0 failed, zero warnings).
+- Phase 6 (`docs/evidence/PHASE-06.md`): `.\scripts\check.ps1` passed 15 checks and `.\scripts\smoke.ps1` exited 0 on S01 Attract screen.
 The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 500 (Bye-Bee) and 1280 by 420 (logo) and checked by eye.
 
 ## Pending Len checks
@@ -93,6 +94,7 @@ Gemini adds each check that needs a person here, with its phase and evidence fil
 
 - Phase 1 (`docs/evidence/PHASE-01.md`): Open the project in IntelliJ IDEA and confirm SDK `liberica-21` resolves.
 - Phase 1 (`docs/evidence/PHASE-01.md`): Run `.\scripts\run.ps1`, confirm the full-screen window shows the logo cleanly, and take a screenshot.
+- Phase 6 (`docs/evidence/PHASE-06.md`): Walk through S01 Attract, S02 Home, S11 About, Back, S12 Staff Login (wrong password + valid login), S14 Staff menu, Logout confirm, secret triggers (5 logo clicks / `Ctrl+Shift+A`), 60s idle return, verify window close button does nothing, and screenshot each screen.
 
 ## Blockers and attempts
 
@@ -104,4 +106,4 @@ Do not reset a count on a new session or silently reinterpret a failed check as 
 
 ## Next action
 
-Execute phase 6 (UI foundation, kiosk shell, and staff access) and continue through phase 10.
+Execute phase 7 (kiosk ordering, waitlist, and Family Meal Deal) and continue through phase 10.

@@ -308,7 +308,7 @@ Checkpoint message: `feat: add booking, approval, records, waitlist, activity, a
 ## Phase 6: UI foundation, kiosk shell, and staff access
 
 Requirements: FEAT-001, FEAT-002, screens S01, S02, S11, S12, S14, S22, S23, S24, S27, REQ-050 to REQ-056.
-State: Approved, not started
+State: Complete
 
 - REQ-050: The stage is full screen, the full-screen exit key is disabled, and the window close request is consumed.
 - REQ-051: A `Navigator` swaps the scene root, and every screen has Back or Home.
@@ -320,21 +320,21 @@ State: Approved, not started
 
 ### Tasks
 
-- [ ] Write `jollibye.ui.common`: `Navigator`, `Notifier`, `IdleTimer`, `Images`, `Copy` (all pun text in one place), and shared buttons, fields, and banners styled by `jollibye.css`.
-- [ ] Write `App` as the composition root: load the store, show the `LoadReport` to staff if it is not empty, and build services.
-- [ ] Build S01 Attract, S02 Home, S11 About, S12 Staff Login, and the S14 staff shell with its side menu.
-- [ ] Use `byebee-wave.png`, `byebee-celebrate.png`, and `byebee-sorry.png` for welcome, success, and error or empty states.
+- [x] Write `jollibye.ui.common`: `Navigator`, `Notifier`, `IdleTimer`, `Images`, `Copy` (all pun text in one place), and shared buttons, fields, and banners styled by `jollibye.css`.
+- [x] Write `App` as the composition root: load the store, show the `LoadReport` to staff if it is not empty, and build services.
+- [x] Build S01 Attract, S02 Home, S11 About, S12 Staff Login, and the S14 staff shell with its side menu.
+- [x] Use `byebee-wave.png`, `byebee-celebrate.png`, and `byebee-sorry.png` for welcome, success, and error or empty states.
 
 ### Verification
 
-- [ ] `.\scripts\check.ps1` passes and exits 0.
-- [ ] `.\scripts\smoke.ps1` exits 0 with the attract screen showing.
+- [x] `.\scripts\check.ps1` passes and exits 0.
+- [x] `.\scripts\smoke.ps1` exits 0 with the attract screen showing.
 - [ ] Pending Len: attract, tap to home, About, Back, Staff Login with a wrong password (error), correct login, logout (confirm), secret trigger, idle return to attract, close button does nothing; screenshot each screen.
-- [ ] Results go in `docs/evidence/PHASE-06.md`.
+- [x] Results go in `docs/evidence/PHASE-06.md`.
 
 ### Review and checkpoint
 
-- [ ] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
+- [x] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
 
 Checkpoint message: `feat: add kiosk shell, navigation, notifications, and staff login`
 
