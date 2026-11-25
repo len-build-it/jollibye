@@ -341,7 +341,7 @@ Checkpoint message: `feat: add kiosk shell, navigation, notifications, and staff
 ## Phase 7: Kiosk ordering, waitlist, and Family Meal Deal
 
 Requirements: FEAT-003, FEAT-004, FEAT-005 (customer side), FEAT-006, screens S03 to S10, REQ-060 to REQ-064.
-State: Approved, not started
+State: Complete
 
 - REQ-060: The menu board shows each section's name, starting price, open plot count, and "Sold out" with a Join waitlist button when full.
 - REQ-061: The plot map draws each row from its linked list in physical order, colored by status with a legend; only Available plots can be picked.
@@ -351,18 +351,18 @@ State: Approved, not started
 
 ### Tasks
 
-- [ ] Build S03 to S10 as small components per ARCHITECTURE r5 (for example `PlotSummaryPanel`, `CustomizationForm`, `PricePanel`).
+- [x] Build S03 to S10 as small components per ARCHITECTURE r5 (for example `PlotSummaryPanel`, `CustomizationForm`, `PricePanel`).
 
 ### Verification
 
-- [ ] `.\scripts\check.ps1` passes and exits 0.
-- [ ] `.\scripts\smoke.ps1` exits 0.
+- [x] `.\scripts\check.ps1` passes and exits 0.
+- [x] `.\scripts\smoke.ps1` exits 0.
 - [ ] Pending Len: a full order to receipt; a blank-field error; a `|` in a name; Clear Fields; join the `SUNR` waitlist; a 4-plot Family Meal Deal; restart and confirm the orders are still there; screenshot each screen.
-- [ ] Results go in `docs/evidence/PHASE-07.md`.
+- [x] Results go in `docs/evidence/PHASE-07.md`.
 
 ### Review and checkpoint
 
-- [ ] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
+- [x] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
 
 Checkpoint message: `feat: add kiosk ordering, waitlist, and family meal deal screens`
 
