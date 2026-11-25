@@ -1,7 +1,7 @@
 # Specification index
 
 Created: 2026-11-21T15:17:42+08:00
-Updated: 2026-11-21T18:14:35+08:00
+Updated: 2026-11-25T10:00:27+08:00
 
 | Category | ID | Current path | Revision | Status | Replaces |
 | --- | --- | --- | --- | --- | --- |
@@ -9,6 +9,9 @@ Updated: 2026-11-21T18:14:35+08:00
 | Product | CONSTRAINTS | [product/CONSTRAINTS.md](product/CONSTRAINTS.md) | 8 | Approved | - |
 | Product | DATA_MODEL | [product/DATA_MODEL.md](product/DATA_MODEL.md) | 4 | Approved | - |
 | Product | ARCHITECTURE | [product/ARCHITECTURE.md](product/ARCHITECTURE.md) | 5 | Approved | - |
-| Design | DESIGN_HANDOFF | [design/DESIGN_HANDOFF.md](design/DESIGN_HANDOFF.md) | 1 | Approved | - |
+| Design | DESIGN_HANDOFF | [design/DESIGN_HANDOFF.md](design/DESIGN_HANDOFF.md) | 1 | Draft | - |
+| Plan | IMPLEMENTATION_PLAN | [plans/IMPLEMENTATION_PLAN.md](plans/IMPLEMENTATION_PLAN.md) | 2 | Approved | - |
+| Team | TEAM_GUIDE | [team/TEAM_GUIDE.md](team/TEAM_GUIDE.md) | 1 | Draft | - |
 
-No feature specs, implementation plan, or `HANDOFF.md` exist yet.
+The current handoff is [../HANDOFF.md](../HANDOFF.md).
+The current implementation plan is `plans/IMPLEMENTATION_PLAN.md`, one plan for all features in place of separate feature specs.
