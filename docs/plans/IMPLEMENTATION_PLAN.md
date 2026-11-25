@@ -209,7 +209,7 @@ Checkpoint message: `feat: add hand-written search and sort algorithms`
 ## Phase 3: Domain model and validation
 
 Requirements: REQ-010 to REQ-016.
-State: Approved, not started
+State: Complete
 
 - REQ-010: `Money` stores whole centavos as a `long`, adds and multiplies without floating point, and formats as `₱185,000.00`.
 - REQ-011: `Section`, `Plot`, `Booking`, `WaitlistEntry`, and `ActivityEntry` hold the fields in DATA_MODEL r4.
@@ -221,18 +221,18 @@ State: Approved, not started
 
 ### Tasks
 
-- [ ] Write the domain classes in `jollibye.domain`, one type per file.
-- [ ] Write `FamilyBundle` and `BundleNode` with the recursive methods and a header comment explaining the base case and the recursive step.
-- [ ] Write `DomainChecks`, `ValidatorChecks`, and `FamilyBundleChecks` (one plot, three plots with discount, six plots).
+- [x] Write the domain classes in `jollibye.domain`, one type per file.
+- [x] Write `FamilyBundle` and `BundleNode` with the recursive methods and a header comment explaining the base case and the recursive step.
+- [x] Write `DomainChecks`, `ValidatorChecks`, and `FamilyBundleChecks` (one plot, three plots with discount, six plots).
 
 ### Verification
 
-- [ ] `.\scripts\check.ps1` passes all checks and exits 0.
-- [ ] Results go in `docs/evidence/PHASE-03.md`.
+- [x] `.\scripts\check.ps1` passes all checks and exits 0.
+- [x] Results go in `docs/evidence/PHASE-03.md`.
 
 ### Review and checkpoint
 
-- [ ] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
+- [x] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
 
 Checkpoint message: `feat: add domain model, catalog, validation, and family bundle recursion`
 

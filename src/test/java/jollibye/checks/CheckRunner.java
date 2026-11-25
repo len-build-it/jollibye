@@ -11,6 +11,9 @@ public final class CheckRunner {
         List<Check> checks = new ArrayList<>();
         checks.add(new ArchitectureChecks());
         checks.add(new AlgorithmChecks());
+        checks.add(new DomainChecks());
+        checks.add(new ValidatorChecks());
+        checks.add(new FamilyBundleChecks());
 
         int passed = 0;
         int failed = 0;

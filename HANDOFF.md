@@ -1,8 +1,8 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-11-25T10:35:25+08:00
-State: In progress - phase 2 complete, starting phase 3
+Updated: 2026-11-25T10:38:20+08:00
+State: In progress - phase 3 complete, starting phase 4
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
 
@@ -68,8 +68,8 @@ The untracked `.idea/` folder is Len's IntelliJ setup; phase 1 reconciles it and
 | Phase | State | Checkpoint commit |
 | --- | --- | --- |
 | 1 Project skeleton and checks | Complete | `chore: set up JavaFX project skeleton and check runner` (`cb5b962`) |
-| 2 Search and sort algorithms | Complete | `feat: add hand-written search and sort algorithms` |
-| 3 Domain model and validation | Not started | - |
+| 2 Search and sort algorithms | Complete | `feat: add hand-written search and sort algorithms` (`823ba49`) |
+| 3 Domain model and validation | Complete | `feat: add domain model, catalog, validation, and family bundle recursion` |
 | 4 State and persistence | Not started | - |
 | 5 Feature services | Not started | - |
 | 6 UI foundation and staff access | Not started | - |
@@ -82,6 +82,7 @@ The untracked `.idea/` folder is Len's IntelliJ setup; phase 1 reconciles it and
 
 - Phase 1 (`docs/evidence/PHASE-01.md`): Liberica Full JDK 21.0.13.1 and `javafx.controls` verified, `.\scripts\check.ps1` passed (1 passed, 0 failed), intentional scratch boundary violation failed with exit 1 as expected, and `.\scripts\smoke.ps1` passed (exit 0).
 - Phase 2 (`docs/evidence/PHASE-02.md`): `.\scripts\check.ps1` passed `ArchitectureChecks` and `AlgorithmChecks` (2 passed, 0 failed, zero warnings).
+- Phase 3 (`docs/evidence/PHASE-03.md`): `.\scripts\check.ps1` passed 5 checks including `DomainChecks`, `ValidatorChecks`, and `FamilyBundleChecks` (0 failed, zero warnings).
 The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 500 (Bye-Bee) and 1280 by 420 (logo) and checked by eye.
 
 ## Pending Len checks
@@ -101,4 +102,4 @@ Do not reset a count on a new session or silently reinterpret a failed check as 
 
 ## Next action
 
-Execute phase 3 (domain model and validation) and continue through phase 10.
+Execute phase 4 (in-memory state and text-file persistence) and continue through phase 10.
