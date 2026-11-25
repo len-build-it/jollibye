@@ -180,7 +180,7 @@ Checkpoint message: `chore: set up JavaFX project skeleton and check runner`
 ## Phase 2: Hand-written search and sort algorithms
 
 Requirements: REQ-001 to REQ-005.
-State: Approved, not started
+State: Complete
 
 - REQ-001: `LinearSearch.findAll(List<T>, Predicate<T>)` returns every match in list order, and `findFirst` returns the first index or -1.
 - REQ-002: `BinarySearch.indexOf(List<T>, key, Comparator)` works on a list sorted by that comparator and returns the index or -1; it is iterative, and a recursive variant may be added for the presentation.
@@ -190,19 +190,19 @@ State: Approved, not started
 
 ### Tasks
 
-- [ ] Write `jollibye.algorithms.LinearSearch`, `BinarySearch`, `MergeSort`, `InsertionSort`, and a `SortAlgorithm` enum (MERGE, INSERTION) that picks one.
-- [ ] Each file has a short header comment explaining the algorithm and its time complexity, ready for the presentation.
-- [ ] Write `AlgorithmChecks` covering empty lists, one item, duplicates (stability), already sorted, reverse sorted, descending comparators, found and not-found keys, and first and last positions.
-- [ ] Add the banned-call scan from REQ-005 to the boundary check.
+- [x] Write `jollibye.algorithms.LinearSearch`, `BinarySearch`, `MergeSort`, `InsertionSort`, and a `SortAlgorithm` enum (MERGE, INSERTION) that picks one.
+- [x] Each file has a short header comment explaining the algorithm and its time complexity, ready for the presentation.
+- [x] Write `AlgorithmChecks` covering empty lists, one item, duplicates (stability), already sorted, reverse sorted, descending comparators, found and not-found keys, and first and last positions.
+- [x] Add the banned-call scan from REQ-005 to the boundary check.
 
 ### Verification
 
-- [ ] `.\scripts\check.ps1` passes every algorithm check and exits 0.
-- [ ] Results go in `docs/evidence/PHASE-02.md`.
+- [x] `.\scripts\check.ps1` passes every algorithm check and exits 0.
+- [x] Results go in `docs/evidence/PHASE-02.md`.
 
 ### Review and checkpoint
 
-- [ ] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
+- [x] Review, update plan, evidence, and handoff, stage only phase paths, commit, and verify.
 
 Checkpoint message: `feat: add hand-written search and sort algorithms`
 

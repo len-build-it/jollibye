@@ -10,6 +10,7 @@ public final class CheckRunner {
     public static void main(String[] args) {
         List<Check> checks = new ArrayList<>();
         checks.add(new ArchitectureChecks());
+        checks.add(new AlgorithmChecks());
 
         int passed = 0;
         int failed = 0;

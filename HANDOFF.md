@@ -1,8 +1,8 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-11-25T10:33:00+08:00
-State: In progress - phase 1 complete, starting phase 2
+Updated: 2026-11-25T10:35:25+08:00
+State: In progress - phase 2 complete, starting phase 3
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
 
@@ -67,8 +67,8 @@ The untracked `.idea/` folder is Len's IntelliJ setup; phase 1 reconciles it and
 
 | Phase | State | Checkpoint commit |
 | --- | --- | --- |
-| 1 Project skeleton and checks | Complete | `chore: set up JavaFX project skeleton and check runner` |
-| 2 Search and sort algorithms | Not started | - |
+| 1 Project skeleton and checks | Complete | `chore: set up JavaFX project skeleton and check runner` (`cb5b962`) |
+| 2 Search and sort algorithms | Complete | `feat: add hand-written search and sort algorithms` |
 | 3 Domain model and validation | Not started | - |
 | 4 State and persistence | Not started | - |
 | 5 Feature services | Not started | - |
@@ -81,6 +81,7 @@ The untracked `.idea/` folder is Len's IntelliJ setup; phase 1 reconciles it and
 ## Checks and evidence
 
 - Phase 1 (`docs/evidence/PHASE-01.md`): Liberica Full JDK 21.0.13.1 and `javafx.controls` verified, `.\scripts\check.ps1` passed (1 passed, 0 failed), intentional scratch boundary violation failed with exit 1 as expected, and `.\scripts\smoke.ps1` passed (exit 0).
+- Phase 2 (`docs/evidence/PHASE-02.md`): `.\scripts\check.ps1` passed `ArchitectureChecks` and `AlgorithmChecks` (2 passed, 0 failed, zero warnings).
 The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 500 (Bye-Bee) and 1280 by 420 (logo) and checked by eye.
 
 ## Pending Len checks
@@ -100,4 +101,4 @@ Do not reset a count on a new session or silently reinterpret a failed check as 
 
 ## Next action
 
-Execute phase 2 (hand-written search and sort algorithms) and continue through phase 10.
+Execute phase 3 (domain model and validation) and continue through phase 10.

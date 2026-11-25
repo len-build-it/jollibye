@@ -86,5 +86,8 @@ public final class ArchitectureChecks implements Check {
 
         String importApp = "package jollibye.ui.common;\nimport jollibye.App;\npublic class Bad {}\n";
         Assert.assertFalse(SourceScanner.scanSource("Bad.java", importApp).isEmpty(), "Must flag importing jollibye.App");
+
+        String listSortInAlgo = "package jollibye.algorithms;\nimport java.util.List;\npublic class Bad { void f(List<String> x) { x.sort(null); } }\n";
+        Assert.assertFalse(SourceScanner.scanSource("Bad.java", listSortInAlgo).isEmpty(), "Must flag list.sort in algorithms");
     }
 }

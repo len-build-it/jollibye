@@ -22,6 +22,7 @@ public final class SourceScanner {
     private static final Pattern PKG_PATTERN = Pattern.compile("^\\s*package\\s+([a-zA-Z0-9_.]+)\\s*;");
     private static final Pattern IMP_PATTERN = Pattern.compile("^\\s*import\\s+(?:static\\s+)?([a-zA-Z0-9_.*]+)\\s*;");
     private static final Pattern TYPE_PATTERN = Pattern.compile("\\b(class|interface|enum|record)\\s+[A-Za-z_][A-Za-z0-9_]*\\b");
+    private static final Pattern ALGO_DOT_SORT = Pattern.compile("(?<!MergeSort)(?<!InsertionSort)\\.sort\\s*\\(");
 
     private SourceScanner() {
     }
@@ -54,6 +55,9 @@ public final class SourceScanner {
                 if (line.contains(token)) {
                     errors.add(fileName + ":" + lineNo + ": banned usage '" + token + "'");
                 }
+            }
+            if (pkg.equals("jollibye.algorithms") && ALGO_DOT_SORT.matcher(line).find()) {
+                errors.add(fileName + ":" + lineNo + ": jollibye.algorithms must not call List.sort or built-in .sort(");
             }
             if (braceDepth == 0) {
                 Matcher typeMatcher = TYPE_PATTERN.matcher(line);
