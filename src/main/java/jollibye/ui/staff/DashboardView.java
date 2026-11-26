@@ -10,6 +10,7 @@ import javafx.scene.chart.LineChart;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
@@ -65,7 +66,7 @@ public final class DashboardView {
         addOnCard.setMinWidth(280);
         HBox chartRow2 = new HBox(16, lineCard, addOnCard);
 
-        VBox content = new VBox(18, new VBox(4, heading, subtitle), kpis, chartRow1, chartRow2);
+        VBox content = new VBox(18, new VBox(4, heading, subtitle), kpis, chartRow1, chartRow2, buildSqlExportCard(nav));
         content.setPadding(new Insets(20, 24, 28, 24));
 
         return UiControls.cleanScroll(content);
@@ -154,5 +155,21 @@ public final class DashboardView {
             box.getChildren().add(row);
         }
         return box;
+    }
+
+    private static VBox buildSqlExportCard(Navigator nav) {
+        Label heading = sectionHeading("SQL Database Export");
+        String path = nav.services().sqlExporter().outFile().toString();
+        Label pathLabel = UiControls.wrapLabel("⛀ " + path, "caption");
+        Label statusLabel = UiControls.wrapLabel(
+                "backend/jollibye_data.sql is refreshed automatically on every save. "
+                + "Open it in any SQL client or text editor to inspect live INSERT statements "
+                + "matching the schema in backend/schema.sql.",
+                "caption", "muted");
+        Button exportBtn = UiControls.secondaryButton("Re-export SQL Now", () -> {
+            nav.services().sqlExporter().export(nav.services().state());
+            nav.notifier().showSuccess("SQL exported to backend/jollibye_data.sql");
+        });
+        return UiControls.staffCard(heading, pathLabel, statusLabel, exportBtn);
     }
 }

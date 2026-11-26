@@ -13,6 +13,7 @@ import jollibye.analytics.AnalyticsService;
 import jollibye.auth.AuthService;
 import jollibye.booking.ApprovalService;
 import jollibye.booking.BookingService;
+import jollibye.persistence.SqlExporter;
 import jollibye.persistence.TextFileDataStore;
 import jollibye.records.RecordsService;
 import jollibye.store.CemeteryState;
@@ -44,8 +45,10 @@ public class App extends Application {
     public void start(Stage stage) {
         Clock clock = Clock.systemDefaultZone();
         TextFileDataStore store = new TextFileDataStore(Path.of("data"));
+        SqlExporter sqlExporter = new SqlExporter(Path.of("backend", "jollibye_data.sql"));
         CemeteryState state = new CemeteryState();
         LoadReport loadReport = store.load(state);
+        sqlExporter.export(state);
 
         Services services = new Services(
                 state,
@@ -57,7 +60,8 @@ public class App extends Application {
                 new AnalyticsService(state, store, clock),
                 new AuthService(state, store, clock),
                 loadReport,
-                () -> store.save(state)
+                sqlExporter,
+                () -> { store.save(state); sqlExporter.export(state); }
         );
 
         StackPane contentHost = new StackPane();
