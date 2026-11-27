@@ -17,7 +17,7 @@ public final class SourceScanner {
             "SortedList", "FilteredList", "TreeMap", "TreeSet", "PriorityQueue",
             "java.util.Stack", "java.util.concurrent", "javafx.concurrent",
             "new Thread", "synchronized", "java.util.Timer", "javafx.fxml",
-            "java.net", "java.sql", "List.sort"
+            "java.net", "List.sort"
     );
     private static final Pattern PKG_PATTERN = Pattern.compile("^\\s*package\\s+([a-zA-Z0-9_.]+)\\s*;");
     private static final Pattern IMP_PATTERN = Pattern.compile("^\\s*import\\s+(?:static\\s+)?([a-zA-Z0-9_.*]+)\\s*;");
@@ -91,9 +91,13 @@ public final class SourceScanner {
     }
 
     private static String checkImport(String pkg, String imp) {
-        if (imp.startsWith("java.net.") || imp.equals("java.net")
-                || imp.startsWith("java.sql.") || imp.equals("java.sql")) {
-            return "forbidden network or SQL import";
+        if (imp.startsWith("java.net.") || imp.equals("java.net")) {
+            return "forbidden network import";
+        }
+        // java.sql is allowed only inside jollibye.persistence (SqlExporter uses it)
+        if ((imp.startsWith("java.sql.") || imp.equals("java.sql"))
+                && !pkg.equals("jollibye.persistence")) {
+            return "java.sql is only permitted in jollibye.persistence";
         }
         if (pkg.equals("jollibye")) {
             return null;
