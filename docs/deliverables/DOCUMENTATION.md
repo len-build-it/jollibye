@@ -1,7 +1,7 @@
 # Jollibye - CC 104 Final Project Documentation
 
 Created: 2026-11-25T11:02:30+08:00
-Updated: 2026-12-05T18:10:00+08:00
+Updated: 2026-12-05T18:55:00+08:00
 Revision: 2
 Status: Draft for Len to review before PDF export
 Writing standard: ASD-STE100 Simplified Technical English (short sentences, active voice, one topic for each sentence)
@@ -116,7 +116,7 @@ The user cannot type the total.
 | --- | --- | --- |
 | Login Page | Staff Login screen | S12 |
 | Dashboard | Staff analytics dashboard, and the kiosk home screen for customers | S13, S02 |
-| Navigation Menu | Staff side menu, and the kiosk home tiles and step bar | S14, S02 |
+| Navigation Menu | Staff side menu, and the kiosk home cards and step bar | S14, S02 |
 | Input Forms | Customize order form, waitlist form, and staff booking form | S05, S10, S17 |
 | Data Table | Bookings, Plots, Pending Approvals, Waitlists, and Activity Log tables | S15, S18 to S21 |
 | Search Bar | Linear search box and "Find by ID" box on the Bookings and Plots screens | S15, S18 |
@@ -162,11 +162,11 @@ The data in the screenshots is fictional.
 
 ![S01 Attract screen](../evidence/screenshots/S01-attract.png)
 
-**S01 Attract screen.** The kiosk shows this screen when nobody uses it. A tap opens the home screen. The "Staff Login" link is in the bottom corner.
+**S01 Attract screen.** The kiosk shows this screen when nobody uses it. A photo of the memorial park fills the screen. A card in the center shows the logo, Bye-Bee, the slogan, and the "Dying to see you! Tap to start." button. A tap opens the home screen. The "Staff Login" link is in the bottom-right corner.
 
 ![S02 Home screen](../evidence/screenshots/S02-home.png)
 
-**S02 Home screen.** This is the customer dashboard and navigation menu. The tiles open Browse Plots, Family Meal Deal, Join Waitlist, and About.
+**S02 Home screen.** This is the customer dashboard and navigation menu. The large photo banner at the top has the "Start My Order" button, which opens the plot menu board. The cards below it open the Family Meal Deal, the waitlist ("Join Queue"), and the About screen. The "Staff Login" link is in the bottom-right corner.
 
 ![S03 Plot menu board](../evidence/screenshots/S03-plot-menu.png)
 
