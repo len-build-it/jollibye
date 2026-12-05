@@ -1,7 +1,7 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-11-25T13:42:30+08:00
+Updated: 2026-12-05T17:25:00+08:00
 State: Phases 1 to 10 + UI/POS responsive overhaul complete (automated + JavaFX responsive gates passed); pending Len AI product images, live walkthrough, and final export
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
@@ -92,6 +92,7 @@ The untracked `.idea/` folder is Len's IntelliJ setup; phase 1 reconciles it and
 - Phase 10 (`docs/evidence/PHASE-10.md`): Verified all 9 sections in `DOCUMENTATION.md`, all cited source paths exist, zero credential/hash leaks, `.\scripts\check.ps1` passed 15 checks, and `.\scripts\smoke.ps1` exited 0.
 - Post-phase UI & POS Flow Overhaul (approved in chat on 2026-11-25T13:29:38+08:00): Fixed Modena transparent-ScrollPane white-text bug, scaled responsive CSS tokens for 1280x720 to 1920x1080, rebuilt Kiosk flow into a Jollibee-style guided stepper with visual product cards, pure-Java live `HeadstonePreview`, and non-truncating Order Tray, made all Staff screens responsive, and added `docs/design/PRODUCT_IMAGES.md` for AI product mockups. Verified on 2026-11-25T13:42:13+08:00: `.\scripts\check.ps1` passed 15 checks (0 warnings), `.\scripts\responsive-test.ps1` passed across 1280x720 / 1366x768 / 1920x1080 for all Kiosk and Staff screens, `.\scripts\smoke.ps1` passed (exit 0), and `.\scripts\package.ps1` rebuilt `out\jollibye.jar`.
 The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 500 (Bye-Bee) and 1280 by 420 (logo) and checked by eye.
+- 2026-12-05 follow-up on branch `claude/project-thread-8ijody` (Claude Code): restored the check suite after the SQL exporter merge (`3591b70`), polished staff tables, dashboard charts, and kiosk stepper (`2d7a48f`), completed the SQL export and recorded the instructor's SQL approval in CONSTRAINTS r9, OVERVIEW r6, and ARCHITECTURE r6 (`7f04a92`), and added the 15 product images (`268a821`). Verified on 2026-12-05: `.\scripts\check.ps1` passed 16 checks and `.\scriptsesponsive-test.ps1` passed at all three sizes; `schema.sql` plus `jollibye_data.sql` loaded into SQLite with foreign keys on. The release JAR was not rebuilt.
 
 ## Pending Len checks
 
@@ -115,4 +116,4 @@ Do not reset a count on a new session or silently reinterpret a failed check as 
 
 ## Next action
 
-Len optionally generates the 13 AI product PNGs listed in `docs/design/PRODUCT_IMAGES.md` into `src/main/resources/jollibye/images/`, runs the pending manual walkthrough and screenshots (S01 to S27), and completes PDF/PowerPoint export.
+Merge branch `claude/project-thread-8ijody` into main, rebuild the JAR with `.\scripts\package.ps1`, then Len runs the pending manual walkthrough and screenshots (S01 to S27), and completes PDF/PowerPoint export.
