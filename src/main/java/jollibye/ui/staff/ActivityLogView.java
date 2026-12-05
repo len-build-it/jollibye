@@ -72,6 +72,7 @@ public final class ActivityLogView {
                 StaffTables.column("Timestamp", 180, a -> a.timestamp().format(DATE_FMT))
         );
         StaffTables.disableBuiltInSort(table);
+        StaffTables.fitColumnsToWidth(table);
         table.setPlaceholder(UiControls.emptyState("No Activity Yet", Copy.EMPTY_ACTIVITY));
         table.setItems(FXCollections.observableArrayList(entries));
         VBox.setVgrow(table, Priority.ALWAYS);

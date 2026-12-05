@@ -196,7 +196,7 @@
 }
 .combo-box .list-cell { -fx-text-fill: -jb-ink; }
 .text-area { -fx-pref-height: 86px; -fx-padding: 10px; }
-.text-area .content { -fx-background-color: transparent; }
+.text-area .content, .text-area .scroll-pane, .text-area .scroll-pane .viewport { -fx-background-color: transparent; }
 .text-field:focused, .text-area:focused {
     -fx-background-color: -jb-halo-sky, -jb-sky-deep, -jb-surface;
     -fx-background-insets: -3, 0, 2;
@@ -235,6 +235,19 @@
     -fx-background-color: -jb-red, -jb-red-soft;
     -fx-text-fill: -jb-red;
 }
+
+.button.idea-chip {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-min-height: 34px;
+    -fx-padding: 0 14px;
+    -fx-background-color: -jb-honey-edge, -jb-honey-soft;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 999px;
+    -fx-text-fill: -jb-ink;
+    -fx-cursor: hand;
+}
+.button.idea-chip:hover { -fx-background-color: -jb-honey-edge, -jb-honey; }
 
 /* ---------- Badges ---------- */
 .badge {
@@ -291,7 +304,7 @@
 .table-row-cell { -fx-background-color: -jb-line-soft, white; -fx-background-insets: 0, 0 0 1 0; -fx-cell-size: 42px; }
 .table-row-cell:selected { -fx-background-color: -jb-line-soft, -jb-honey-soft; }
 .table-row-cell:selected .text { -fx-fill: -jb-ink; }
-.table-cell { -fx-padding: 0 12px; -fx-alignment: center-left; }
+.table-cell { -fx-padding: 0 8px; -fx-alignment: center-left; }
 .table-cell.num { -fx-alignment: center-right; }
 
 /* ---------- Notifications ---------- */
@@ -313,10 +326,27 @@
     -fx-padding: 28px;
     -fx-effect: dropshadow(gaussian, rgba(43,26,18,0.35), 48, 0, 0, 18);
 }
-.dialog-pane > .content.label { -fx-font-size: 16px; -fx-text-fill: -jb-ink; }
+.dialog-pane > .content.label { -fx-font-size: 16px; -fx-text-fill: -jb-ink; -fx-wrap-text: true; }
 .scrim { -fx-background-color: rgba(43,26,18,0.55); }
 
 /* Segmented control for sort direction and algorithm */
 .segmented { -fx-background-color: -jb-sand; -fx-background-radius: 10px; -fx-padding: 3px; -fx-spacing: 4px; }
 .segmented .toggle-button { -fx-background-color: transparent; -fx-text-fill: -jb-occupied; -fx-font-size: 13px; -fx-font-weight: 600; -fx-background-radius: 8px; -fx-min-height: 34px; -fx-padding: 0 12px; }
 .segmented .toggle-button:selected { -fx-background-color: white; -fx-text-fill: -jb-ink; -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.15), 3, 0, 0, 1); }
+
+/* Charts: brand colors, matching the plot map legend (available, reserved, occupied). */
+.chart { CHART_COLOR_1: -jb-halo-line; CHART_COLOR_2: -jb-honey; CHART_COLOR_3: -jb-occupied; }
+.chart-pie { -fx-border-color: -jb-surface; -fx-border-width: 2px; }
+.bar-chart .default-color0.chart-bar { -fx-bar-fill: -jb-red; -fx-background-radius: 6px 6px 0 0; }
+.line-chart .default-color0.chart-series-line { -fx-stroke: -jb-red; -fx-stroke-width: 3px; }
+.line-chart .default-color0.chart-line-symbol { -fx-background-color: -jb-red, -jb-surface; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-vertical-grid-lines { -fx-stroke: transparent; }
+.chart-horizontal-grid-lines { -fx-stroke: -jb-line-soft; }
+.chart-legend { -fx-background-color: transparent; }
+.dialog-pane .button-bar .button {
+    -fx-font-size: 15px; -fx-font-weight: bold; -fx-min-height: 40px; -fx-padding: 0 22px;
+    -fx-background-color: -jb-line-strong, -jb-surface; -fx-background-insets: 0, 1;
+    -fx-background-radius: 999px; -fx-text-fill: -jb-ink;
+}
+.dialog-pane .button-bar .button:default { -fx-background-color: -jb-red-pressed, -jb-red; -fx-text-fill: white; }

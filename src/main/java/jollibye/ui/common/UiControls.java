@@ -166,7 +166,7 @@ public final class UiControls {
         bar.getStyleClass().add("stepper-bar");
         for (int i = 0; i < labels.length; i++) {
             int stepNo = i + 1;
-            String prefix = stepNo < activeStep ? "OK  " : (stepNo + ". ");
+            String prefix = stepNo < activeStep ? "✓  " : (stepNo + ". ");
             Label pill = new Label(prefix + labels[i]);
             pill.getStyleClass().add("step-pill");
             pill.setMinWidth(Region.USE_PREF_SIZE);
@@ -177,7 +177,7 @@ public final class UiControls {
             }
             bar.getChildren().add(pill);
             if (i < labels.length - 1) {
-                Label arrow = new Label(">");
+                Label arrow = new Label("›");
                 arrow.getStyleClass().add("caption");
                 bar.getChildren().add(arrow);
             }

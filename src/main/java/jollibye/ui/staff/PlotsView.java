@@ -66,6 +66,7 @@ public final class PlotsView {
                 })
         );
         StaffTables.disableBuiltInSort(table);
+        StaffTables.fitColumnsToWidth(table);
         table.setPlaceholder(UiControls.emptyState("No plots found", Copy.EMPTY_SEARCH));
         VBox.setVgrow(table, Priority.ALWAYS);
 

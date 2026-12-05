@@ -11,6 +11,7 @@ import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Window;
 import javafx.util.Duration;
@@ -128,5 +129,8 @@ public final class Notifier {
             pane.getStylesheets().add(stylesheetUrl);
         }
         pane.setMinWidth(480);
+        pane.setPrefWidth(520);
+        // Let the dialog grow to fit long messages instead of cutting them off.
+        pane.setMinHeight(Region.USE_PREF_SIZE);
     }
 }

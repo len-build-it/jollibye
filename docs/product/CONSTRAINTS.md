@@ -1,8 +1,8 @@
 # Shared constraints: Jollibye
 
 Created: 2026-11-21T15:17:42+08:00
-Updated: 2026-11-21T17:04:09+08:00
-Revision: 8
+Updated: 2026-12-05T17:05:00+08:00
+Revision: 9
 Status: Approved
 
 ## Platform and environment
@@ -17,7 +17,8 @@ Status: Approved
 - The deliverable must include the full source code and a runnable JAR.
 - Only the JDK, including its bundled JavaFX, is used; no library, build tool, or test framework is added.
 - Checks run through a hand-written check runner.
-- The system has no network, database, or SQL use.
+- The system has no network use and no live database connection.
+- The app also writes `backend/jollibye_data.sql`, a plain SQL script of its records matching `backend/schema.sql`; the instructor allowed this SQL use.
 - Records are saved to local text files, which the instructor allows.
 
 ## Quality and boundaries
@@ -145,3 +146,4 @@ Open:
 - Exact idle-timeout length; 60 seconds is proposed.
 
 Approval: Len approved revision 8 in chat on 2026-11-21T17:11:32+08:00.
+Revision 9 records the SQL export allowance; Len reported in chat on 2026-12-05T17:02:31+08:00 that the instructor allowed SQL use.

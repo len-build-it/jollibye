@@ -24,8 +24,14 @@ public final class StaffTables {
         col.setSortable(false);
         col.setReorderable(false);
         col.setPrefWidth(prefWidth);
+        col.setMinWidth(Math.round(prefWidth * 0.8));
         col.setCellValueFactory(data -> new ReadOnlyStringWrapper(getter.apply(data.getValue())));
         return col;
+    }
+
+    /** Shrinks columns to fit the table width so no column hides behind a sideways scroll. */
+    public static <S> void fitColumnsToWidth(TableView<S> table) {
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
     }
 
     public static <S> void disableBuiltInSort(TableView<S> table) {

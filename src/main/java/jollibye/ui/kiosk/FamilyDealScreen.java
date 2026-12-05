@@ -164,7 +164,7 @@ public final class FamilyDealScreen {
         StackPane leftHost = new StackPane(step1Content);
         HBox.setHgrow(leftHost, Priority.ALWAYS);
 
-        Button primaryBtn = UiControls.primaryButton("Next: Family Details ->", () -> { });
+        Button primaryBtn = UiControls.primaryButton("Next: Family Details →", () -> { });
         primaryBtn.setMaxWidth(Double.MAX_VALUE);
 
         Button backStepBtn = UiControls.secondaryButton("<- Back to Bundle", () -> { });
@@ -185,7 +185,7 @@ public final class FamilyDealScreen {
                             if (currentStep[0] == 2) {
                                 currentStep[0] = 1;
                                 leftHost.getChildren().setAll(step1Content);
-                                primaryBtn.setText("Next: Family Details ->");
+                                primaryBtn.setText("Next: Family Details →");
                                 backStepBtn.setVisible(false);
                                 backStepBtn.setManaged(false);
                                 if (scrollRef[0] != null) {
@@ -204,7 +204,7 @@ public final class FamilyDealScreen {
         Runnable showStep1 = () -> {
             currentStep[0] = 1;
             leftHost.getChildren().setAll(step1Content);
-            primaryBtn.setText("Next: Family Details ->");
+            primaryBtn.setText("Next: Family Details →");
             backStepBtn.setVisible(false);
             backStepBtn.setManaged(false);
             rebuildTop.run();
@@ -227,7 +227,7 @@ public final class FamilyDealScreen {
             nav.notifier().clearBanner();
             currentStep[0] = 2;
             leftHost.getChildren().setAll(guestForm.view());
-            primaryBtn.setText("Review Family Deal ->");
+            primaryBtn.setText("Review Family Deal →");
             backStepBtn.setVisible(true);
             backStepBtn.setManaged(true);
             rebuildTop.run();

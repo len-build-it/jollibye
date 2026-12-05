@@ -35,7 +35,7 @@ public final class DashboardView {
 
         Label heading = new Label("Business Analytics Dashboard");
         heading.getStyleClass().add("h2");
-        Label subtitle = new Label("Live on-demand metrics from CemeteryState (Approved + Occupied revenue).");
+        Label subtitle = new Label("Live numbers from current records. Revenue counts approved and occupied bookings.");
         subtitle.getStyleClass().add("caption");
 
         FlowPane kpis = new FlowPane(16, 16);
@@ -108,6 +108,7 @@ public final class DashboardView {
     private static BarChart<String, Number> buildSectionBar(DashboardMetrics m) {
         CategoryAxis xAxis = new CategoryAxis();
         NumberAxis yAxis = new NumberAxis();
+        xAxis.setTickLabelRotation(0);
         yAxis.setLabel("Pesos");
         BarChart<String, Number> chart = new BarChart<>(xAxis, yAxis);
         chart.setLegendVisible(false);
@@ -117,7 +118,7 @@ public final class DashboardView {
         XYChart.Series<String, Number> series = new XYChart.Series<>();
         for (SectionMetric sm : m.sectionMetrics()) {
             long pesos = sm.revenue().centavos() / 100L;
-            String label = sm.sectionId() + "\n(" + sm.bookingsCount() + " / " + sm.revenue().format() + ")";
+            String label = sm.sectionId() + " (" + sm.bookingsCount() + ")";
             series.getData().add(new XYChart.Data<>(label, pesos));
         }
         chart.getData().add(series);
@@ -138,7 +139,7 @@ public final class DashboardView {
             long pesos = m.dailyRevenueValues().get(i).centavos() / 100L;
             String dateLabel = m.dailyRevenueLabels().get(i);
             String shortDate = dateLabel.length() >= 10 ? dateLabel.substring(5) : dateLabel;
-            series.getData().add(new XYChart.Data<>(shortDate + "\n" + m.dailyRevenueValues().get(i).format(), pesos));
+            series.getData().add(new XYChart.Data<>(shortDate, pesos));
         }
         chart.getData().add(series);
         return chart;
@@ -159,15 +160,14 @@ public final class DashboardView {
 
     private static VBox buildSqlExportCard(Navigator nav) {
         Label heading = sectionHeading("SQL Database Export");
-        String path = nav.services().sqlExporter().outFile().toString();
-        Label pathLabel = UiControls.wrapLabel("⛀ " + path, "caption");
+        Label pathLabel = UiControls.wrapLabel("backend/jollibye_data.sql", "caption");
         Label statusLabel = UiControls.wrapLabel(
-                "backend/jollibye_data.sql is refreshed automatically on every save. "
+                "backend/jollibye_data.sql is refreshed when the app starts and closes, or with the button below. "
                 + "Open it in any SQL client or text editor to inspect live INSERT statements "
                 + "matching the schema in backend/schema.sql.",
                 "caption", "muted");
         Button exportBtn = UiControls.secondaryButton("Re-export SQL Now", () -> {
-            nav.services().sqlExporter().export(nav.services().state());
+            nav.services().exportSql().run();
             nav.notifier().showSuccess("SQL exported to backend/jollibye_data.sql");
         });
         return UiControls.staffCard(heading, pathLabel, statusLabel, exportBtn);

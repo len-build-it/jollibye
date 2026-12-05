@@ -84,12 +84,12 @@ public final class ProductCatalogUi {
     }
 
     public static Node headstoneVisual(Headstone headstone, double width, double height, double radius) {
-        var photo = Images.coverFrame(headstone(headstone).imagePath(), width, height, radius);
+        var photo = Images.fitFrame(headstone(headstone).imagePath(), width, height, radius);
         return photo != null ? photo : ProductArtwork.headstoneArt(headstone, width, height, radius);
     }
 
     public static Node addOnVisual(AddOn addOn, double width, double height, double radius) {
-        var photo = Images.coverFrame(addOn(addOn).imagePath(), width, height, radius);
+        var photo = Images.fitFrame(addOn(addOn).imagePath(), width, height, radius);
         return photo != null ? photo : ProductArtwork.addOnArt(addOn, width, height, radius);
     }
 
