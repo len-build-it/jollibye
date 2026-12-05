@@ -326,7 +326,7 @@
     -fx-padding: 28px;
     -fx-effect: dropshadow(gaussian, rgba(43,26,18,0.35), 48, 0, 0, 18);
 }
-.dialog-pane > .content.label { -fx-font-size: 16px; -fx-text-fill: -jb-ink; }
+.dialog-pane > .content.label { -fx-font-size: 16px; -fx-text-fill: -jb-ink; -fx-wrap-text: true; }
 .scrim { -fx-background-color: rgba(43,26,18,0.55); }
 
 /* Segmented control for sort direction and algorithm */
@@ -344,3 +344,9 @@
 .chart-vertical-grid-lines { -fx-stroke: transparent; }
 .chart-horizontal-grid-lines { -fx-stroke: -jb-line-soft; }
 .chart-legend { -fx-background-color: transparent; }
+.dialog-pane .button-bar .button {
+    -fx-font-size: 15px; -fx-font-weight: bold; -fx-min-height: 40px; -fx-padding: 0 22px;
+    -fx-background-color: -jb-line-strong, -jb-surface; -fx-background-insets: 0, 1;
+    -fx-background-radius: 999px; -fx-text-fill: -jb-ink;
+}
+.dialog-pane .button-bar .button:default { -fx-background-color: -jb-red-pressed, -jb-red; -fx-text-fill: white; }

@@ -92,6 +92,15 @@ public final class Validator {
         if (field == null || field.isBlank()) {
             return "Field";
         }
-        return Character.toUpperCase(field.charAt(0)) + field.substring(1);
+        // "buyerName" -> "Buyer name", "plotId" -> "Plot ID", so messages never show code names.
+        StringBuilder words = new StringBuilder();
+        for (int i = 0; i < field.length(); i++) {
+            char c = field.charAt(i);
+            if (i > 0 && Character.isUpperCase(c)) {
+                words.append(' ');
+            }
+            words.append(i == 0 ? Character.toUpperCase(c) : Character.toLowerCase(c));
+        }
+        return words.toString().replace(" id", " ID");
     }
 }
