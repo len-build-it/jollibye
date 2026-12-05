@@ -8,8 +8,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -22,10 +20,13 @@ import jollibye.ui.common.ProductCatalogUi;
 import jollibye.ui.common.UiControls;
 
 /**
- * S02: Jollibee POS-inspired Home screen with two visual hero choices ("Browse Plots" & "Family Meal Deal")
- * and a compact secondary strip for Waitlist and About, scaling cleanly from 1280x720 to 1920x1080.
+ * S02 Home: a wide photo banner with the greeting and "Start My Order", then a Family Meal Deal promo
+ * beside smaller Waitlist and About links, scaling from 1280x720 to 1920x1080.
  */
 public final class HomeScreen {
+    private static final double HERO_WIDTH = 1148;
+    private static final double HERO_HEIGHT = 300;
+
     private HomeScreen() {
     }
 
@@ -34,110 +35,101 @@ public final class HomeScreen {
         root.getStyleClass().add("kiosk");
         root.setTop(UiControls.kioskTopBar("Welcome to Jollibye", nav::goAttract, null, nav::recordLogoClick));
 
-        ImageView mascot = Images.view(Images.BYEBEE_WAVE, 86);
-        Label heading = new Label(Copy.SLOGAN);
-        heading.getStyleClass().add("h1");
-        Label subtitle = UiControls.wrapLabel(Copy.HOME_SUBTITLE, "body", "muted");
-        VBox greetingText = new VBox(2, heading, subtitle);
-        greetingText.setAlignment(Pos.CENTER_LEFT);
-
-        HBox heroHeader = new HBox(18, mascot, greetingText);
-        heroHeader.setAlignment(Pos.CENTER_LEFT);
-
-        GridPane primaryGrid = twoColGrid(20);
-        primaryGrid.add(heroCard(
-                false,
-                "START AN ORDER",
-                "badge-sample",
-                "Browse Plots",
-                "Explore 5 memorial neighborhoods with photos, live row maps, and custom headstones.",
-                "Open Menu Board",
-                "btn-primary",
-                nav::goPlotMenu), 0, 0);
-        primaryGrid.add(heroCard(
-                true,
-                "10% OFF FOR 3+ PLOTS",
-                "badge-gold",
-                "Family Meal Deal",
-                "Reserve 2 to 6 adjacent side-by-side plots together in one family bundle.",
-                "Build Family Deal",
-                "btn-accent",
-                nav::goFamilyDeal), 1, 0);
-
-        GridPane secondaryGrid = twoColGrid(20);
-        secondaryGrid.add(compactTile(
-                "Join Waitlist",
-                "Section sold out? Grab a FIFO queue ticket number.",
-                "Join Queue",
-                nav::goWaitlist), 0, 0);
-        secondaryGrid.add(compactTile(
-                "About & Credits",
-                "Student parody disclaimer, team info, and CC 104 details.",
-                "Read About",
-                nav::goAbout), 1, 0);
-
-        VBox content = new VBox(18, heroHeader, primaryGrid, secondaryGrid);
-        content.setPadding(new Insets(18, 36, 18, 36));
-        content.setMaxWidth(1220);
+        VBox content = new VBox(18, heroBanner(nav), lowerRow(nav));
+        content.setPadding(new Insets(20, 36, 18, 36));
+        content.setMaxWidth(HERO_WIDTH + 72);
         content.setAlignment(Pos.TOP_CENTER);
 
         VBox centerWrap = new VBox(content);
         centerWrap.setAlignment(Pos.TOP_CENTER);
         root.setCenter(UiControls.cleanScroll(centerWrap));
 
-        Label disclaimer = UiControls.wrapLabel(Copy.DISCLAIMER_SHORT, "caption");
         Button staffLink = UiControls.ghostButton("Staff Login", nav::openStaffLogin);
         staffLink.getStyleClass().add("btn-compact");
         staffLink.setMinWidth(Region.USE_PREF_SIZE);
         staffLink.setStyle("-fx-font-size: 14px; -fx-min-height: 34px; -fx-padding: 0 12px; -fx-text-fill: -jb-muted;");
 
-        HBox footer = new HBox(16, disclaimer, UiControls.spacer(), staffLink);
-        footer.setAlignment(Pos.CENTER_LEFT);
-        footer.setPadding(new Insets(8, 36, 12, 36));
-        footer.setStyle("-fx-background-color: -jb-cream; -fx-border-color: -jb-line transparent transparent transparent;");
+        HBox footer = new HBox(staffLink);
+        footer.setAlignment(Pos.CENTER_RIGHT);
+        footer.setPadding(new Insets(0, 36, 10, 36));
         root.setBottom(footer);
 
         return root;
     }
 
-    private static GridPane twoColGrid(double gap) {
-        GridPane grid = new GridPane();
-        grid.setHgap(gap);
-        grid.setVgap(gap);
-        ColumnConstraints c1 = new ColumnConstraints();
-        c1.setPercentWidth(50);
-        ColumnConstraints c2 = new ColumnConstraints();
-        c2.setPercentWidth(50);
-        grid.getColumnConstraints().addAll(c1, c2);
-        return grid;
+    /** One wide photo banner with the greeting and main call to action laid over it. */
+    private static StackPane heroBanner(Navigator nav) {
+        Node photo = ProductCatalogUi.heroVisual(false, HERO_WIDTH, HERO_HEIGHT, 20);
+        Region shade = new Region();
+        shade.setStyle("-fx-background-color: linear-gradient(to right, rgba(43,26,18,0.82) 0%, "
+                + "rgba(43,26,18,0.55) 38%, rgba(43,26,18,0) 68%); -fx-background-radius: 20px;");
+
+        Label eyebrow = UiControls.badge("NOW SERVING  ·  5 NEIGHBORHOODS", "badge-gold");
+        Label heading = new Label(Copy.SLOGAN);
+        heading.setStyle("-fx-font-size: 46px; -fx-font-weight: 800; -fx-text-fill: white;");
+        Label subtitle = new Label(Copy.HOME_SUBTITLE);
+        subtitle.setWrapText(true);
+        subtitle.setMaxWidth(470);
+        subtitle.setMinHeight(Region.USE_PREF_SIZE);
+        subtitle.setStyle("-fx-font-size: 17px; -fx-text-fill: rgba(255,255,255,0.92);");
+
+        Button order = UiControls.primaryButton("Start My Order  →", nav::goPlotMenu);
+        order.setMinWidth(Region.USE_PREF_SIZE);
+        Label hint = new Label("Browse plots, pick a row, build your combo.");
+        hint.setStyle("-fx-font-size: 14px; -fx-text-fill: rgba(255,255,255,0.8);");
+        VBox text = new VBox(12, eyebrow, heading, subtitle, new VBox(8, order, hint));
+        text.setPadding(new Insets(34, 40, 30, 40));
+        text.setMaxWidth(560);
+        text.setAlignment(Pos.CENTER_LEFT);
+
+        ImageView mascot = Images.view(Images.BYEBEE_WAVE, 150);
+        StackPane banner = new StackPane(photo, shade, text, mascot);
+        StackPane.setAlignment(text, Pos.CENTER_LEFT);
+        StackPane.setAlignment(mascot, Pos.BOTTOM_RIGHT);
+        StackPane.setMargin(mascot, new Insets(0, 34, 18, 0));
+        banner.setMaxSize(HERO_WIDTH, HERO_HEIGHT);
+        banner.setPrefSize(HERO_WIDTH, HERO_HEIGHT);
+        banner.setStyle("-fx-effect: dropshadow(gaussian, rgba(59,31,14,0.22), 18, 0, 0, 6); -fx-cursor: hand;");
+        banner.setOnMouseClicked(e -> nav.goPlotMenu());
+        return banner;
     }
 
-    private static VBox heroCard(
-            boolean familyDeal, String badgeText, String badgeClass,
-            String title, String description, String ctaLabel, String btnClass, Runnable action
-    ) {
-        Node art = ProductCatalogUi.heroVisual(familyDeal, 520, 146, 14);
-        Label pill = UiControls.badge(badgeText, badgeClass);
+    /** A wide Family Meal Deal promo beside two smaller stacked links, so the page reads like a menu board. */
+    private static HBox lowerRow(Navigator nav) {
+        Node art = ProductCatalogUi.heroVisual(true, 260, 176, 14);
+        Label pill = UiControls.badge("10% OFF FOR 3+ PLOTS", "badge-gold");
         StackPane visual = new StackPane(art, pill);
         StackPane.setAlignment(pill, Pos.TOP_LEFT);
         StackPane.setMargin(pill, new Insets(10));
-        visual.setMaxWidth(Double.MAX_VALUE);
 
-        Label titleLbl = new Label(title);
-        titleLbl.getStyleClass().add("h2");
-        Label descLbl = UiControls.wrapLabel(description, "small", "muted");
+        Label title = new Label("Family Meal Deal");
+        title.getStyleClass().add("h2");
+        Label desc = UiControls.wrapLabel(
+                "Keep the whole family together: 2 to 6 side-by-side plots in one bundle.", "body", "muted");
+        Button cta = UiControls.accentButton("Build Family Deal", nav::goFamilyDeal);
+        cta.setMinWidth(Region.USE_PREF_SIZE);
+        VBox text = new VBox(8, title, desc, UiControls.spacer(), cta);
+        text.setAlignment(Pos.TOP_LEFT);
+        HBox.setHgrow(text, Priority.ALWAYS);
+        VBox.setVgrow(text.getChildren().get(2), Priority.ALWAYS);
 
-        Button cta = new Button(ctaLabel);
-        cta.getStyleClass().add(btnClass);
-        cta.setMaxWidth(Double.MAX_VALUE);
-        cta.setOnAction(e -> action.run());
+        HBox promo = new HBox(20, visual, text);
+        promo.getStyleClass().add("card");
+        promo.setStyle("-fx-padding: 16px; -fx-cursor: hand;");
+        promo.setOnMouseClicked(e -> nav.goFamilyDeal());
+        HBox.setHgrow(promo, Priority.ALWAYS);
 
-        VBox card = UiControls.card(visual, titleLbl, descLbl, UiControls.spacer(), cta);
-        card.setSpacing(10);
-        card.setStyle("-fx-padding: 16px; -fx-cursor: hand;");
-        card.setOnMouseClicked(e -> action.run());
-        GridPane.setHgrow(card, Priority.ALWAYS);
-        return card;
+        HBox waitlist = compactTile("Sold out?", "Join the waitlist and get a queue ticket.", "Join Queue", nav::goWaitlist);
+        HBox about = compactTile("About Jollibye", "Our student parody, team, and CC 104 credits.", "Read About", nav::goAbout);
+        VBox.setVgrow(waitlist, Priority.ALWAYS);
+        VBox.setVgrow(about, Priority.ALWAYS);
+        VBox side = new VBox(14, waitlist, about);
+        side.setPrefWidth(380);
+        side.setMinWidth(340);
+
+        HBox row = new HBox(18, promo, side);
+        row.setMaxWidth(HERO_WIDTH);
+        return row;
     }
 
     private static HBox compactTile(String title, String description, String ctaLabel, Runnable action) {
@@ -157,7 +149,6 @@ public final class HomeScreen {
         row.getStyleClass().add("card");
         row.setStyle("-fx-padding: 14px 18px; -fx-cursor: hand;");
         row.setOnMouseClicked(e -> action.run());
-        GridPane.setHgrow(row, Priority.ALWAYS);
         return row;
     }
 }
