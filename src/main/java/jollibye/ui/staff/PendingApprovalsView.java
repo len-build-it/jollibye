@@ -97,6 +97,7 @@ public final class PendingApprovalsView {
                 StaffTables.column("Bundle", 100, b -> b.bundleId().isEmpty() ? "-" : b.bundleId())
         );
         StaffTables.disableBuiltInSort(table);
+        StaffTables.fitColumnsToWidth(table);
         table.setPlaceholder(UiControls.emptyState("Queue Empty", Copy.EMPTY_PENDING));
         table.setItems(FXCollections.observableArrayList(pending));
         VBox.setVgrow(table, Priority.ALWAYS);

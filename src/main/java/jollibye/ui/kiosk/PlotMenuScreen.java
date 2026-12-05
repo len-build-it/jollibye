@@ -148,7 +148,7 @@ public final class PlotMenuScreen {
 
         Button actionBtn = soldOut
                 ? UiControls.accentButton("Join Waitlist", () -> nav.push(() -> WaitlistScreen.build(nav, section.id())))
-                : UiControls.primaryButton("Choose Plot ->", () -> nav.push(() -> PlotMapScreen.build(nav, section)));
+                : UiControls.primaryButton("Choose Plot →", () -> nav.push(() -> PlotMapScreen.build(nav, section)));
         actionBtn.setMaxWidth(Double.MAX_VALUE);
 
         VBox card = UiControls.card(banner, titleRow, priceLabel, tagline, bullets, UiControls.spacer(), actionBtn);

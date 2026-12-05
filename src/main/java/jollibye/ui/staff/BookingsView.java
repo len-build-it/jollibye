@@ -182,18 +182,19 @@ public final class BookingsView {
     private static TableView<Booking> buildTable() {
         TableView<Booking> table = new TableView<>();
         table.getColumns().addAll(
-                StaffTables.column("ID", 90, Booking::id),
+                StaffTables.column("ID", 80, Booking::id),
                 StaffTables.column("Plot", 115, Booking::plotId),
-                StaffTables.column("Buyer", 170, Booking::buyerName),
-                StaffTables.column("Occupant", 170, Booking::occupantName),
+                StaffTables.column("Buyer", 140, Booking::buyerName),
+                StaffTables.column("Occupant", 140, Booking::occupantName),
                 StaffTables.column("Contact", 125, Booking::contactNumber),
                 StaffTables.column("Headstone", 115, b -> b.headstone().displayName()),
                 StaffTables.column("Total", 125, b -> b.total().format()),
                 StaffTables.column("Status", 95, b -> b.status().displayName()),
-                StaffTables.column("Created", 135, b -> b.createdAt().format(DATE_FMT)),
-                StaffTables.column("Bundle", 90, b -> b.bundleId().isEmpty() ? "-" : b.bundleId())
+                StaffTables.column("Created", 150, b -> b.createdAt().format(DATE_FMT)),
+                StaffTables.column("Bundle", 80, b -> b.bundleId().isEmpty() ? "-" : b.bundleId())
         );
         StaffTables.disableBuiltInSort(table);
+        StaffTables.fitColumnsToWidth(table);
         return table;
     }
 

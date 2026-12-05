@@ -291,7 +291,7 @@
 .table-row-cell { -fx-background-color: -jb-line-soft, white; -fx-background-insets: 0, 0 0 1 0; -fx-cell-size: 42px; }
 .table-row-cell:selected { -fx-background-color: -jb-line-soft, -jb-honey-soft; }
 .table-row-cell:selected .text { -fx-fill: -jb-ink; }
-.table-cell { -fx-padding: 0 12px; -fx-alignment: center-left; }
+.table-cell { -fx-padding: 0 8px; -fx-alignment: center-left; }
 .table-cell.num { -fx-alignment: center-right; }
 
 /* ---------- Notifications ---------- */
@@ -320,3 +320,14 @@
 .segmented { -fx-background-color: -jb-sand; -fx-background-radius: 10px; -fx-padding: 3px; -fx-spacing: 4px; }
 .segmented .toggle-button { -fx-background-color: transparent; -fx-text-fill: -jb-occupied; -fx-font-size: 13px; -fx-font-weight: 600; -fx-background-radius: 8px; -fx-min-height: 34px; -fx-padding: 0 12px; }
 .segmented .toggle-button:selected { -fx-background-color: white; -fx-text-fill: -jb-ink; -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.15), 3, 0, 0, 1); }
+
+/* Charts: brand colors, matching the plot map legend (available, reserved, occupied). */
+.chart { CHART_COLOR_1: -jb-halo-line; CHART_COLOR_2: -jb-honey; CHART_COLOR_3: -jb-occupied; }
+.chart-pie { -fx-border-color: -jb-surface; -fx-border-width: 2px; }
+.bar-chart .default-color0.chart-bar { -fx-bar-fill: -jb-red; -fx-background-radius: 6px 6px 0 0; }
+.line-chart .default-color0.chart-series-line { -fx-stroke: -jb-red; -fx-stroke-width: 3px; }
+.line-chart .default-color0.chart-line-symbol { -fx-background-color: -jb-red, -jb-surface; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-vertical-grid-lines { -fx-stroke: transparent; }
+.chart-horizontal-grid-lines { -fx-stroke: -jb-line-soft; }
+.chart-legend { -fx-background-color: transparent; }

@@ -70,7 +70,7 @@ public final class CustomizeOrderScreen {
         StackPane leftHost = new StackPane(comboPane.view());
         HBox.setHgrow(leftHost, Priority.ALWAYS);
 
-        Button primaryBtn = UiControls.primaryButton("Next: Guest Details ->", () -> { });
+        Button primaryBtn = UiControls.primaryButton("Next: Guest Details →", () -> { });
         primaryBtn.setMaxWidth(Double.MAX_VALUE);
 
         Button secondaryStepBtn = UiControls.secondaryButton("<- Back to Combo", () -> { });
@@ -88,7 +88,7 @@ public final class CustomizeOrderScreen {
         Runnable showStep3 = () -> {
             currentStep[0] = 3;
             leftHost.getChildren().setAll(comboPane.view());
-            primaryBtn.setText("Next: Guest Details ->");
+            primaryBtn.setText("Next: Guest Details →");
             secondaryStepBtn.setVisible(false);
             secondaryStepBtn.setManaged(false);
             refreshHeader.run();
@@ -105,7 +105,7 @@ public final class CustomizeOrderScreen {
             nav.notifier().clearBanner();
             currentStep[0] = 4;
             leftHost.getChildren().setAll(guestForm.view());
-            primaryBtn.setText("Review & Place Order ->");
+            primaryBtn.setText("Review & Place Order →");
             secondaryStepBtn.setVisible(true);
             secondaryStepBtn.setManaged(true);
             refreshHeader.run();

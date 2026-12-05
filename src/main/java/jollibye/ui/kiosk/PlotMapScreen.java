@@ -50,7 +50,7 @@ public final class PlotMapScreen {
         Label selectedBadge = UiControls.badge("No plot selected yet", "badge-sample");
         Label selectedDetail = UiControls.wrapLabel("Tap any blue Available plot on the row map to select your resting spot.", "small", "muted");
 
-        Button continueBtn = UiControls.primaryButton("Build Your Combo ->", () -> {
+        Button continueBtn = UiControls.primaryButton("Build Your Combo →", () -> {
             if (selected[0] != null) {
                 nav.push(() -> CustomizeOrderScreen.build(nav, section, selected[0]));
             }

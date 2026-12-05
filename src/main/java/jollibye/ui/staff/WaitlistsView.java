@@ -78,6 +78,7 @@ public final class WaitlistsView {
                 StaffTables.column("Joined At", 180, w -> w.joinedAt().format(DATE_FMT))
         );
         StaffTables.disableBuiltInSort(table);
+        StaffTables.fitColumnsToWidth(table);
         table.setPlaceholder(UiControls.emptyState("Waitlist Empty", Copy.EMPTY_WAITLIST));
         VBox.setVgrow(table, Priority.ALWAYS);
 
