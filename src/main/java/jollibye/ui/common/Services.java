@@ -5,7 +5,6 @@ import jollibye.analytics.AnalyticsService;
 import jollibye.auth.AuthService;
 import jollibye.booking.ApprovalService;
 import jollibye.booking.BookingService;
-import jollibye.persistence.SqlExporter;
 import jollibye.records.RecordsService;
 import jollibye.store.CemeteryState;
 import jollibye.store.LoadReport;
@@ -21,7 +20,7 @@ public record Services(
         AnalyticsService analytics,
         AuthService auth,
         LoadReport loadReport,
-        SqlExporter sqlExporter,
+        Runnable exportSql,
         Runnable saveOnExit
 ) {
 }

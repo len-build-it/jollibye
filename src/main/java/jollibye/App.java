@@ -60,7 +60,7 @@ public class App extends Application {
                 new AnalyticsService(state, store, clock),
                 new AuthService(state, store, clock),
                 loadReport,
-                sqlExporter,
+                () -> sqlExporter.export(state),
                 () -> { store.save(state); sqlExporter.export(state); }
         );
 

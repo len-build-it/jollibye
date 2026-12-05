@@ -120,6 +120,7 @@ public final class ResponsiveLayoutTest {
                 new AnalyticsService(state, store, FIXED_CLOCK),
                 new AuthService(state, store, FIXED_CLOCK),
                 new LoadReport(),
+                () -> { },
                 () -> { }
         );
 
