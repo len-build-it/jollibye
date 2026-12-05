@@ -9,6 +9,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import jollibye.ui.common.Copy;
 import jollibye.ui.common.Images;
@@ -24,7 +25,6 @@ public final class AttractScreen {
 
     public static Parent build(Navigator nav) {
         BorderPane root = new BorderPane();
-        root.getStyleClass().add("kiosk");
         root.setPadding(new Insets(24, 40, 20, 40));
 
         ImageView logo = Images.view(Images.LOGO, 380);
@@ -46,8 +46,12 @@ public final class AttractScreen {
         startBtn.setMinWidth(420);
         startBtn.setMinHeight(66);
 
-        VBox center = new VBox(14, logo, mascot, slogan, tagline, startBtn);
-        center.setAlignment(Pos.CENTER);
+        VBox panel = new VBox(12, logo, mascot, slogan, tagline, startBtn);
+        panel.setAlignment(Pos.CENTER);
+        panel.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+        panel.setStyle("-fx-background-color: rgba(255,248,236,0.9); -fx-background-radius: 32px; -fx-padding: 26px 60px 30px 60px;"
+                + "-fx-effect: dropshadow(gaussian, rgba(43,26,18,0.28), 40, 0, 0, 12);");
+        StackPane center = new StackPane(panel);
         center.setOnMouseClicked(e -> nav.goHome());
         root.setCenter(center);
 
@@ -60,8 +64,17 @@ public final class AttractScreen {
 
         HBox footer = new HBox(16, disclaimer, UiControls.spacer(), staffBtn);
         footer.setAlignment(Pos.CENTER_LEFT);
+        footer.setStyle("-fx-background-color: rgba(255,248,236,0.9); -fx-background-radius: 999px; -fx-padding: 4px 8px 4px 18px;");
         root.setBottom(footer);
 
-        return root;
+        // The park photo fills the whole screen behind the welcome panel; plain cream if it is missing.
+        StackPane backdrop = new StackPane(root);
+        backdrop.getStyleClass().add("kiosk");
+        var photo = Images.class.getResource(Images.HERO_SINGLE_PLOT);
+        if (photo != null) {
+            backdrop.setStyle("-fx-background-image: url('" + photo.toExternalForm() + "');"
+                    + "-fx-background-size: cover; -fx-background-position: center;");
+        }
+        return backdrop;
     }
 }
