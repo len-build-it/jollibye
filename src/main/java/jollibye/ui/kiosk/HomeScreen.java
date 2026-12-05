@@ -44,16 +44,14 @@ public final class HomeScreen {
         centerWrap.setAlignment(Pos.TOP_CENTER);
         root.setCenter(UiControls.cleanScroll(centerWrap));
 
-        Label disclaimer = UiControls.wrapLabel(Copy.DISCLAIMER_SHORT, "caption");
         Button staffLink = UiControls.ghostButton("Staff Login", nav::openStaffLogin);
         staffLink.getStyleClass().add("btn-compact");
         staffLink.setMinWidth(Region.USE_PREF_SIZE);
         staffLink.setStyle("-fx-font-size: 14px; -fx-min-height: 34px; -fx-padding: 0 12px; -fx-text-fill: -jb-muted;");
 
-        HBox footer = new HBox(16, disclaimer, UiControls.spacer(), staffLink);
-        footer.setAlignment(Pos.CENTER_LEFT);
-        footer.setPadding(new Insets(8, 36, 12, 36));
-        footer.setStyle("-fx-background-color: -jb-cream; -fx-border-color: -jb-line transparent transparent transparent;");
+        HBox footer = new HBox(staffLink);
+        footer.setAlignment(Pos.CENTER_RIGHT);
+        footer.setPadding(new Insets(0, 36, 10, 36));
         root.setBottom(footer);
 
         return root;

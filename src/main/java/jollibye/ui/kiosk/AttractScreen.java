@@ -55,16 +55,15 @@ public final class AttractScreen {
         center.setOnMouseClicked(e -> nav.goHome());
         root.setCenter(center);
 
-        Label disclaimer = UiControls.wrapLabel(Copy.DISCLAIMER_SHORT, "caption");
 
         Button staffBtn = UiControls.ghostButton("Staff Login", nav::openStaffLogin);
         staffBtn.getStyleClass().add("btn-compact");
         staffBtn.setMinWidth(Region.USE_PREF_SIZE);
-        staffBtn.setStyle("-fx-font-size: 14px; -fx-min-height: 36px; -fx-padding: 0 14px; -fx-text-fill: -jb-muted;");
+        staffBtn.setStyle("-fx-font-size: 15px; -fx-min-height: 36px; -fx-padding: 0 14px; -fx-text-fill: white; -fx-font-weight: bold;"
+                + "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.75), 6, 0.3, 0, 1);");
 
-        HBox footer = new HBox(16, disclaimer, UiControls.spacer(), staffBtn);
-        footer.setAlignment(Pos.CENTER_LEFT);
-        footer.setStyle("-fx-background-color: rgba(255,248,236,0.9); -fx-background-radius: 999px; -fx-padding: 4px 8px 4px 18px;");
+        HBox footer = new HBox(staffBtn);
+        footer.setAlignment(Pos.CENTER_RIGHT);
         root.setBottom(footer);
 
         // The park photo fills the whole screen behind the welcome panel; plain cream if it is missing.
