@@ -1,82 +1,71 @@
 package jollibye.ui.kiosk;
 
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.TextAlignment;
 import jollibye.domain.Headstone;
-import jollibye.ui.common.UiControls;
+import jollibye.ui.common.ProductCatalogUi;
+import jollibye.ui.common.Images;
 
 /**
- * Pure-Java live headstone engraving preview that renders Granite, Marble, or Bronze plaque
- * styling along with the customer's live occupant name and epitaph text.
+ * Live headstone preview: the chosen headstone photo with the customer's occupant name and
+ * epitaph engraved on its blank face. Falls back to a drawn stone when the photo is missing.
  */
 public final class HeadstonePreview {
+    private static final double WIDTH = 340;
+    private static final double HEIGHT = WIDTH * 0.75;
+    private static final double SCALE = WIDTH / 480.0;
+    private static final String SERIF = "-fx-font-family: 'Georgia', 'Times New Roman', serif; ";
+
     private final VBox container;
-    private final StackPane monumentBox = new StackPane();
-    private final VBox engravingBox = new VBox(6);
+    private final Pane stage = new Pane();
+    private final ImageView photo = new ImageView();
+    private final VBox engraving = new VBox(4);
     private final Label headerTag = new Label("IN LOVING MEMORY");
-    private final Label occupantLabel = new Label("To be determined");
-    private final Label epitaphLabel = new Label("\"Forever loved and remembered\"");
+    private final Label occupantLabel = new Label();
+    private final Label epitaphLabel = new Label();
     private final Label plotTag = new Label();
-    private final Region basePlinth = new Region();
-    private final HBox topRivets = new HBox();
-    private final HBox botRivets = new HBox();
     private final Label materialCaption = new Label();
 
     public HeadstonePreview(String plotReference) {
         Label title = new Label("Live Headstone Preview");
         title.getStyleClass().add("field-label");
-
         materialCaption.getStyleClass().add("caption");
 
-        VBox topRow = new VBox(2, title, materialCaption);
-        topRow.setAlignment(Pos.CENTER_LEFT);
+        for (Label l : new Label[]{headerTag, occupantLabel, epitaphLabel, plotTag}) {
+            l.setWrapText(true);
+            l.setTextAlignment(TextAlignment.CENTER);
+            l.setAlignment(Pos.CENTER);
+            l.setMinHeight(Region.USE_PREF_SIZE);
+        }
+        epitaphLabel.setMinHeight(0); // a long epitaph shortens with an ellipsis instead of spilling off the stone
+        engraving.getChildren().addAll(headerTag, occupantLabel, epitaphLabel, plotTag);
+        engraving.setAlignment(Pos.CENTER);
 
-        headerTag.setStyle("-fx-font-size: 10px; -fx-font-weight: bold;");
-        occupantLabel.setWrapText(true);
-        occupantLabel.setMinHeight(Region.USE_PREF_SIZE);
-        occupantLabel.setAlignment(Pos.CENTER);
+        photo.setPreserveRatio(true);
+        photo.setSmooth(true);
+        photo.setFitWidth(WIDTH);
+        stage.getChildren().addAll(photo, engraving);
+        stage.setMinSize(WIDTH, HEIGHT);
+        stage.setPrefSize(WIDTH, HEIGHT);
+        stage.setMaxSize(WIDTH, HEIGHT);
+        Rectangle clip = new Rectangle(WIDTH, HEIGHT);
+        clip.setArcWidth(28);
+        clip.setArcHeight(28);
+        stage.setClip(clip);
 
-        epitaphLabel.setWrapText(true);
-        epitaphLabel.setMinHeight(Region.USE_PREF_SIZE);
-        epitaphLabel.setAlignment(Pos.CENTER);
+        StackPane frame = new StackPane(stage);
+        frame.setMaxWidth(WIDTH);
+        frame.setStyle("-fx-background-radius: 14px; -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.18), 12, 0, 0, 4);");
 
-        plotTag.setText(plotReference == null ? "" : plotReference);
-        plotTag.setStyle("-fx-font-size: 10px; -fx-font-weight: 600;");
-
-        engravingBox.getChildren().addAll(headerTag, occupantLabel, epitaphLabel, plotTag);
-        engravingBox.setAlignment(Pos.CENTER);
-        engravingBox.setPadding(new Insets(18, 22, 16, 22));
-        engravingBox.setMaxWidth(260);
-
-        topRivets.getChildren().addAll(rivet(), UiControls.spacer(), rivet());
-        topRivets.setPadding(new Insets(10, 14, 0, 14));
-        botRivets.getChildren().addAll(rivet(), UiControls.spacer(), rivet());
-        botRivets.setPadding(new Insets(0, 14, 10, 14));
-        StackPane.setAlignment(topRivets, Pos.TOP_CENTER);
-        StackPane.setAlignment(botRivets, Pos.BOTTOM_CENTER);
-
-        monumentBox.getChildren().addAll(engravingBox, topRivets, botRivets);
-        monumentBox.setAlignment(Pos.CENTER);
-        monumentBox.setPrefSize(290, 168);
-        monumentBox.setMaxWidth(310);
-
-        basePlinth.setPrefSize(320, 16);
-        basePlinth.setMaxWidth(330);
-
-        VBox stage = new VBox(0, monumentBox, basePlinth);
-        stage.setAlignment(Pos.CENTER);
-        stage.setPadding(new Insets(14, 16, 12, 16));
-        stage.setStyle("-fx-background-color: linear-gradient(to bottom, #E8F4FB 0%, #FBF5E8 72%, #7EB472 72%, #679E5E 100%);"
-                + "-fx-background-radius: 14px; -fx-border-color: -jb-line; -fx-border-radius: 14px;");
-
-        container = new VBox(8, topRow, stage);
+        container = new VBox(8, new VBox(2, title, materialCaption), frame);
         update(Headstone.GRANITE, "", "", plotReference);
     }
 
@@ -88,70 +77,62 @@ public final class HeadstonePreview {
         Headstone active = headstone == null ? Headstone.GRANITE : headstone;
         materialCaption.setText(active.displayName() + "  (" + active.price().format() + ")");
 
-        String cleanOcc = (occupantName == null || occupantName.isBlank()) ? "To be determined" : occupantName.trim();
-        occupantLabel.setText(cleanOcc);
-
+        occupantLabel.setText(occupantName == null || occupantName.isBlank() ? "To be determined" : occupantName.trim());
         String cleanEp = epitaph == null ? "" : epitaph.trim();
-        epitaphLabel.setText(cleanEp.isEmpty() ? "\"Your epitaph appears here...\"" : "\"" + cleanEp + "\"");
+        epitaphLabel.setText(cleanEp.isEmpty() ? "Your epitaph appears here" : "“" + cleanEp + "”");
         if (plotReference != null) {
             plotTag.setText(plotReference);
         }
 
+        Image img = Images.load(ProductCatalogUi.headstone(active).imagePath());
+        photo.setImage(img);
+        stage.setStyle(img == null ? fallbackBackground(active) : "");
+
+        // Blank-face boxes measured on the 480x360 product photos: x, y, width, height, tilt.
         switch (active) {
             case GRANITE -> {
-                monumentBox.setPrefSize(270, 174);
-                monumentBox.setStyle("-fx-background-color: linear-gradient(to bottom, #4A515B, #252A30);"
-                        + "-fx-background-radius: 110 110 8 8; -fx-border-color: #8E97A3;"
-                        + "-fx-border-width: 2; -fx-border-radius: 110 110 8 8;"
-                        + "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.22), 10, 0, 0, 3);");
-                basePlinth.setStyle("-fx-background-color: #1F2328; -fx-background-radius: 4;");
-                basePlinth.setVisible(true);
-                basePlinth.setManaged(true);
-                topRivets.setVisible(false);
-                botRivets.setVisible(false);
-                styleText("#CBD4DF", "#FFFFFF", "#DCE4EE", "#9AA5B4", cleanEp.isEmpty());
+                placeEngraving(128, 72, 224, 196, 0);
+                styleText("#E4E8ED", "rgba(0,0,0,0.85)", 17, cleanEp.isEmpty());
             }
             case MARBLE -> {
-                monumentBox.setPrefSize(270, 174);
-                monumentBox.setStyle("-fx-background-color: linear-gradient(to bottom right, #FFFFFF, #F2EDE4, #E8E1D5);"
-                        + "-fx-background-radius: 110 110 8 8; -fx-border-color: #D7B97B;"
-                        + "-fx-border-width: 2.5; -fx-border-radius: 110 110 8 8;"
-                        + "-fx-effect: dropshadow(gaussian, rgba(59,31,14,0.16), 10, 0, 0, 3);");
-                basePlinth.setStyle("-fx-background-color: #D8CFC2; -fx-background-radius: 4;");
-                basePlinth.setVisible(true);
-                basePlinth.setManaged(true);
-                topRivets.setVisible(false);
-                botRivets.setVisible(false);
-                styleText("#8C7754", "#2B1A12", "#4B3B30", "#8A7A6E", cleanEp.isEmpty());
+                placeEngraving(128, 66, 224, 202, 0);
+                styleText("#4A3B2E", "rgba(255,255,255,0.9)", 17, cleanEp.isEmpty());
             }
             case BRONZE_PLAQUE -> {
-                monumentBox.setPrefSize(304, 146);
-                monumentBox.setStyle("-fx-background-color: linear-gradient(to bottom right, #A3713E, #6E4620);"
-                        + "-fx-background-radius: 10; -fx-border-color: #F0CB8B;"
-                        + "-fx-border-width: 3; -fx-border-radius: 10;"
-                        + "-fx-effect: dropshadow(gaussian, rgba(59,31,14,0.24), 10, 0, 0, 3);");
-                basePlinth.setStyle("-fx-background-color: #5C626A; -fx-background-radius: 4;");
-                basePlinth.setVisible(true);
-                basePlinth.setManaged(true);
-                topRivets.setVisible(true);
-                botRivets.setVisible(true);
-                styleText("#F7DEB0", "#FFF5DE", "#FCE7BD", "#E4C185", cleanEp.isEmpty());
+                placeEngraving(96, 104, 296, 124, -13);
+                styleText("#2E1B0A", "rgba(255,214,150,0.75)", 15, cleanEp.isEmpty());
             }
         }
     }
 
-    private void styleText(String hdr, String occ, String ep, String tag, boolean placeholderEp) {
-        headerTag.setStyle("-fx-font-size: 10px; -fx-font-weight: 800; -fx-text-fill: " + hdr + ";");
-        occupantLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: 800; -fx-text-fill: " + occ + ";");
-        epitaphLabel.setStyle("-fx-font-size: 13px; -fx-font-style: italic; -fx-text-fill: " + ep
-                + "; -fx-opacity: " + (placeholderEp ? "0.72;" : "1.0;"));
-        plotTag.setStyle("-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: " + tag + ";");
+    private void placeEngraving(double x, double y, double w, double h, double tilt) {
+        engraving.setPrefSize(w * SCALE, h * SCALE);
+        engraving.setMaxSize(w * SCALE, h * SCALE);
+        engraving.setLayoutX(x * SCALE);
+        engraving.setLayoutY(y * SCALE);
+        engraving.setRotate(tilt);
+        for (Label l : new Label[]{headerTag, occupantLabel, epitaphLabel, plotTag}) {
+            l.setMaxWidth(w * SCALE - 12);
+        }
     }
 
-    private static Circle rivet() {
-        Circle c = new Circle(4.5, Color.web("#F2CE8E"));
-        c.setStroke(Color.web("#5B3818"));
-        c.setStrokeWidth(1.2);
-        return c;
+    /** Text cut into the stone: a fill colour plus a one-pixel shadow or highlight for depth. */
+    private void styleText(String ink, String depth, int nameSize, boolean placeholderEp) {
+        String effect = "-fx-effect: dropshadow(one-pass-box, " + depth + ", 1, 0, 0, 1); -fx-text-fill: " + ink + "; ";
+        headerTag.setStyle(SERIF + effect + "-fx-font-size: 9px; -fx-font-weight: bold; -fx-opacity: 0.85;");
+        occupantLabel.setStyle(SERIF + effect + "-fx-font-size: " + nameSize + "px; -fx-font-weight: bold;");
+        epitaphLabel.setStyle(SERIF + effect + "-fx-font-size: 12px; -fx-font-style: italic; -fx-opacity: "
+                + (placeholderEp ? "0.6;" : "1;"));
+        plotTag.setStyle(SERIF + effect + "-fx-font-size: 9px; -fx-opacity: 0.75;");
+    }
+
+    private static String fallbackBackground(Headstone headstone) {
+        String stone = switch (headstone) {
+            case GRANITE -> "#2F343B";
+            case MARBLE -> "#EEE9E1";
+            case BRONZE_PLAQUE -> "#8A5A2C";
+        };
+        return "-fx-background-color: linear-gradient(to bottom, #CFE8F6 0%, #F5EFD9 62%, #6FA866 62%, #5B9354 100%), "
+                + stone + "; -fx-background-insets: 0, 34 76 44 76; -fx-background-radius: 0, 90 90 6 6;";
     }
 }

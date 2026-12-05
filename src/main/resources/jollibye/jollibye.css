@@ -196,7 +196,7 @@
 }
 .combo-box .list-cell { -fx-text-fill: -jb-ink; }
 .text-area { -fx-pref-height: 86px; -fx-padding: 10px; }
-.text-area .content { -fx-background-color: transparent; }
+.text-area .content, .text-area .scroll-pane, .text-area .scroll-pane .viewport { -fx-background-color: transparent; }
 .text-field:focused, .text-area:focused {
     -fx-background-color: -jb-halo-sky, -jb-sky-deep, -jb-surface;
     -fx-background-insets: -3, 0, 2;
@@ -235,6 +235,19 @@
     -fx-background-color: -jb-red, -jb-red-soft;
     -fx-text-fill: -jb-red;
 }
+
+.button.idea-chip {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-min-height: 34px;
+    -fx-padding: 0 14px;
+    -fx-background-color: -jb-honey-edge, -jb-honey-soft;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 999px;
+    -fx-text-fill: -jb-ink;
+    -fx-cursor: hand;
+}
+.button.idea-chip:hover { -fx-background-color: -jb-honey-edge, -jb-honey; }
 
 /* ---------- Badges ---------- */
 .badge {

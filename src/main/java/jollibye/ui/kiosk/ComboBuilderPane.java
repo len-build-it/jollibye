@@ -69,7 +69,7 @@ public final class ComboBuilderPane {
         HBox.setHgrow(epitaphCard, Priority.ALWAYS);
         VBox previewView = preview.view();
         previewView.setPrefWidth(340);
-        previewView.setMinWidth(300);
+        previewView.setMinWidth(Region.USE_PREF_SIZE);
 
         HBox previewRow = new HBox(18, previewView, epitaphCard);
         previewRow.setAlignment(Pos.TOP_LEFT);
@@ -220,7 +220,15 @@ public final class ComboBuilderPane {
         epitaphErr.setVisible(false);
         epitaphErr.setManaged(false);
 
-        VBox box = new VBox(8, header, epitaphArea, tip, epitaphErr);
+        FlowPane ideas = new FlowPane(8, 8, UiControls.wrapLabel("Need an idea? Tap one:", "caption"));
+        for (String idea : new String[]{"Forever in our hearts", "Checked out, never forgotten", "Gone but never forgotten"}) {
+            Button chip = new Button(idea);
+            chip.getStyleClass().add("idea-chip");
+            chip.setOnAction(e -> epitaphArea.setText(idea));
+            ideas.getChildren().add(chip);
+        }
+
+        VBox box = new VBox(8, header, epitaphArea, ideas, tip, epitaphErr);
         box.setAlignment(Pos.TOP_LEFT);
         return box;
     }
