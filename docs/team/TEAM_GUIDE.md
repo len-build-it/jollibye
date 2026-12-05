@@ -1,8 +1,8 @@
 # Jollibye team guide
 
 Created: 2026-11-25T09:55:00+08:00
-Updated: 2026-11-25T11:02:40+08:00
-Revision: 2
+Updated: 2026-12-06T02:00:00+08:00
+Revision: 3
 Status: Finalized with real repository paths; presenter names and speaking assignments left for Len
 
 ## Why you are reading this
@@ -16,7 +16,7 @@ Jollibye is a Java 21 + JavaFX desktop kiosk for a fictional cemetery.
 It is a student parody of a fast-food self-service kiosk: choosing a grave feels like ordering a combo meal.
 Plots are shown on a menu board, extras are upsells, family bundles are Family Meal Deals, and booking numbers are order numbers.
 The mascot is Bye-Bee, an original haloed bee, the slogan is "Bida ang himlay.", and the tagline is "A service to die for."
-Both the Attract screen and the About screen state clearly that this is a student parody not affiliated with any real company.
+The About screen states clearly that this is a student parody not affiliated with any real company.
 
 There are two kinds of users.
 Customers use the public kiosk screens with no account: they browse plots, order a plot, join a waitlist for a sold-out section, or build a 2 to 6 plot Family Meal Deal.
@@ -27,7 +27,7 @@ Staff log in to review the analytics dashboard, manage bookings and plots, appro
 1. Install BellSoft Liberica Full JDK 21, which includes JavaFX (`javafx.controls`).
 2. **Reset demo data before presenting**: delete the `data/` folder next to `jollibye.jar` (or in the project root) so the app loads fresh seed data (5 sections, 176 plots, sold-out `SUNR`, booking `B-0042` Ana Dela Cruz on `HILL-R2-07`, 3 pending bookings, 2 `SUNR` waitlist entries, and an empty activity log).
 3. Run `java -jar out\jollibye.jar`, or run `.\scripts\run.ps1`, or open the project in IntelliJ IDEA and run the `Jollibye` configuration.
-4. To run all 15 automated checks in front of the instructor, run `.\scripts\check.ps1` or the IntelliJ `Checks` configuration.
+4. To run all 16 automated check suites in front of the instructor, run `.\scripts\check.ps1` or the IntelliJ `Checks` configuration.
 5. Staff Login is reachable from the small "Staff Login" link at the bottom corner, by clicking the Jollibye logo five times within 3 seconds, or by pressing `Ctrl+Shift+A`.
 6. The demo staff credentials are shared privately by Len in group chat and are never written in documents.
 7. Only logged-in staff can close the kiosk, using Exit System in the staff side menu (which confirms and saves before closing).
@@ -87,7 +87,7 @@ The lead booking is the root node and each subsequent plot in row order is linke
 | Persistence | `src/main/java/jollibye/persistence/` | `TextFileDataStore`, `SeedData`, `SectionCodec`, `PlotCodec`, `BookingCodec`, `WaitlistCodec`, `ActivityCodec`. |
 | Feature services | `src/main/java/jollibye/{booking,records,waitlist,activity,analytics,auth}/` | `BookingService`, `ApprovalService`, `RecordsService`, `RecordQueryHelper`, `WaitlistService`, `ActivityService`, `AnalyticsService`, `AuthService`. |
 | User interface | `src/main/java/jollibye/ui/{common,kiosk,staff}/` | Shared `Copy`, `Notifier`, `Navigator`, `IdleTimer`, `UiControls`, customer kiosk screens S01 to S11, staff screens S12 to S21. |
-| Automated checks | `src/test/java/jollibye/checks/` | `CheckRunner` and 15 check classes including `ArchitectureChecks`, `AlgorithmChecks`, `PersistenceChecks`, and `RestartChecks`. |
+| Automated checks | `src/test/java/jollibye/checks/` | `CheckRunner` and 16 check classes including `ArchitectureChecks`, `AlgorithmChecks`, `PersistenceChecks`, and `RestartChecks`. |
 
 ## Demo script (placeholders for Len)
 

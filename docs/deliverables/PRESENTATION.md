@@ -89,4 +89,4 @@ Status: Ready for Len to build PowerPoint slides and assign presenter names
   - Persistence without SQL: five UTF-8 pipe-delimited files in `data/` with atomic temp-file replacement.
   - Undo safety: after-state snapshot check prevents overwriting newer changes.
   - Base case of recursion: `node.next() == null` in `FamilyBundle.java` and `items.size() <= 1` in `MergeSort.java`.
-- **Live demo step**: Keep IntelliJ or `CheckRunner` (`.\scripts\check.ps1`) ready to show all 15 automated checks passing live if asked.
+- **Live demo step**: Keep IntelliJ or `CheckRunner` (`.\scripts\check.ps1`) ready to show all 16 automated check suites passing live if asked.
