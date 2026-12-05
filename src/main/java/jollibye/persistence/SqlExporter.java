@@ -1,5 +1,6 @@
 package jollibye.persistence;
 
+import jollibye.domain.ActivityEntry;
 import jollibye.domain.AddOn;
 import jollibye.domain.Booking;
 import jollibye.domain.Plot;
@@ -13,7 +14,6 @@ import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,8 +23,9 @@ import java.util.List;
  * matching the schema in backend/schema.sql.
  *
  * Uses only java.nio.file and java.io — no JDBC driver required.
- * Called from the composition root (App) after every TextFileDataStore save so
- * backend/jollibye_data.sql always reflects the live state.
+ * Called from the composition root (App) at startup, on exit, and from the staff
+ * dashboard button. The output has no timestamp, so unchanged data gives an
+ * unchanged file.
  */
 public final class SqlExporter {
 
@@ -74,7 +75,6 @@ public final class SqlExporter {
 
         lines.add("-- =========================================================");
         lines.add("-- Jollibye Live Data Export");
-        lines.add("-- Generated: " + LocalDateTime.now().format(SQL_TS));
         lines.add("-- Schema:    backend/schema.sql");
         lines.add("-- Currency:  centavos (PHP 1.00 = 100 centavos)");
         lines.add("-- =========================================================");
@@ -104,7 +104,7 @@ public final class SqlExporter {
         // 2. Plots
         lines.add("-- 2. Plots");
         for (Plot p : state.plots()) {
-            lines.add("INSERT INTO plots (id, section_id, row_number, position_number, status) VALUES ("
+            lines.add("INSERT INTO plots (id, section_id, row_no, position_number, status) VALUES ("
                     + sq(p.id()) + ", "
                     + sq(p.sectionId()) + ", "
                     + p.row() + ", "
@@ -159,6 +159,24 @@ public final class SqlExporter {
                     + sq(w.customerName()) + ", "
                     + sq(w.contactNumber()) + ", "
                     + sq(w.joinedAt().format(SQL_TS))
+                    + ");");
+        }
+        lines.add("");
+
+        // 6. Activity log (undo stack), oldest first so ids read in order
+        lines.add("-- 6. Activity log");
+        List<ActivityEntry> newestFirst = state.activityNewestFirst();
+        for (int i = newestFirst.size() - 1; i >= 0; i--) {
+            ActivityEntry a = newestFirst.get(i);
+            lines.add("INSERT INTO activity_log "
+                    + "(id, action, description, timestamp, record_type, before_state, after_state) VALUES ("
+                    + sq(a.id()) + ", "
+                    + sq(a.action().name()) + ", "
+                    + sq(a.description()) + ", "
+                    + sq(a.timestamp().format(SQL_TS)) + ", "
+                    + sq(a.recordType().name()) + ", "
+                    + sq(a.beforeSnapshot()) + ", "
+                    + sq(a.afterSnapshot())
                     + ");");
         }
         lines.add("");

@@ -40,7 +40,7 @@ This relational schema serves as a standalone reference specification and course
 ### 3. `plots`
 - **Primary Key:** `id` (e.g. `HILL-R1-01`).
 - **Foreign Key:** `section_id` references `sections(id)`.
-- **Unique Constraint:** `(section_id, row_number, position_number)` ensures no duplicate physical plots.
+- **Unique Constraint:** `(section_id, row_no, position_number)` ensures no duplicate physical plots.
 - **Status Domain:** `AVAILABLE`, `RESERVED`, `OCCUPIED`.
 
 ### 4. `bookings`

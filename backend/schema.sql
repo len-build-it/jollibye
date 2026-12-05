@@ -60,10 +60,10 @@ CREATE TABLE sections (
 CREATE TABLE plots (
     id VARCHAR(32) PRIMARY KEY, -- e.g. 'HILL-R1-01'
     section_id VARCHAR(16) NOT NULL REFERENCES sections(id) ON UPDATE CASCADE ON DELETE RESTRICT,
-    row_number INT NOT NULL CHECK (row_number >= 1),
+    row_no INT NOT NULL CHECK (row_no >= 1),
     position_number INT NOT NULL CHECK (position_number >= 1),
     status VARCHAR(16) NOT NULL CHECK (status IN ('AVAILABLE', 'RESERVED', 'OCCUPIED')),
-    CONSTRAINT uq_plot_position UNIQUE (section_id, row_number, position_number)
+    CONSTRAINT uq_plot_position UNIQUE (section_id, row_no, position_number)
 );
 
 -- -----------------------------------------------------------------------------
@@ -184,7 +184,7 @@ INSERT INTO sections (id, name, base_price_centavos) VALUES
     ('QUIE', 'Quiet Corner', 6500000);
 
 -- Sample Plots
-INSERT INTO plots (id, section_id, row_number, position_number, status) VALUES
+INSERT INTO plots (id, section_id, row_no, position_number, status) VALUES
     ('HILL-R1-01', 'HILL', 1, 1, 'OCCUPIED'),
     ('HILL-R1-02', 'HILL', 1, 2, 'OCCUPIED'),
     ('HILL-R1-05', 'HILL', 1, 5, 'RESERVED'),

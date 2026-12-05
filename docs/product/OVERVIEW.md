@@ -1,8 +1,8 @@
 # Product overview: Jollibye
 
 Created: 2026-11-21T15:17:42+08:00
-Updated: 2026-11-21T16:48:32+08:00
-Revision: 5
+Updated: 2026-12-05T17:05:00+08:00
+Revision: 6
 Status: Approved
 
 ## Purpose and users
@@ -112,7 +112,7 @@ Payment is simulated; the kiosk tells the customer to pay at the front counter, 
 ### Non-goals
 
 - No Android, web, or multi-device version.
-- No SQL, database, network, or cloud storage.
+- No live database server, network, or cloud storage; a plain SQL export script is allowed.
 - No real payments, real customer data, or printing hardware.
 - No customer accounts or customer login.
 - No third-party libraries unless Len authorizes them.
@@ -128,3 +128,4 @@ Open:
 - Team task assignments are tracked outside these documents.
 
 Approval: Len approved revision 5 in chat on 2026-11-21T17:11:32+08:00.
+Revision 6 records the SQL export allowance; Len reported in chat on 2026-12-05T17:02:31+08:00 that the instructor allowed SQL use.

@@ -1,15 +1,15 @@
 # Architecture: Jollibye
 
 Created: 2026-11-21T16:30:37+08:00
-Updated: 2026-11-21T17:04:09+08:00
-Revision: 5
+Updated: 2026-12-05T17:05:00+08:00
+Revision: 6
 Status: Approved
 
 ## Observed facts and assumptions
 
 ### Observed facts
 
-- The course brief `CC-104-FINAL-PROJECT.docx` requires Java, a Swing or JavaFX GUI, a desktop application, and no SQL or external database.
+- The course brief `CC-104-FINAL-PROJECT.docx` requires Java, a Swing or JavaFX GUI, a desktop application, and no external database; the instructor later allowed SQL use, so the app also writes a plain SQL export script.
 - The brief requires ArrayList, Linked List, Stack, Queue, Linear Search, Binary Search, two sorting algorithms, and one recursive operation.
 - The brief requires the team to write its own searching and sorting algorithms.
 - The grading weights data structures and algorithms at 40% combined and code organization at 10%.
@@ -222,3 +222,4 @@ Open:
 - None blocking architecture approval.
 
 Approval: Len approved revision 5 in chat on 2026-11-21T17:11:32+08:00.
+Revision 6 records the SQL export allowance; Len reported in chat on 2026-12-05T17:02:31+08:00 that the instructor allowed SQL use.
