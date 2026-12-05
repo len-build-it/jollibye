@@ -11,7 +11,7 @@ Updated: 2026-12-05T17:05:00+08:00
 | Product | ARCHITECTURE | [product/ARCHITECTURE.md](product/ARCHITECTURE.md) | 6 | Approved | - |
 | Design | DESIGN_HANDOFF | [design/DESIGN_HANDOFF.md](design/DESIGN_HANDOFF.md) | 1 | Draft | - |
 | Plan | IMPLEMENTATION_PLAN | [plans/IMPLEMENTATION_PLAN.md](plans/IMPLEMENTATION_PLAN.md) | 2 | Approved | - |
-| Deliverables | DOCUMENTATION | [deliverables/DOCUMENTATION.md](deliverables/DOCUMENTATION.md) | 1 | Draft | - |
+| Deliverables | DOCUMENTATION | [deliverables/DOCUMENTATION.md](deliverables/DOCUMENTATION.md) | 2 | Draft | - |
 | Deliverables | PRESENTATION | [deliverables/PRESENTATION.md](deliverables/PRESENTATION.md) | 1 | Draft | - |
 | Team | TEAM_GUIDE | [team/TEAM_GUIDE.md](team/TEAM_GUIDE.md) | 2 | Draft | - |
 
