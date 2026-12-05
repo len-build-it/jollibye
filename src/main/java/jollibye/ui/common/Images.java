@@ -1,5 +1,6 @@
 package jollibye.ui.common;
 
+import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
@@ -73,22 +74,47 @@ public final class Images {
         return view;
     }
 
+    /** Fills the box, cropping the image edges; suits scenery photos. */
     public static StackPane coverFrame(String resourcePath, double width, double height, double radius) {
         Image img = load(resourcePath);
         if (img == null || img.getWidth() <= 0 || img.getHeight() <= 0) {
             return null;
         }
+        return clipped(new StackPane(coverView(img, width, height)), width, height, radius);
+    }
+
+    /**
+     * Shows the whole image inside the box so a product is never cut off;
+     * a blurred copy of the same image fills the leftover space.
+     */
+    public static StackPane fitFrame(String resourcePath, double width, double height, double radius) {
+        Image img = load(resourcePath);
+        if (img == null || img.getWidth() <= 0 || img.getHeight() <= 0) {
+            return null;
+        }
+        ImageView backdrop = coverView(img, width, height);
+        backdrop.setEffect(new GaussianBlur(24));
+        ImageView whole = new ImageView(img);
+        whole.setSmooth(true);
+        whole.setPreserveRatio(true);
+        whole.setFitWidth(width);
+        whole.setFitHeight(height);
+        return clipped(new StackPane(backdrop, whole), width, height, radius);
+    }
+
+    private static ImageView coverView(Image img, double width, double height) {
         ImageView view = new ImageView(img);
         view.setSmooth(true);
         view.setPreserveRatio(true);
-        double imgRatio = img.getWidth() / img.getHeight();
-        double boxRatio = width / height;
-        if (imgRatio > boxRatio) {
+        if (img.getWidth() / img.getHeight() > width / height) {
             view.setFitHeight(height);
         } else {
             view.setFitWidth(width);
         }
-        StackPane frame = new StackPane(view);
+        return view;
+    }
+
+    private static StackPane clipped(StackPane frame, double width, double height, double radius) {
         frame.setMinSize(width, height);
         frame.setPrefSize(width, height);
         frame.setMaxSize(width, height);
