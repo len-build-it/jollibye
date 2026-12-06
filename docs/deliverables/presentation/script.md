@@ -1,9 +1,9 @@
 # Jollibye presentation script
 
 Created: 2026-12-06T02:20:00+08:00
-Updated: 2026-12-06T20:05:00+08:00
-Revision: 3
-Status: Draft for Len's review; revision 3 fits the instructor's time rule, with a 2-minute slide pitch and a 3-minute live demo, as Len asked on 2026-12-06T19:56:09+08:00
+Updated: 2026-12-06T22:55:00+08:00
+Revision: 4
+Status: Draft for Len's review; revision 4 rebuilds the 2-minute pitch on the beats of the reference ad Len sent on 2026-12-06; the demo and close are unchanged from revision 3
 
 - Event: CC 104 final project presentation and live demonstration
 - Audience: the CC 104 instructor, who grades, and classmates
@@ -26,51 +26,77 @@ Status: Draft for Len's review; revision 3 fits the instructor's time rule, with
 
 | Presenter | Part | Time |
 | --- | --- | --- |
-| Presenter A [add: name] | Pitch opening (slides 1 to 4) and the close (slides 10 and 11) | about 1 min 5 s |
-| Presenter B [add: name] | Pitch second half (slides 5 to 9) | about 1 min 5 s |
+| Presenter A [add: name] | Pitch opening (slides 1, 2, and 4) and the close (slides 10 and 11) | about 55 s |
+| Presenter B [add: name] | Pitch second half (slides 5 to 8, and the hand-off on slide 9) | about 1 min |
 | Presenter C [add: name] | Demo part 1: the kiosk, the Family Meal Deal, and staff login | about 1 min 25 s |
 | Presenter D [add: name] | Demo part 2: the back office | about 1 min 35 s |
+| All four | The jingle on slide 3 and the tagline on slide 9 | about 10 s |
 
 Before presenting, delete the `data/` folder so the app starts with fresh seed data, open the app on the welcome screen, and keep the staff login ready (credentials are shared privately, never on a slide).
 Rehearse with a timer at least twice; if the demo runs long, skip the lines marked "skip if short on time".
 
 ## Part 1: pitch, about 2 minutes (slides)
 
-### Slide 1 (Presenter A, 0:15)
-[SLIDE] Park photo: "Every family has a favorite spot."
-[SAY] Ana's family has always done everything together: Sunday lunch, birthdays, every Christmas at the same long table. And Lolo always wanted the hillside, with everyone close by.
+### Reference ad and how the pitch follows it
 
-### Slide 2 (Presenter A, 0:15)
+Len sent a 15-second fast-food chicken ad on 2026-12-06 as the reference for the pitch.
+The analysis covers its frames, cuts, and loudness; the spoken words were not transcribed, because no transcription tool is installed.
+The ad has seven beats, and the pitch keeps the same order:
+
+| Ad beat | Ad time | Pitch slide |
+| --- | --- | --- |
+| 1. A relatable problem: a bored worker looks at a clock that reads 12:00 | 0 to 1 s | Slide 1 |
+| 2. A friend walks in with the answer on a tray | 1 to 2 s | Slide 2 |
+| 3. Brand card: logo, product name, and slogan | 2 to 4.5 s | Slide 3 |
+| 4. Fast camera push through the store | 4.5 to 7 s | Slide 4 |
+| 5. Two quick "Pinaka" supers, one benefit each, with close-up food shots | 7 to 10 s | Slides 5 to 7 |
+| 6. The joy moment: people eat and smile | 10 to 12 s | Slide 8 |
+| 7. End card: everyone dances, the tagline, and a price badge | 12 to 15 s | Slide 9 |
+
+The ad starts slow and quiet, gets faster after the brand card, and is loudest at the end card.
+Say slides 1 and 2 slowly, speed up from slide 3, and say slide 9 loud, all together.
+
+### Slide 1 (Presenter A, 0:15) - the problem
+[SLIDE] Park photo.
+[ACT] Rest your chin on your hand and look up at the clock, like the opening shot of the ad.
+[SAY] Twelve noon. Ana has been waiting at the memorial park office since eight. The clerk is still flipping through an old logbook, looking for Lolo's hillside spot. Sound familiar?
+
+### Slide 2 (Presenter A, 0:10) - the answer walks in
 [SLIDE] Plot photo: "No long lines. No lost logbooks."
-[SAY] So when the day came, Ana didn't line up at an office while a clerk searched an old logbook. She walked up to a kiosk, and her family got their spots, side by side.
+[SAY] Then her cousin walks in with good news: "Ana! There's a kiosk now. No line, no logbook, no account!"
 
-### Slide 3 (Presenter A, 0:05)
+### Slide 3 (all four, 0:05) - brand card
 [SLIDE] Logo, Bye-Bee, and "Bida ang himlay!"
-[SAY] Introducing Jollibye! Bida ang himlay! (Say it like a jingle; the group can say it together.)
+[SAY] (all, like a jingle) Jollibye! Bida ang himlay!
 
-### Slide 4 (Presenter A, 0:20)
+### Slide 4 (Presenter A, 0:20) - what it is
 [SLIDE] "Order up front. Crew in the back.": the kiosk and the staff back office.
-[SAY] Jollibye is a Java 21 and JavaFX booking system for a memorial park, built like a fast-food kiosk. Up front, customers order a plot with no account. In the back, staff log in to manage, search, and sort every booking. Here's Presenter B with today's menu.
+[SAY] Jollibye is a Java 21 and JavaFX booking system for a memorial park, built like a fast-food kiosk. Up front, customers order a plot with no account. In the back, staff log in to manage, search, and sort every booking. Presenter B, what's on the menu?
 
-### Slide 5 (Presenter B, 0:15)
+### Slide 5 (Presenter B, 0:15) - first "Pinaka" super
 [SLIDE] "Today's menu": five sections with prices; Sunrise Lawn is sold out.
-[SAY] Five neighborhoods, all freshly mowed. Garden of Rest is our best seller, and Sunrise Lawn is so popular it's sold out.
+[SUPER] Pinaka-presko!
+[SAY] Pinaka-presko! Five neighborhoods, all freshly mowed, from sixty-five thousand pesos at Quiet Corner. Garden of Rest is our best seller, and Sunrise Lawn is so popular it's sold out.
 
-### Slide 6 (Presenter B, 0:15)
+### Slide 6 (Presenter B, 0:15) - second "Pinaka" super
 [SLIDE] Family Meal Deal poster with "10% OFF, 3+ plots".
-[SAY] Bring the whole family with the Family Meal Deal: book two to six plots side by side, and get ten percent off when you take three or more.
+[SUPER] Pinaka-sulit!
+[SAY] Pinaka-sulit! Book two to six plots side by side with the Family Meal Deal, and get ten percent off when you take three or more.
 
-### Slide 7 (Presenter B, 0:20)
+### Slide 7 (Presenter B, 0:20) - the secret recipe
 [SLIDE] "Our secret recipe": ArrayList, Linked List, Stack, and Queue, each with its job.
-[SAY] And here's our secret recipe: four data structures, an ArrayList, a Linked List, a Stack, and a Queue, plus searches and sorts we wrote ourselves. You'll see every one of them working in the demo.
+[SUPER] Pinaka-solid!
+[SAY] Pinaka-solid! Our secret recipe is four data structures, an ArrayList, a Linked List, a Stack, and a Queue, plus searches and sorts we wrote ourselves. You'll see every one of them working in the demo.
 
-### Slide 8 (Presenter B, 0:10)
+### Slide 8 (Presenter B, 0:10) - the joy moment
 [SLIDE] "What our residents say": five-star joke reviews over the dashboard numbers.
-[SAY] Don't just take our word for it: one hundred percent customer retention. Nobody has ever left!
+[SAY] And our residents love it: one hundred percent customer retention. Nobody has ever left!
 
-### Slide 9 (Presenter B, 0:05)
+### Slide 9 (all four, 0:10) - end card
 [SLIDE] "Try it live. Order now!"
-[SAY] So let's order! Presenter C, take it away.
+[SUPER] Plots from P65,000
+[SAY] (all, loud) Jollibye! Pinaka-payapa na, pinasulit pa!
+[SAY] (Presenter B) So let's order! Presenter C, take it away.
 [DO] Switch the screen to the running app.
 
 ## Part 2: live demo, about 3 minutes (app on screen)
