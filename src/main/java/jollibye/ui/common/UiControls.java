@@ -167,7 +167,7 @@ public final class UiControls {
     }
 
     public static HBox kioskTopBar(String titleText, Runnable onBack, Runnable onHome, Runnable onSecretClick) {
-        ImageView logo = Images.viewByHeight(Images.LOGO, 56);
+        ImageView logo = Images.viewByHeight(Images.LOGO, 64);
         logo.setOnMouseClicked(e -> {
             if (onSecretClick != null) {
                 onSecretClick.run();

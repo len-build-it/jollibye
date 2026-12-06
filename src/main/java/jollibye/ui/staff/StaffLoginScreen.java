@@ -29,7 +29,7 @@ public final class StaffLoginScreen {
         root.getStyleClass().add("kiosk");
         root.setTop(UiControls.kioskTopBar("Staff Login", nav::back, nav::goHome, null));
 
-        ImageView logo = Images.view(Images.LOGO, 220);
+        ImageView logo = Images.view(Images.LOGO, 150);
         Label heading = new Label("Back Counter Access");
         heading.getStyleClass().add("h2");
         Label sub = UiControls.wrapLabel("Authorized staff only. Enter your credentials to open the management console.", "small", "muted");

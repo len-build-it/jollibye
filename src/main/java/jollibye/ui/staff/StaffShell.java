@@ -71,7 +71,7 @@ public final class StaffShell {
     }
 
     private VBox buildSideMenu() {
-        ImageView logo = Images.view(Images.LOGO, 176);
+        ImageView logo = Images.view(Images.LOGO, 120);
         String user = nav.services().auth().isLoggedIn()
                 ? nav.services().auth().currentSession().username()
                 : "staff";

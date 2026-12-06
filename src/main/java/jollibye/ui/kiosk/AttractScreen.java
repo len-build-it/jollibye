@@ -17,7 +17,7 @@ import jollibye.ui.common.Navigator;
 import jollibye.ui.common.UiControls;
 
 /**
- * S01: Full-screen idle attract screen with Bye-Bee, logo, tagline, slogan, and tap-to-start CTA.
+ * S01: Full-screen idle attract screen with the Bye-Bee logo, tagline, slogan, and tap-to-start CTA.
  */
 public final class AttractScreen {
     private AttractScreen() {
@@ -27,13 +27,11 @@ public final class AttractScreen {
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(24, 40, 20, 40));
 
-        ImageView logo = Images.view(Images.LOGO, 380);
+        ImageView logo = Images.view(Images.LOGO, 300);
         logo.setOnMouseClicked(e -> {
             e.consume();
             nav.recordLogoClick();
         });
-
-        ImageView mascot = Images.view(Images.BYEBEE_WAVE, 210);
 
         Label slogan = new Label(Copy.SLOGAN);
         slogan.getStyleClass().add("h1");
@@ -46,7 +44,7 @@ public final class AttractScreen {
         startBtn.setMinWidth(420);
         startBtn.setMinHeight(66);
 
-        VBox panel = new VBox(12, logo, mascot, slogan, tagline, startBtn);
+        VBox panel = new VBox(12, logo, slogan, tagline, startBtn);
         panel.setAlignment(Pos.CENTER);
         panel.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
         panel.setStyle("-fx-background-color: rgba(255,248,236,0.9); -fx-background-radius: 32px; -fx-padding: 26px 60px 30px 60px;"
