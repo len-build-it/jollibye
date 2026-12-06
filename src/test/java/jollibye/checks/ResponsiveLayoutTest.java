@@ -116,9 +116,9 @@ public final class ResponsiveLayoutTest {
                 new ApprovalService(state, store, FIXED_CLOCK),
                 new RecordsService(state, store, FIXED_CLOCK),
                 new WaitlistService(state, store, FIXED_CLOCK),
-                new ActivityService(state, store, FIXED_CLOCK),
-                new AnalyticsService(state, store, FIXED_CLOCK),
-                new AuthService(state, store, FIXED_CLOCK),
+                new ActivityService(state, store),
+                new AnalyticsService(state),
+                new AuthService(FIXED_CLOCK),
                 new LoadReport(),
                 () -> { },
                 () -> { }

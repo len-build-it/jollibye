@@ -55,7 +55,7 @@ public final class InMemoryDataStore implements DataStore {
     public void save(CemeteryState state) {
         if (failNextSave) {
             failNextSave = false;
-            throw new PersistenceException("Simulated save failure.");
+            throw new PersistenceException("Simulated save failure.", null);
         }
         sections = new ArrayList<>(state.sections());
         plots = copyPlots(state.plots());

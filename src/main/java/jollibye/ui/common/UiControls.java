@@ -12,8 +12,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import jollibye.domain.BookingStatus;
-import jollibye.domain.PlotStatus;
 
 /**
  * Shared styled JavaFX controls so screens stay small and visually consistent with jollibye.css.
@@ -82,23 +80,6 @@ public final class UiControls {
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scroll.getStyleClass().add("clean-scroll");
         return scroll;
-    }
-
-    public static Label plotStatusBadge(PlotStatus status) {
-        return switch (status) {
-            case AVAILABLE -> badge("Available", "badge-available");
-            case RESERVED -> badge("Reserved", "badge-reserved");
-            case OCCUPIED -> badge("Occupied", "badge-occupied");
-        };
-    }
-
-    public static Label bookingStatusBadge(BookingStatus status) {
-        return switch (status) {
-            case PENDING -> badge("Pending", "badge-pending");
-            case APPROVED -> badge("Approved", "badge-approved");
-            case OCCUPIED -> badge("Occupied", "badge-occupied");
-            case CANCELLED -> badge("Cancelled", "badge-cancelled");
-        };
     }
 
     public static VBox fieldGroup(String labelText, Control field, Label errorLabel, String helpText) {

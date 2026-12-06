@@ -1,7 +1,7 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-12-05T17:25:00+08:00
+Updated: 2026-12-06T01:55:00+08:00
 State: Phases 1 to 10 + UI/POS responsive overhaul complete (automated + JavaFX responsive gates passed); pending Len AI product images, live walkthrough, and final export
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
@@ -93,6 +93,13 @@ The untracked `.idea/` folder is Len's IntelliJ setup; phase 1 reconciles it and
 - Post-phase UI & POS Flow Overhaul (approved in chat on 2026-11-25T13:29:38+08:00): Fixed Modena transparent-ScrollPane white-text bug, scaled responsive CSS tokens for 1280x720 to 1920x1080, rebuilt Kiosk flow into a Jollibee-style guided stepper with visual product cards, pure-Java live `HeadstonePreview`, and non-truncating Order Tray, made all Staff screens responsive, and added `docs/design/PRODUCT_IMAGES.md` for AI product mockups. Verified on 2026-11-25T13:42:13+08:00: `.\scripts\check.ps1` passed 15 checks (0 warnings), `.\scripts\responsive-test.ps1` passed across 1280x720 / 1366x768 / 1920x1080 for all Kiosk and Staff screens, `.\scripts\smoke.ps1` passed (exit 0), and `.\scripts\package.ps1` rebuilt `out\jollibye.jar`.
 The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 500 (Bye-Bee) and 1280 by 420 (logo) and checked by eye.
 - 2026-12-05 follow-up on branch `claude/project-thread-8ijody` (Claude Code): restored the check suite after the SQL exporter merge (`3591b70`), polished staff tables, dashboard charts, and kiosk stepper (`2d7a48f`), completed the SQL export and recorded the instructor's SQL approval in CONSTRAINTS r9, OVERVIEW r6, and ARCHITECTURE r6 (`7f04a92`), and added the 15 product images (`268a821`). Verified on 2026-12-05: `.\scripts\check.ps1` passed 16 checks and `.\scriptsesponsive-test.ps1` passed at all three sizes; `schema.sql` plus `jollibye_data.sql` loaded into SQLite with foreign keys on. The release JAR was not rebuilt.
+- 2026-12-06 unused-code cleanup (Claude Code, requested by Len in chat after the audit in `docs/reviews/CODEBASE_AUDIT.md`; uncommitted).
+  Removed `ProductArtwork` and the image fallbacks that only ran when a bundled PNG was missing; `Images.coverFrame` and `Images.fitFrame` now return an empty frame in that case.
+  Removed methods and members with no production caller: `ActivityService.hasEntries` and `clock`, `CemeteryState.hasActivity`, `SqlExporter.outFile`, `TextFileDataStore.dataDir`, `IdleTimer.stop`, `SecretClickTracker.reset`, `Images.exists`, `UiControls.plotStatusBadge` and `bookingStatusBadge`, `LoadReport.warnings`, `seededFiles`, and `addSeededFile`, `Validator.requireNonNegative`, `WaitlistService.hasWaiting`, `RecordsService.search`, `findById`, and `sort`, `FamilyBundle.root`, `PersistenceException(String)`, `Copy.DISCLAIMER_SHORT`, the unread `SectionMetric` and `DashboardMetrics.totalBookings` fields, the CSS classes `.h-display` and `.scrim`, and one unused import.
+  Constructors now take only what they use: `ActivityService(state, store)`, `AnalyticsService(state)`, and `AuthService(clock)`.
+  Checks that used removed members were moved to the remaining equivalents; `LinearSearch.findFirst` and `BinarySearch.indexOfRecursive` were kept as graded algorithm code.
+  Verified on 2026-12-06: the check suite (compiled with Liberica `javac` and run with `jollibye.checks.CheckRunner`) passed 16 checks before and after, and `ResponsiveLayoutTest` passed at all three sizes with product photos and the dashboard confirmed by eye.
+  Not run: `.\scripts\smoke.ps1` and `.\scripts\package.ps1`, because launching the app rewrites `backend/jollibye_data.sql`, which already had uncommitted changes; the release JAR was not rebuilt.
 
 ## Pending Len checks
 

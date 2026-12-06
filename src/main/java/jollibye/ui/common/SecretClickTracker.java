@@ -23,8 +23,4 @@ public final class SecretClickTracker {
         }
         return false;
     }
-
-    public void reset() {
-        timestamps.clear();
-    }
 }

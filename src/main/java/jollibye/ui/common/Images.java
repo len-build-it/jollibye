@@ -39,10 +39,6 @@ public final class Images {
     private Images() {
     }
 
-    public static boolean exists(String resourcePath) {
-        return load(resourcePath) != null;
-    }
-
     public static Image load(String resourcePath) {
         if (resourcePath == null) {
             return null;
@@ -78,7 +74,7 @@ public final class Images {
     public static StackPane coverFrame(String resourcePath, double width, double height, double radius) {
         Image img = load(resourcePath);
         if (img == null || img.getWidth() <= 0 || img.getHeight() <= 0) {
-            return null;
+            return clipped(new StackPane(), width, height, radius);
         }
         return clipped(new StackPane(coverView(img, width, height)), width, height, radius);
     }
@@ -90,7 +86,7 @@ public final class Images {
     public static StackPane fitFrame(String resourcePath, double width, double height, double radius) {
         Image img = load(resourcePath);
         if (img == null || img.getWidth() <= 0 || img.getHeight() <= 0) {
-            return null;
+            return clipped(new StackPane(), width, height, radius);
         }
         ImageView backdrop = coverView(img, width, height);
         backdrop.setEffect(new GaussianBlur(24));

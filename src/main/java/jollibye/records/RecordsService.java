@@ -197,24 +197,12 @@ public final class RecordsService {
         return plot;
     }
 
-    public List<Booking> search(String text) {
-        return searchTimed(text).value();
-    }
-
     public TimedResult<List<Booking>> searchTimed(String text) {
         return RecordQueryHelper.searchBookings(state.bookings(), text);
     }
 
-    public Booking findById(String id) {
-        return findByIdTimed(id).value();
-    }
-
     public TimedResult<Booking> findByIdTimed(String id) {
         return RecordQueryHelper.findBookingById(state.bookings(), id);
-    }
-
-    public List<Booking> sort(BookingSortField field, SortDirection direction, SortAlgorithm algorithm) {
-        return sortTimed(state.bookings(), field, direction, algorithm).value();
     }
 
     public TimedResult<List<Booking>> sortTimed(

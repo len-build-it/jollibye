@@ -56,9 +56,9 @@ public class App extends Application {
                 new ApprovalService(state, store, clock),
                 new RecordsService(state, store, clock),
                 new WaitlistService(state, store, clock),
-                new ActivityService(state, store, clock),
-                new AnalyticsService(state, store, clock),
-                new AuthService(state, store, clock),
+                new ActivityService(state, store),
+                new AnalyticsService(state),
+                new AuthService(clock),
                 loadReport,
                 () -> sqlExporter.export(state),
                 () -> { store.save(state); sqlExporter.export(state); }

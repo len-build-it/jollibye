@@ -194,10 +194,6 @@ public final class CemeteryState {
         return activityStack.pop();
     }
 
-    public boolean hasActivity() {
-        return !activityStack.isEmpty();
-    }
-
     public List<ActivityEntry> activityNewestFirst() {
         return new ArrayList<>(activityStack);
     }

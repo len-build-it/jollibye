@@ -2,7 +2,6 @@ package jollibye.ui.kiosk;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
@@ -16,7 +15,7 @@ import jollibye.ui.common.Images;
 
 /**
  * Live headstone preview: the chosen headstone photo with the customer's occupant name and
- * epitaph engraved on its blank face. Falls back to a drawn stone when the photo is missing.
+ * epitaph engraved on its blank face.
  */
 public final class HeadstonePreview {
     private static final double WIDTH = 340;
@@ -84,9 +83,7 @@ public final class HeadstonePreview {
             plotTag.setText(plotReference);
         }
 
-        Image img = Images.load(ProductCatalogUi.headstone(active).imagePath());
-        photo.setImage(img);
-        stage.setStyle(img == null ? fallbackBackground(active) : "");
+        photo.setImage(Images.load(ProductCatalogUi.headstone(active).imagePath()));
 
         // Blank-face boxes measured on the 480x360 product photos: x, y, width, height, tilt.
         switch (active) {
@@ -124,15 +121,5 @@ public final class HeadstonePreview {
         epitaphLabel.setStyle(SERIF + effect + "-fx-font-size: 12px; -fx-font-style: italic; -fx-opacity: "
                 + (placeholderEp ? "0.6;" : "1;"));
         plotTag.setStyle(SERIF + effect + "-fx-font-size: 9px; -fx-opacity: 0.75;");
-    }
-
-    private static String fallbackBackground(Headstone headstone) {
-        String stone = switch (headstone) {
-            case GRANITE -> "#2F343B";
-            case MARBLE -> "#EEE9E1";
-            case BRONZE_PLAQUE -> "#8A5A2C";
-        };
-        return "-fx-background-color: linear-gradient(to bottom, #CFE8F6 0%, #F5EFD9 62%, #6FA866 62%, #5B9354 100%), "
-                + stone + "; -fx-background-insets: 0, 34 76 44 76; -fx-background-radius: 0, 90 90 6 6;";
     }
 }

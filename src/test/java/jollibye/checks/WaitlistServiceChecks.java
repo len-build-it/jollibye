@@ -34,7 +34,7 @@ public final class WaitlistServiceChecks implements Check {
         WaitlistJoinResult joined = service.join("SUNR", "Bong Navarro", "0917 987 6543");
         Assert.assertEquals("W-0003", joined.entry().id(), "Generated W-0003");
         Assert.assertEquals(3, joined.positionInLine(), "Third in line");
-        Assert.assertTrue(service.hasWaiting("SUNR"), "SUNR has waiting customers");
+        Assert.assertTrue(!service.queueForSection("SUNR").isEmpty(), "SUNR has waiting customers");
         Assert.assertEquals(1, state.activityNewestFirst().size(), "Waitlist join logged per D-12");
 
         // offerNext polls FIFO head (W-0001 Camille Reyes)

@@ -58,7 +58,6 @@
 .clean-scroll > .corner { -fx-background-color: transparent; }
 
 /* ---------- Type scale ---------- */
-.h-display { -fx-font-size: 56px; -fx-font-weight: 800; -fx-text-fill: -jb-ink; }
 .h1        { -fx-font-size: 38px; -fx-font-weight: 800; -fx-text-fill: -jb-ink; }
 .h2        { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -jb-ink; }
 .h3        { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: -jb-ink; }
@@ -327,7 +326,6 @@
     -fx-effect: dropshadow(gaussian, rgba(43,26,18,0.35), 48, 0, 0, 18);
 }
 .dialog-pane > .content.label { -fx-font-size: 16px; -fx-text-fill: -jb-ink; -fx-wrap-text: true; }
-.scrim { -fx-background-color: rgba(43,26,18,0.55); }
 
 /* Segmented control for sort direction and algorithm */
 .segmented { -fx-background-color: -jb-sand; -fx-background-radius: 10px; -fx-padding: 3px; -fx-spacing: 4px; }

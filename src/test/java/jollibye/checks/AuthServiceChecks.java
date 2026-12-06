@@ -22,7 +22,7 @@ public final class AuthServiceChecks implements Check {
         InMemoryDataStore store = new InMemoryDataStore();
         CemeteryState state = new CemeteryState();
         store.load(state);
-        AuthService auth = new AuthService(state, store, FIXED_CLOCK);
+        AuthService auth = new AuthService(FIXED_CLOCK);
 
         Assert.assertFalse(auth.isLoggedIn(), "Initially logged out");
         Assert.assertThrows(ValidationException.class, auth::requireSession, "Unauthenticated session check throws");
