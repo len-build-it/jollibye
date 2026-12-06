@@ -1,45 +1,31 @@
-# Research: cemetery plot records and burial space in the Philippines
+# Research: how fast-food ads are laid out
 
 Created: 2026-12-06T02:10:00+08:00
-Region focus: Metro Manila and Cebu City, Philippines
-Searched on: 2026-12-06
+Updated: 2026-12-06T09:30:00+08:00
+Revision: 2
+Purpose: the reference for revision 2 of the deck, which is styled as a fast-food advertisement
 
-## Statistics
+Revision 1 used news statistics about full cemeteries; revision 2 drops them because they do not fit an ad's tone.
 
-### S1. 800 sacks of remains exhumed after a five-year "rental period"
-- What it shows: public cemetery space is so scarce that plots are rented, not owned, and remains are removed when the rental ends.
-- Source type: news
-- Publisher: Philippine Daily Inquirer (INQUIRER.net)
-- Title: "800 sacks of human remains exhumed at Marikina public cemetery"
-- Date: 30 October 2024; data covers: Undas 2024
-- Location in source: lead paragraph ("A total of 800 sacks of human remains have been exhumed and left unclaimed in Barangka Public Cemetery for Undas 2024."), plus the paragraphs on the five-year rental and the "5,000-grave capacity" quoted from the cemetery's administrative officer.
-- URL: https://newsinfo.inquirer.net/1999481/800-sacks-of-human-remains-exhumed-in-marikina-public-cemetery
-- Verified: page opened in a browser on 2026-12-06; all three figures (800 sacks, five-year rental, 5,000-grave capacity) appear in the text.
-- Suggested slide treatment: big "800" over a dark slide, with the headline and source below.
+## Patterns
 
-### S2. At least six cemeteries in Cebu City reported full
-- What it shows: a second major city ran out of burial space, so every free plot must be tracked exactly.
-- Source type: news
-- Publisher: The Freeman (Philstar)
-- Title: "At least six cemeteries in Cebu City full"
-- Date: 28 July 2021; data covers: 2021
-- Location in source: lead ("at least six cemeteries are reportedly already on full capacity"), with the six named as Pardo, Calamba, A. Lopez, the municipal cemetery, the veterans' cemetery, and Queen City Memorial Garden.
-- URL: https://www.philstar.com/the-freeman/cebu-news/2021/07/28/2115790/least-six-cemeteries-cebu-city-full
-- Verified: page fetched on 2026-12-06 and the sentence confirmed; the article says "reportedly", so it is a news report, not an official count.
-- Suggested slide treatment: big "6" with the headline and source below.
+### P1. Food first, then the price, then the call to action
+- Posters and banners lead with a big hero product, then a bold price or deal tag, a short reason it is good, and an "order now" cue.
+- Logos, bright colors, large type, low prices, and "limited time only" are common.
+- Source: Gourmet Ads, "Fast food ads", updated 15 September 2024, https://www.gourmetads.com/articles/fast-food-ads/
+- Used in the deck: the menu slide, the combo slide, the Family Meal Deal poster, the "10% OFF" and "0 built-in sorts" bursts, and the "Order now" slide.
 
-## Local cases
+### P2. Appetite appeal and taste moments are the entry ticket, and emotion makes ads memorable
+- Close-up product shots and someone visibly enjoying the food are expected conventions, but on their own they do not make an ad memorable.
+- Source: Ipsos, "Ads Good Enough to Eat: 8 Ways to Increase TV Commercial Recall Probabilities in the Food Category", https://www.ipsos.com/en-us/ads-good-enough-eat-8-ways-increase-tv-commercial-recall-probabilities-food-category
+- Used in the deck: large product photos, and the Ana family story that frames the ad.
 
-### C1. Barangka Public Cemetery, Marikina
-- Outlet: Philippine Daily Inquirer
-- Date: 30 October 2024
-- URL: same as S1
-- Why it matters: it is a concrete, recent case of what happens when plot records and space run out.
+### P3. Philippine fast-food ads lean on family, love, and nostalgia
+- A De La Salle University study of Jollibee and McDonald's Philippine TV ads found family and love among their main themes.
+- Campaign Asia describes the usual Philippine formula as a family or romance story with a positive ending, with the product in a subtle role.
+- Sources: DLSU Research Congress 2022, paper EBM-08, https://www.dlsu.edu.ph/wp-content/uploads/pdf/conferences/research-congress-proceedings/2022/EBM-08.pdf; Campaign Asia, https://campaignasia.com/article/open-hearted-consumers-characterise-philippines/434632
+- Used in the deck: the three cold-open slides about Ana's family, ending happily.
 
-## Not found
-- A full-year national total of registered deaths from the PSA: psa.gov.ph refused automated fetching, so no PSA figure is used in the deck.
-- No verified figure was found for how many Philippine cemeteries still keep paper logbooks; the deck states the logbook problem as the project's background, not as a statistic.
-
-## Recommended set
-1. S1 (Marikina, 2024), the most recent and the most vivid.
-2. S2 (Cebu City, 2021), to show it is not one city.
+### P4. Sign-off: call to action, logo and jingle line, and fine print
+- Ads close on an action cue, the logo and slogan, and legal fine print.
+- Used in the deck: "Try it live. Order now!", the sign-off slide, the parody fine print, and the "Quality checked" fine print about what is not yet proven.

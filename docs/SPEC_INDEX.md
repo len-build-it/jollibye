@@ -13,7 +13,7 @@ Updated: 2026-12-05T17:05:00+08:00
 | Plan | IMPLEMENTATION_PLAN | [plans/IMPLEMENTATION_PLAN.md](plans/IMPLEMENTATION_PLAN.md) | 2 | Approved | - |
 | Deliverables | DOCUMENTATION | [deliverables/DOCUMENTATION.md](deliverables/DOCUMENTATION.md) | 2 | Draft | - |
 | Deliverables | PRESENTATION | [deliverables/PRESENTATION.md](deliverables/PRESENTATION.md) | 1 | Draft | - |
-| Deliverables | PRESENTATION_SCRIPT | [deliverables/presentation/script.md](deliverables/presentation/script.md), with the deck, research, shot list, and image credits in the same folder | 1 | Draft | - |
+| Deliverables | PRESENTATION_SCRIPT | [deliverables/presentation/script.md](deliverables/presentation/script.md), with the deck, ad research, and image credits in the same folder | 2 | Draft | - |
 | Team | TEAM_GUIDE | [team/TEAM_GUIDE.md](team/TEAM_GUIDE.md) | 3 | Draft | - |
 
 The current handoff is [../HANDOFF.md](../HANDOFF.md).

@@ -1,14 +1,18 @@
 # Jollibye presentation image credits
 
 Created: 2026-12-06T02:40:00+08:00
+Updated: 2026-12-06T09:30:00+08:00
+Revision: 2
 
-| Slide | Description | Source | URL | Creator | License |
-| --- | --- | --- | --- | --- | --- |
-| 8, 28 and every regular slide | Jollibye logo | This project, `src/main/resources/jollibye/images/logo.png` | - | Jollibye team | Original project art |
-| 8, 28 | Bye-Bee waving | This project, `src/main/resources/jollibye/images/byebee-wave.png` | - | Jollibye team | Original project art |
-| 10 | Bye-Bee celebrating | This project, `src/main/resources/jollibye/images/byebee-celebrate.png` | - | Jollibye team | Original project art |
-| 9, 11 to 16, 18, 20, 21, 23 | Screenshots S02, S03, S04, S09, S12, S13, S15, S16, S19, S21, S25 of the running app | This project, `docs/evidence/screenshots/` | - | Jollibye team | Own screenshots |
-| 1 | [add: persona photo] | [add] | [add] | [add] | [add] |
-| 2 | [add: logbook photo] | [add] | [add] | [add] | [add] |
+Every image in the deck comes from this project; no outside photos are used.
 
-The section photos inside the app screenshots are generated product images described in `docs/design/PRODUCT_IMAGES.md`; they appear only as part of the app's own screens.
+| Slide | Description | Source | Creator | License |
+| --- | --- | --- | --- | --- |
+| 4, 25 and every regular slide | Jollibye logo, `images/logo.png` | This project | Jollibye team | Original project art |
+| 4, 25 | Bye-Bee waving, `images/byebee-wave.png` | This project | Jollibye team | Original project art |
+| 23 | Bye-Bee celebrating, `images/byebee-celebrate.png` | This project | Jollibye team | Original project art |
+| 1, 2, 3, 7, 16, 18 | Park and section photos, `images/hero-family-deal.png` and `images/section-*.png` | This project's product images | Generated for the project from the prompts in `docs/design/PRODUCT_IMAGES.md` | Project product art; no people shown |
+| 9 | Headstone and add-on product images, `images/headstone-*.png` and `images/addon-*.png` | This project's product images | Generated for the project from the prompts in `docs/design/PRODUCT_IMAGES.md` | Project product art; no people shown |
+| 5, 8, 10, 11, 12, 14, 19, 20 | Screenshots S02, S04, S09, S12, S13, S15, S16, S21 of the running app | `docs/evidence/screenshots/` | Jollibye team | Own screenshots |
+
+Image paths above are under `src/main/resources/jollibye/`.
