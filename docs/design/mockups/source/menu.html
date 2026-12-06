@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="mock.css">
+<style>
+main { flex-direction: column; gap: 18px; }
+.filters { display: flex; align-items: center; gap: 12px; flex: none; }
+.filters .lead { font-size: 19px; color: var(--muted); margin-right: 8px; }
+.filters .spacer { flex: 1; }
+.deal-link { height: 64px; border-radius: 16px; background: var(--honey-soft); border: 2px solid var(--honey-edge); display: flex; align-items: center; gap: 14px; padding: 0 10px 0 8px; font-size: 18px; }
+.deal-link img { height: 48px; width: 64px; object-fit: cover; border-radius: 10px; }
+.deal-link b { font-size: 19px; }
+.deal-link .go { width: 44px; height: 44px; border-radius: 50%; background: var(--honey); display: grid; place-items: center; }
+.deal-link .go svg { width: 22px; height: 22px; }
+.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.plot { display: flex; flex-direction: column; padding: 16px; gap: 8px; min-height: 0; }
+.plot .pic { position: relative; flex: 1 1 0; min-height: 110px; border-radius: 16px; overflow: hidden; }
+.plot .pic img { width: 100%; height: 100%; object-fit: cover; }
+.plot .pic .badge { position: absolute; top: 10px; }
+.plot .pic .tl { left: 10px; } .plot .pic .tr { left: 10px; top: auto; bottom: 10px; } .plot .pic .br { right: 10px; top: auto; bottom: 10px; }
+.plot .name { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.plot .name b { font-size: clamp(20px, 1.35vw, 26px); font-weight: 800; }
+.plot .from { font-size: 15px; color: var(--muted); }
+.plot .price { font-size: clamp(22px, 1.5vw, 30px); line-height: 1; }
+.plot p { font-size: clamp(14px, .9vw, 16px); color: var(--muted); }
+.plot ul { font-size: clamp(14px, .85vw, 16px); padding-left: 18px; display: flex; flex-direction: column; gap: 2px; }
+.plot .btn { margin-top: 6px; flex: none; }
+@media (max-height: 800px) { .plot ul { display: none; } .plot p { display: none; } }
+</style></head>
+<body>
+<div class="top"><img class="logo" src="../../../../src/main/resources/jollibye/images/logo.png"><h1>Plot Menu Board</h1>
+  <button class="btn btn-secondary">Back</button><button class="btn btn-honey">Home</button></div>
+<div class="steps">
+  <div class="step now"><span class="dot">1</span>Choose Neighborhood</div><span class="step-line"></span>
+  <div class="step"><span class="dot">2</span>Pick Plot</div><span class="step-line"></span>
+  <div class="step"><span class="dot">3</span>Build Combo</div><span class="step-line"></span>
+  <div class="step"><span class="dot">4</span>Guest Details</div><span class="step-line"></span>
+  <div class="step"><span class="dot">5</span>Review</div>
+</div>
+<main>
+  <div class="filters">
+    <span class="chip on">All Neighborhoods (5)</span><span class="chip">Available Now</span><span class="chip">Sold Out / Waitlist</span>
+    <span class="spacer"></span>
+    <div class="deal-link"><img src="../../../../src/main/resources/jollibye/images/hero-family-deal.png"><span><b>Family Meal Deal</b> &middot; 10% off for 3+ plots</span>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#2B1A12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </div>
+  <div class="grid">
+    <div class="card plot"><div class="pic"><img src="../../../../src/main/resources/jollibye/images/section-hill.png"><span class="badge badge-gold tl">Best View</span><span class="badge badge-open tr">35 of 40 open</span><span class="badge badge-sky br">HILL</span></div>
+      <div class="name"><b>Premium Hillside</b></div>
+      <span class="from">Starts at</span><span class="price">&#8369;185,000.00</span>
+      <p>Elevated hillside terraces with a panoramic sunrise vista.</p>
+      <ul><li>2.5m x 1.2m prime elevated lot</li><li>Paved stone walkway access</li><li>Includes perpetual lawn care</li></ul>
+      <button class="btn btn-primary btn-block">Choose Plot</button></div>
+    <div class="card plot"><div class="pic"><img src="../../../../src/main/resources/jollibye/images/section-grdn.png"><span class="badge badge-green tl">Best Seller</span><span class="badge badge-open tr">55 of 60 open</span><span class="badge badge-sky br">GRDN</span></div>
+      <div class="name"><b>Garden of Rest</b></div>
+      <span class="from">Starts at</span><span class="price">&#8369;95,000.00</span>
+      <p>Blooming botanical paths lined with tropical flowers.</p>
+      <ul><li>2.2m x 1.0m garden-view lot</li><li>Surrounded by seasonal blooms</li><li>Shaded visitor benches nearby</li></ul>
+      <button class="btn btn-primary btn-block">Choose Plot</button></div>
+    <div class="card plot"><div class="pic"><img src="../../../../src/main/resources/jollibye/images/section-sunr.png"><span class="badge badge-red tl">Most Requested</span><span class="badge badge-red tr">Sold out</span><span class="badge badge-sky br">SUNR</span></div>
+      <div class="name"><b>Sunrise Lawn</b></div>
+      <span class="from">Starts at</span><span class="price">&#8369;120,000.00</span>
+      <p>Open golden-hour meadow bathed in warm morning light.</p>
+      <ul><li>2.3m x 1.1m east-facing lot</li><li>Direct sunrise exposure</li><li>Wide manicured grass lawn</li></ul>
+      <button class="btn btn-honey btn-block">Join Waitlist</button></div>
+    <div class="card plot"><div class="pic"><img src="../../../../src/main/resources/jollibye/images/section-famt.png"><span class="badge badge-gold tl">Family Pick</span><span class="badge badge-open tr">13 of 16 open</span><span class="badge badge-sky br">FAMT</span></div>
+      <div class="name"><b>Family Terrace</b></div>
+      <span class="from">Starts at</span><span class="price">&#8369;140,000.00</span>
+      <p>Spacious terraced lawn built for connected family bundles.</p>
+      <ul><li>2 to 6 adjacent plots per row</li><li>10% off base price for 3+ plots</li><li>Shaded family pavilion nearby</li></ul>
+      <button class="btn btn-primary btn-block">Choose Plot</button></div>
+    <div class="card plot"><div class="pic"><img src="../../../../src/main/resources/jollibye/images/section-quie.png"><span class="badge badge-sky tl">Value Pick</span><span class="badge badge-open tr">22 of 24 open</span><span class="badge badge-sky br">QUIE</span></div>
+      <div class="name"><b>Quiet Corner</b></div>
+      <span class="from">Starts at</span><span class="price">&#8369;65,000.00</span>
+      <p>Peaceful acacia-shaded nook at our friendliest price.</p>
+      <ul><li>2.0m x 1.0m serene shaded lot</li><li>Dappled tree cover all day</li><li>Easy ground-level access</li></ul>
+      <button class="btn btn-primary btn-block">Choose Plot</button></div>
+  </div>
+</main>
+</body></html>

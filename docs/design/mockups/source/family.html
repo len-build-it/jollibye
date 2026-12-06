@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="mock.css">
+<style>
+.left { flex: 1; min-width: 0; padding: 26px 30px; display: flex; flex-direction: column; gap: clamp(14px, 2.2vh, 26px); }
+.lead { font-size: 19px; color: var(--muted); }
+.field { display: flex; flex-direction: column; gap: 10px; }
+.field > label { font-size: 19px; font-weight: 700; }
+.select { height: 64px; border: 2px solid var(--line); border-radius: 14px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-size: 19px; }
+.select svg { width: 22px; height: 22px; }
+.counts { display: flex; gap: 12px; flex-wrap: wrap; }
+.help { font-size: 15px; color: var(--muted); }
+.strip-wrap { flex: 1; min-height: 0; border-radius: 18px; background: var(--cream); border: 2px solid var(--line-soft); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+.strip-wrap .cap { display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; }
+.strip-wrap .cap span { font-weight: 400; color: var(--muted); }
+.strip { display: flex; align-items: center; flex: 1; min-height: 0; }
+.node { flex: 1; min-width: 0; height: 100%; min-height: 64px; max-height: 170px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: clamp(14px, .95vw, 18px); gap: 2px; }
+.node small { font-size: 12px; font-weight: 600; }
+.link { flex: 0 0 clamp(14px, 1.4vw, 28px); height: 3px; background: var(--line-strong); position: relative; }
+.link::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--line-strong); border-right: 0; }
+.link.in { background: var(--red); } .link.in::after { border-left-color: var(--red); }
+.av { background: #fff; color: var(--sky-deep); border: 2.5px solid var(--sky-deep); }
+.rs { background: var(--honey-soft); color: #7A4B00; border: 2.5px dashed var(--honey-edge); }
+.oc { background: var(--occupied); color: #fff; }
+.sel { background: var(--red); color: #fff; }
+.right { width: clamp(330px, 22vw, 430px); flex: none; display: flex; flex-direction: column; gap: 16px; }
+@media (max-height: 800px) { .lead { display: none; } .help { font-size: 14px; } .strip-wrap { padding: 10px 14px; gap: 6px; } .left { gap: 12px; } }
+</style></head>
+<body>
+<div class="top"><img class="logo" src="../../../../src/main/resources/jollibye/images/logo.png"><h1>Family Meal Deal Builder</h1>
+  <button class="btn btn-secondary">Back</button><button class="btn btn-honey">Home</button></div>
+<div class="steps">
+  <div class="step now"><span class="dot">1</span>Pick Plots</div><span class="step-line"></span>
+  <div class="step"><span class="dot">2</span>Build Combo</div><span class="step-line"></span>
+  <div class="step"><span class="dot">3</span>Family Details</div><span class="step-line"></span>
+  <div class="step"><span class="dot">4</span>Review</div>
+</div>
+<main>
+  <section class="card left">
+    <p class="lead">Family Meal Deal: 2 to 6 plots side by side, 10% off the base price for 3 or more.</p>
+    <div class="field"><label>Section</label>
+      <div class="select">Family Terrace (FAMT) - &#8369;140,000.00 per plot<svg viewBox="0 0 24 24" fill="none" stroke="#2B1A12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+    <div class="field"><label>How many adjacent plots? <span style="font-weight:400;color:var(--muted)">10% off for 3 or more</span></label>
+      <div class="counts"><span class="chip">2 plots</span><span class="chip">3 plots</span><span class="chip on">4 plots</span><span class="chip">5 plots</span><span class="chip">6 plots</span></div></div>
+    <div class="field"><label>Available Adjacent Plots (Row LinkedList)</label>
+      <div class="select">Row 1: FAMT-R1-04 to FAMT-R1-07 (4 adjacent plots)<svg viewBox="0 0 24 24" fill="none" stroke="#2B1A12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+      <span class="help">Found by walking each row's LinkedList in physical order.</span></div>
+    <div class="strip-wrap">
+      <div class="cap">Row 1, head to tail <span>Your 4 plots are linked side by side</span></div>
+      <div class="strip">
+        <div class="node oc">R1-01<small>Occupied</small></div><span class="link"></span>
+        <div class="node rs">R1-02<small>Reserved</small></div><span class="link"></span>
+        <div class="node av">R1-03<small>Open</small></div><span class="link"></span>
+        <div class="node sel">R1-04<small>Yours</small></div><span class="link in"></span>
+        <div class="node sel">R1-05<small>Yours</small></div><span class="link in"></span>
+        <div class="node sel">R1-06<small>Yours</small></div><span class="link in"></span>
+        <div class="node sel">R1-07<small>Yours</small></div><span class="link"></span>
+        <div class="node av">R1-08<small>Open</small></div>
+      </div>
+    </div>
+  </section>
+  <aside class="right">
+    <section class="card tray">
+      <div class="tray-head"><img src="../../../../src/main/resources/jollibye/images/section-famt.png"><div><b>Your Order Tray</b><span class="muted" style="font-size:15px">FAMT-R1-04 to R1-07 &middot; 4 plots</span></div></div>
+      <hr>
+      <div class="tray-row"><span>Family Terrace x4</span><span>&#8369;560,000.00</span></div>
+      <div class="tray-row disc"><span>Family Deal (10% off base)</span><span>-&#8369;56,000.00</span></div>
+      <div class="tray-row muted" style="font-size:15px"><span>Headstone and add-ons come next</span><span></span></div>
+      <hr>
+      <div class="tray-total" style="flex-direction:column;align-items:flex-start;gap:2px"><span class="muted">Estimated total</span><span class="price">&#8369;504,000.00</span></div>
+    </section>
+    <div style="flex:1"></div>
+    <button class="btn btn-primary btn-xl btn-block">Next: Build Combo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button class="btn btn-secondary btn-block">Clear Fields</button>
+  </aside>
+</main>
+</body></html>

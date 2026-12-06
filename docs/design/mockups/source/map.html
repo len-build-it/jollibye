@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="mock.css">
+<style>
+.mapcard { flex: 1; min-width: 0; padding: 22px 26px; display: flex; flex-direction: column; gap: 16px; }
+.legend { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; flex: none; }
+.legend .note { margin-left: auto; font-weight: 400; color: var(--muted); }
+.board { flex: 1; min-height: 0; display: grid; grid-template-columns: 84px repeat(10, 1fr); grid-template-rows: repeat(6, 1fr); gap: 12px; }
+.rowlab { display: flex; align-items: center; font-weight: 700; font-size: 18px; }
+.cell { border-radius: 14px; display: grid; place-items: center; font-weight: 700; font-size: clamp(15px, 1vw, 19px); min-height: 64px; max-height: 110px; }
+.av { background: #fff; color: var(--sky-deep); border: 2.5px solid var(--sky-deep); }
+.rs { background: var(--honey-soft); color: #7A4B00; border: 2.5px dashed var(--honey-edge); }
+.oc { background: var(--occupied); color: #fff; }
+.sel { background: var(--red); color: #fff; box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--red); }
+.side { width: clamp(340px, 22vw, 430px); flex: none; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.side img { width: 100%; height: clamp(110px, 15vh, 190px); object-fit: cover; border-radius: 14px; }
+.side h3 { font-size: 26px; font-weight: 800; }
+.side .price { font-size: 24px; }
+.side ul { padding-left: 18px; font-size: 16px; color: var(--muted); }
+.side hr { border: none; border-top: 1px solid var(--line); margin: 4px 0; }
+.status { border-radius: 14px; padding: 14px 16px; font-size: 17px; }
+.status b { display: block; font-size: 20px; }
+.status.none { background: var(--sky); color: var(--sky-deep); }
+.status.picked { background: var(--red-soft); color: var(--red); }
+.side .btn { margin-top: auto; }
+.sel-only { display: none; } body.selected .sel-only { display: block; } body.selected .none-only { display: none; }
+@media (max-height: 800px) { .side ul { display: none; } }
+</style></head>
+<body>
+<div class="top"><img class="logo" src="../../../../src/main/resources/jollibye/images/logo.png"><h1>Garden of Rest (GRDN)</h1>
+  <button class="btn btn-secondary">Back</button><button class="btn btn-honey">Home</button></div>
+<div class="steps">
+  <div class="step done"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Choose Neighborhood</div><span class="step-line done"></span>
+  <div class="step now"><span class="dot">2</span>Pick Plot</div><span class="step-line"></span>
+  <div class="step"><span class="dot">3</span>Build Combo</div><span class="step-line"></span>
+  <div class="step"><span class="dot">4</span>Guest Details</div><span class="step-line"></span>
+  <div class="step"><span class="dot">5</span>Review</div>
+</div>
+<main>
+  <section class="card mapcard">
+    <div class="legend">Legend:
+      <span class="badge av">Available</span><span class="badge rs">Reserved</span><span class="badge oc">Occupied</span><span class="badge sel" style="box-shadow:none">Selected</span></div>
+    <div class="board" id="board"></div>
+  </section>
+  <aside class="card side">
+    <img src="../../../../src/main/resources/jollibye/images/section-grdn.png">
+    <h3>Garden of Rest</h3>
+    <span class="price">Base lot: &#8369;95,000.00</span>
+    <ul><li>2.2m x 1.0m garden-view lot</li><li>Surrounded by seasonal blooms</li><li>Shaded visitor benches nearby</li></ul>
+    <hr>
+    <div class="status none none-only"><b>No plot selected yet</b>Tap any blue Available plot on the map.</div>
+    <div class="status picked sel-only"><b>Plot GRDN-R4-06 selected</b>Row 4, plot 06. Tap another plot to change.</div>
+    <button class="btn btn-disabled btn-xl btn-block none-only">Pick a plot first</button>
+    <button class="btn btn-primary btn-xl btn-block sel-only" style="display:none" id="go">Build Your Combo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </aside>
+</main>
+<script>
+const occ = ['R1-01','R1-02','R3-02'], res = ['R2-04','R4-05'];
+const selected = location.hash === '#selected';
+if (selected) { document.body.classList.add('selected'); document.getElementById('go').style.display = 'flex'; }
+const b = document.getElementById('board');
+for (let r = 1; r <= 6; r++) {
+  const l = document.createElement('div'); l.className = 'rowlab'; l.textContent = 'Row ' + r; b.appendChild(l);
+  for (let c = 1; c <= 10; c++) {
+    const id = 'R' + r + '-' + String(c).padStart(2, '0');
+    const d = document.createElement('div');
+    d.className = 'cell ' + (occ.includes(id) ? 'oc' : res.includes(id) ? 'rs' : (selected && id === 'R4-06') ? 'sel' : 'av');
+    d.textContent = id; b.appendChild(d);
+  }
+}
+</script>
+</body></html>

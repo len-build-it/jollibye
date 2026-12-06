@@ -1,8 +1,8 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-12-06T01:55:00+08:00
-State: Phases 1 to 10 + UI/POS responsive overhaul complete (automated + JavaFX responsive gates passed); pending Len AI product images, live walkthrough, and final export
+Updated: 2026-12-06T12:42:00+08:00
+State: In progress - executing approved Kiosk UI Redesign (KIOSK_REDESIGN r1) on branch claude/project-thread-8ijody
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
 
@@ -14,7 +14,7 @@ Read these in order, then inspect actual Git status before acting; prior chat me
 2. [docs/SPEC_INDEX.md](docs/SPEC_INDEX.md) for every current document.
 3. [docs/product/OVERVIEW.md](docs/product/OVERVIEW.md) r5, [CONSTRAINTS.md](docs/product/CONSTRAINTS.md) r8, [DATA_MODEL.md](docs/product/DATA_MODEL.md) r4, and [ARCHITECTURE.md](docs/product/ARCHITECTURE.md) r5.
 4. [docs/plans/IMPLEMENTATION_PLAN.md](docs/plans/IMPLEMENTATION_PLAN.md) r2, the single plan for all features, especially "Execution by Gemini" and "Architecture guardrails".
-5. [docs/design/DESIGN_HANDOFF.md](docs/design/DESIGN_HANDOFF.md) for what each screen S01 to S27 shows, and `src/main/resources/jollibye/jollibye.css` for the style classes.
+5. [docs/design/DESIGN_HANDOFF.md](docs/design/DESIGN_HANDOFF.md) for what each screen S01 to S27 shows, [docs/design/KIOSK_REDESIGN.md](docs/design/KIOSK_REDESIGN.md) r1 for the approved kiosk layout redesign and custom components, and `src/main/resources/jollibye/jollibye.css` for the style classes.
 
 Useful skills in `.agents/skills/`: `implementation-plan`, `clean-code`, `clean-architecture`, `ponytail`, and `code-complete`.
 They guide how to write code; they never override the approved documents or this handoff.
@@ -35,6 +35,7 @@ On 2026-11-25 Len asked for Gemini to run every phase without a stop between pha
 | DATA_MODEL | r4 | Chat, 2026-11-21T17:11:32+08:00 |
 | ARCHITECTURE | r5 | Chat, 2026-11-21T17:11:32+08:00 |
 | IMPLEMENTATION_PLAN | r2, including D-01 to D-22 and the Gemini execution rules | Chat, 2026-11-25T10:00:27+08:00; outline earlier in chat, 2026-11-25T09:35:52+08:00 |
+| KIOSK_REDESIGN | r1, covering five redesigned kiosk screens, kitchen order rail, wreath ribbons, and 4-step Family Meal Deal | Len approval recorded on 2026-12-06 in `docs/design/mockups/GEMINI_PROMPT.md` |
 
 Allowed phases: 1 to 10 of IMPLEMENTATION_PLAN r2, in order, with no routine stop between them.
 A phase may start only after the previous phase's checkpoint commit is confirmed in Git.
@@ -123,4 +124,4 @@ Do not reset a count on a new session or silently reinterpret a failed check as 
 
 ## Next action
 
-Merge branch `claude/project-thread-8ijody` into main, rebuild the JAR with `.\scripts\package.ps1`, then Len runs the pending manual walkthrough and screenshots (S01 to S27), and completes PDF/PowerPoint export.
+Execute the approved Kiosk UI Redesign (`docs/design/KIOSK_REDESIGN.md` r1) in verified phases, capture responsive snapshots and evidence, rebuild `out\jollibye.jar`, verify JAR launch in a temporary folder, update this handoff, and push `claude/project-thread-8ijody`.
