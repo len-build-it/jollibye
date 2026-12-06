@@ -1,39 +1,38 @@
 # Jollibye - CC 104 Final Project Documentation
 
 Created: 2026-11-25T11:02:30+08:00
-Updated: 2026-12-05T18:55:00+08:00
+Updated: 2026-12-06T18:00:00+08:00
 Revision: 2
-Status: Draft for Len to review before PDF export
+Status: Draft for Len to review; the Word and PDF files are built from this file with the college capstone template layout and 1.5 line spacing
 Writing standard: ASD-STE100 Simplified Technical English (short sentences, active voice, one topic for each sentence)
 
 ## 1. Cover page
 
-**Jollibye: A Cemetery Plot Reservation and Management Kiosk**
+The cover page follows the college capstone template (`Nov2026Capstone-Template-1.docx`).
+Each line below is one centered, bold line on the cover.
 
-"A service to die for." - "Bida ang himlay."
-
-| Item | Value |
-| --- | --- |
-| Institution | [Insert university or college name] |
-| Department or program | [Insert department or program] |
-| Course | CC 104 - Data Structures and Algorithms |
-| Instructor | [Insert instructor name] |
-| Date of submission | [Insert date] |
-
-| Group member | Role |
-| --- | --- |
-| [Member name] | Development |
-| [Member name] | Development |
-| [Member name] | Documentation and Presentation |
-| [Member name] | Visual Design |
-
-Student parody notice: Jollibye is an original student project for CC 104.
-It is not affiliated with, sponsored by, or endorsed by a real company.
-All names, records, and telephone numbers in this document are fictional.
+- Jollibye: A Fast-Food Parody Cemetery Kiosk for Plot Reservation and Record Management, in Java and JavaFX
+- A Final Project by
+- [Member name]
+- [Member name]
+- [Member name]
+- [Member name]
+- Submitted to the College of Computer Studies
+- Aklan State University - Kalibo
+- In Partial Fulfillment
+- of the Requirements for the Course
+- CC 104 - Data Structures and Algorithms
+- December 2026
 
 ## 2. Project title
 
 **Jollibye: A Fast-Food Parody Cemetery Kiosk for Plot Reservation and Record Management, in Java and JavaFX**
+
+The tagline of the kiosk is "A service to die for." and the slogan is "Bida ang himlay."
+
+Student parody notice: Jollibye is an original student project for CC 104.
+It is not affiliated with, sponsored by, or endorsed by a real company.
+All names, records, and telephone numbers in this document are fictional.
 
 ## 3. Introduction and background
 
@@ -154,7 +153,7 @@ The live headstone preview draws the customer's epitaph on the photo of the sele
 
 ### 6.2 Screenshots
 
-We captured these screenshots from the real JavaFX screens at 1920 by 1080 pixels on 2026-12-05.
+We captured these screenshots from the real JavaFX screens at 1920 by 1080 pixels on 2026-12-06.
 A capture tool drove the real screens with the seed data and the in-memory store.
 The data in the screenshots is fictional.
 
@@ -166,7 +165,7 @@ The data in the screenshots is fictional.
 
 ![S02 Home screen](../evidence/screenshots/S02-home.png)
 
-**S02 Home screen.** This is the customer dashboard and navigation menu. The large photo banner at the top has the "Start My Order" button, which opens the plot menu board. The cards below it open the Family Meal Deal, the waitlist ("Join Queue"), and the About screen. The "Staff Login" link is in the bottom-right corner.
+**S02 Home screen.** This is the customer dashboard and navigation menu. The large photo banner at the top has the "Start My Order" button, which opens the plot menu board. The three cards below it open the Family Meal Deal, the waitlist ("Join Queue"), and the About screen. The "Staff Login" link is in the bottom-right corner.
 
 ![S03 Plot menu board](../evidence/screenshots/S03-plot-menu.png)
 
@@ -178,15 +177,15 @@ The data in the screenshots is fictional.
 
 ![S05 Customize order](../evidence/screenshots/S05-customize.png)
 
-**S05 Customize order.** The customer selects a headstone, writes an epitaph, and adds optional add-ons. The Order Tray on the right side shows the running total.
+**S05 Customize order.** The screen has three columns. In the left column, the customer selects a headstone and writes an optional epitaph. The ribbons below the preview give epitaph ideas. In the middle column, the customer adds optional add-ons. The Order Tray in the right column shows the running total.
 
 ![S06 Live order summary](../evidence/screenshots/S06-order-summary.png)
 
-**S06 Live order summary.** When the customer selects Marble and two add-ons, the tray and the total change immediately. The headstone preview shows the epitaph on the marble headstone.
+**S06 Live order summary.** When the customer selects Marble and two add-ons, the check boxes, the tray, and the total change immediately. The headstone preview shows the epitaph on the marble headstone.
 
 ![S07 Family Meal Deal builder](../evidence/screenshots/S07-family-deal.png)
 
-**S07 Family Meal Deal builder.** The customer selects a section and a number of plots. The system shows only runs of adjacent available plots in one row. For 4 plots, the 10% discount applies.
+**S07 Family Meal Deal builder.** The family order has 4 steps: Pick Plots, Build Combo, Family Details, and Review. The customer selects a section and a number of plots. The system walks the Linked List of each row and shows only runs of adjacent available plots. The row strip shows the row from head to tail: "YOURS" marks the selected plots, "ON HOLD" marks reserved plots, and "OPEN" marks available plots. For 4 plots, the 10% discount applies.
 
 ![S08 Order confirmation](../evidence/screenshots/S08-order-confirm.png)
 
