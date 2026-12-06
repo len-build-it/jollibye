@@ -34,6 +34,11 @@ public final class Images {
     public static final String ADDON_TOMBBURGER = "/jollibye/images/addon-tombburger.png";
     public static final String ADDON_COFFINJOY = "/jollibye/images/addon-coffinjoy.png";
 
+    public static final String ORDER_RAIL = "/jollibye/images/order-rail.png";
+    public static final String ORDER_TICKET_BLANK = "/jollibye/images/order-ticket-blank.png";
+    public static final String RIBBON_SASH_WHITE = "/jollibye/images/ribbon-sash-white.png";
+    public static final String RIBBON_SASH_RED = "/jollibye/images/ribbon-sash-red.png";
+
     private static final Map<String, Image> CACHE = new HashMap<>();
 
     private Images() {
@@ -49,6 +54,21 @@ public final class Images {
         var url = Images.class.getResource(resourcePath);
         Image img = url == null ? null : new Image(url.toExternalForm());
         CACHE.put(resourcePath, img);
+        return img;
+    }
+
+    /** Loads and caches an image decoded directly at display size so multi-megabyte PNGs stay light. */
+    public static Image loadScaled(String resourcePath, double width, double height) {
+        if (resourcePath == null) {
+            return null;
+        }
+        String key = resourcePath + "@" + Math.round(width) + "x" + Math.round(height);
+        if (CACHE.containsKey(key)) {
+            return CACHE.get(key);
+        }
+        var url = Images.class.getResource(resourcePath);
+        Image img = url == null ? null : new Image(url.toExternalForm(), width, height, true, true);
+        CACHE.put(key, img);
         return img;
     }
 
@@ -77,6 +97,55 @@ public final class Images {
             return clipped(new StackPane(), width, height, radius);
         }
         return clipped(new StackPane(coverView(img, width, height)), width, height, radius);
+    }
+
+    /**
+     * Resizable rounded cover-cropped frame that stretches cleanly with its parent container
+     * without requesting the image's full native size.
+     */
+    public static StackPane responsiveCoverPane(
+            String resourcePath, double decodeWidth, double decodeHeight, double radius, double vAlignFraction
+    ) {
+        StackPane frame = new StackPane();
+        frame.setMinSize(0, 0);
+        frame.setPrefSize(0, 0);
+        frame.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+
+        Rectangle clip = new Rectangle();
+        clip.setArcWidth(radius * 2);
+        clip.setArcHeight(radius * 2);
+        clip.widthProperty().bind(frame.widthProperty());
+        clip.heightProperty().bind(frame.heightProperty());
+        frame.setClip(clip);
+
+        Image img = loadScaled(resourcePath, decodeWidth, decodeHeight);
+        if (img == null || img.getWidth() <= 0 || img.getHeight() <= 0) {
+            return frame;
+        }
+        ImageView view = new ImageView(img);
+        view.setSmooth(true);
+        view.setPreserveRatio(false);
+        view.setManaged(false);
+        frame.getChildren().add(view);
+
+        double iw = img.getWidth();
+        double ih = img.getHeight();
+        Runnable fit = () -> {
+            double cw = frame.getWidth();
+            double ch = frame.getHeight();
+            if (cw <= 0 || ch <= 0) {
+                return;
+            }
+            double scale = Math.max(cw / iw, ch / ih);
+            double dw = iw * scale;
+            double dh = ih * scale;
+            view.setFitWidth(dw);
+            view.setFitHeight(dh);
+            view.relocate((cw - dw) / 2.0, (ch - dh) * vAlignFraction);
+        };
+        frame.widthProperty().addListener((o, a, b) -> fit.run());
+        frame.heightProperty().addListener((o, a, b) -> fit.run());
+        return frame;
     }
 
     /**
