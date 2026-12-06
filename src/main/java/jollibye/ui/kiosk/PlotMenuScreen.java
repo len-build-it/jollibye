@@ -9,22 +9,27 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import jollibye.domain.Section;
-import jollibye.ui.common.Copy;
+import jollibye.ui.common.Images;
 import jollibye.ui.common.Navigator;
 import jollibye.ui.common.ProductCatalogUi;
 import jollibye.ui.common.UiControls;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * S03: Jollibee POS-style Plot Menu Board with category filter bar, rich section illustrations,
- * highlight tags, clear lot specifications, and Sold Out / Waitlist handling (REQ-060).
+ * S03: Plot Menu Board showing all five neighborhoods in one horizontal row at every kiosk viewport,
+ * with filter chips, a separate honey Family Meal Deal tile on the right, and responsive detail hiding
+ * at compact heights (<= 800px) so no scrolling is needed.
  */
 public final class PlotMenuScreen {
     private enum Filter { ALL, AVAILABLE, SOLD_OUT }
@@ -42,32 +47,41 @@ public final class PlotMenuScreen {
         );
         root.setTop(topArea);
 
-        Label subtitle = UiControls.wrapLabel(Copy.MENU_SUBTITLE, "body", "muted");
-
-        FlowPane grid = new FlowPane(20, 20);
-        grid.setAlignment(Pos.TOP_LEFT);
-
         List<Section> allSections = nav.services().state().sections();
-        Runnable[] populate = new Runnable[1];
         ToggleGroup filterGroup = new ToggleGroup();
-
         ToggleButton allChip = filterChip("All Neighborhoods (" + allSections.size() + ")", Filter.ALL, filterGroup);
         ToggleButton openChip = filterChip("Available Now", Filter.AVAILABLE, filterGroup);
         ToggleButton soldChip = filterChip("Sold Out / Waitlist", Filter.SOLD_OUT, filterGroup);
         allChip.setSelected(true);
 
-        Button familyShortcut = UiControls.accentButton("Family Meal Deal (10% Off)", nav::goFamilyDeal);
-        familyShortcut.getStyleClass().add("btn-compact");
-        familyShortcut.setMinWidth(Region.USE_PREF_SIZE);
-
-        FlowPane filterBar = new FlowPane(10, 10, allChip, openChip, soldChip, familyShortcut);
+        HBox dealTile = familyDealShortcut(nav);
+        HBox filterBar = new HBox(12, allChip, openChip, soldChip, UiControls.spacer(), dealTile);
         filterBar.setAlignment(Pos.CENTER_LEFT);
 
-        populate[0] = () -> {
+        GridPane grid = new GridPane();
+        grid.setHgap(18);
+        grid.setMinHeight(0);
+        VBox.setVgrow(grid, Priority.ALWAYS);
+        for (int i = 0; i < 5; i++) {
+            ColumnConstraints col = new ColumnConstraints();
+            col.setPercentWidth(20);
+            col.setHgrow(Priority.ALWAYS);
+            grid.getColumnConstraints().add(col);
+        }
+        RowConstraints row = new RowConstraints();
+        row.setPercentHeight(100);
+        row.setVgrow(Priority.ALWAYS);
+        grid.getRowConstraints().add(row);
+
+        List<VBox> detailBlocks = new ArrayList<>();
+        Runnable populate = () -> {
             grid.getChildren().clear();
+            detailBlocks.clear();
             Filter active = filterGroup.getSelectedToggle() == null
                     ? Filter.ALL
                     : (Filter) filterGroup.getSelectedToggle().getUserData();
+            int colIdx = 0;
+            boolean compact = root.getHeight() > 0 && root.getHeight() <= 800;
             for (Section section : allSections) {
                 int open = nav.services().state().availablePlotCount(section.id());
                 boolean match = switch (active) {
@@ -75,14 +89,18 @@ public final class PlotMenuScreen {
                     case AVAILABLE -> open > 0;
                     case SOLD_OUT -> open == 0;
                 };
-                if (match) {
-                    grid.getChildren().add(sectionCard(nav, section));
+                if (match && colIdx < 5) {
+                    VBox details = new VBox(5);
+                    VBox card = sectionCard(nav, section, details, compact);
+                    detailBlocks.add(details);
+                    grid.add(card, colIdx++, 0);
                 }
             }
-            if (grid.getChildren().isEmpty()) {
-                grid.getChildren().add(UiControls.emptyState(
+            if (colIdx == 0) {
+                VBox empty = UiControls.emptyState(
                         "No neighborhoods in this filter",
-                        "Try switching to All Neighborhoods to explore every section."));
+                        "Try switching to All Neighborhoods to explore every section.");
+                grid.add(empty, 0, 0, 5, 1);
             }
         };
 
@@ -90,72 +108,119 @@ public final class PlotMenuScreen {
             if (n == null && o != null) {
                 o.setSelected(true);
             } else {
-                populate[0].run();
+                populate.run();
             }
         });
-        populate[0].run();
 
-        VBox content = new VBox(18, subtitle, filterBar, grid);
-        content.setPadding(new Insets(20, 36, 32, 36));
-        root.setCenter(UiControls.cleanScroll(content));
+        VBox content = new VBox(16, filterBar, grid);
+        content.setPadding(new Insets(18, 32, 22, 32));
+        content.setMinHeight(0);
+
+        root.heightProperty().addListener((obs, oldH, newH) -> {
+            boolean compact = newH.doubleValue() <= 800;
+            content.setPadding(compact ? new Insets(14, 28, 16, 28) : new Insets(20, 32, 24, 32));
+            content.setSpacing(compact ? 12 : 18);
+            for (VBox details : detailBlocks) {
+                details.setVisible(!compact);
+                details.setManaged(!compact);
+            }
+        });
+
+        populate.run();
+        root.setCenter(content);
         return root;
     }
 
     private static ToggleButton filterChip(String text, Filter filter, ToggleGroup group) {
         ToggleButton chip = new ToggleButton(text);
         chip.getStyleClass().add("chip");
+        chip.setMinWidth(Region.USE_PREF_SIZE);
         chip.setUserData(filter);
         chip.setToggleGroup(group);
         return chip;
     }
 
-    private static VBox sectionCard(Navigator nav, Section section) {
+    private static HBox familyDealShortcut(Navigator nav) {
+        Node thumb = Images.coverFrame(Images.HERO_FAMILY_DEAL, 64, 48, 10);
+
+        Label bold = new Label("Family Meal Deal");
+        bold.setStyle("-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -jb-ink;");
+        bold.setMinWidth(Region.USE_PREF_SIZE);
+
+        Label sub = new Label("· 10% off for 3+ plots");
+        sub.setStyle("-fx-font-size: 17px; -fx-text-fill: -jb-ink;");
+        sub.setMinWidth(Region.USE_PREF_SIZE);
+
+        HBox text = new HBox(6, bold, sub);
+        text.setAlignment(Pos.CENTER_LEFT);
+
+        StackPane go = new StackPane(UiControls.forwardArrow("#2B1A12"));
+        go.getStyleClass().add("deal-link-go");
+
+        HBox tile = new HBox(12, thumb, text, go);
+        tile.setAlignment(Pos.CENTER_LEFT);
+        tile.getStyleClass().add("deal-link");
+        tile.setMinWidth(Region.USE_PREF_SIZE);
+        tile.setOnMouseClicked(e -> nav.goFamilyDeal());
+        return tile;
+    }
+
+    private static VBox sectionCard(Navigator nav, Section section, VBox detailsBox, boolean compact) {
         int open = nav.services().state().availablePlotCount(section.id());
         int total = nav.services().state().totalPlotCount(section.id());
         boolean soldOut = open == 0;
 
         ProductCatalogUi.SectionMeta meta = ProductCatalogUi.section(section.id());
+        StackPane photo = Images.responsiveCoverPane(meta.imagePath(), 480, 620, 14, 0.50);
+        photo.setMinHeight(100);
 
-        Node visualArt = ProductCatalogUi.sectionVisual(section.id(), 344, 152, 14);
-        Label highlightBadge = UiControls.badge(meta.badgeText(), meta.badgeStyle());
-        Label statusBadge = soldOut
+        Label featureBadge = UiControls.badge(meta.badgeText(), meta.badgeStyle());
+        Label openBadge = soldOut
                 ? UiControls.badge("Sold out", "badge-sold-out")
                 : UiControls.badge(open + " of " + total + " open", "badge-available");
+        Label codeBadge = UiControls.badge(section.id(), "badge-sample");
 
-        HBox badgeOverlay = new HBox(8, highlightBadge, UiControls.spacer(), statusBadge);
-        badgeOverlay.setPadding(new Insets(10));
-        badgeOverlay.setAlignment(Pos.TOP_CENTER);
+        StackPane pic = new StackPane(photo, featureBadge, openBadge, codeBadge);
+        pic.setMinSize(0, 100);
+        pic.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+        StackPane.setAlignment(featureBadge, Pos.TOP_LEFT);
+        StackPane.setMargin(featureBadge, new Insets(10));
+        StackPane.setAlignment(openBadge, Pos.BOTTOM_LEFT);
+        StackPane.setMargin(openBadge, new Insets(10));
+        StackPane.setAlignment(codeBadge, Pos.BOTTOM_RIGHT);
+        StackPane.setMargin(codeBadge, new Insets(10));
+        VBox.setVgrow(pic, Priority.ALWAYS);
 
-        StackPane banner = new StackPane(visualArt, badgeOverlay);
-        StackPane.setAlignment(badgeOverlay, Pos.TOP_CENTER);
+        Label name = new Label(section.name());
+        name.setStyle("-fx-font-size: 21px; -fx-font-weight: 800; -fx-text-fill: -jb-ink;");
+        name.setMinWidth(0);
 
-        Label code = UiControls.badge(section.id(), "badge-sample");
-        Label name = UiControls.wrapLabel(section.name(), "h3");
-        HBox titleRow = new HBox(10, name, UiControls.spacer(), code);
-        titleRow.setAlignment(Pos.CENTER_LEFT);
-
-        Label priceLabel = new Label("Starts at " + section.basePrice().format());
-        priceLabel.getStyleClass().addAll("h3", "price-red");
+        Label startsAt = new Label("Starts at");
+        startsAt.setStyle("-fx-font-size: 14px; -fx-text-fill: -jb-muted;");
+        Label priceLabel = new Label(section.basePrice().format());
+        priceLabel.setStyle("-fx-font-size: 25px; -fx-font-weight: 800; -fx-text-fill: -jb-red;");
+        VBox priceBox = new VBox(1, startsAt, priceLabel);
 
         Label tagline = UiControls.wrapLabel(meta.tagline(), "small", "muted");
-
-        VBox bullets = new VBox(4);
+        VBox bullets = new VBox(2);
         for (String item : meta.highlights()) {
-            Label b = UiControls.wrapLabel("•  " + item, "caption");
-            b.setStyle("-fx-text-fill: -jb-ink;");
+            Label b = UiControls.wrapLabel("•  " + item, "small");
             bullets.getChildren().add(b);
         }
+        detailsBox.getChildren().setAll(tagline, bullets);
+        detailsBox.setVisible(!compact);
+        detailsBox.setManaged(!compact);
 
         Button actionBtn = soldOut
                 ? UiControls.accentButton("Join Waitlist", () -> nav.push(() -> WaitlistScreen.build(nav, section.id())))
-                : UiControls.primaryButton("Choose Plot →", () -> nav.push(() -> PlotMapScreen.build(nav, section)));
+                : UiControls.primaryButton("Choose Plot", () -> nav.push(() -> PlotMapScreen.build(nav, section)));
         actionBtn.setMaxWidth(Double.MAX_VALUE);
 
-        VBox card = UiControls.card(banner, titleRow, priceLabel, tagline, bullets, UiControls.spacer(), actionBtn);
-        card.setSpacing(10);
-        card.setStyle("-fx-padding: 16px;");
-        card.setPrefWidth(376);
-        card.setMaxWidth(376);
+        VBox card = new VBox(8, pic, name, priceBox, detailsBox, actionBtn);
+        card.getStyleClass().add("card");
+        card.setStyle("-fx-padding: 14px;");
+        card.setMinSize(0, 0);
+        card.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
         return card;
     }
 }

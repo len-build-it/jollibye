@@ -142,6 +142,7 @@ public final class ResponsiveLayoutTest {
         screens.put("S02-Home", () -> HomeScreen.build(nav));
         screens.put("S03-PlotMenu", () -> PlotMenuScreen.build(nav));
         screens.put("S04-PlotMap", () -> PlotMapScreen.build(nav, grdn));
+        screens.put("S04-PlotMap-Selected", () -> PlotMapScreen.build(nav, grdn, "GRDN-R4-06"));
         screens.put("S05-Customize", () -> CustomizeOrderScreen.build(nav, grdn, plot));
         screens.put("S07-FamilyDeal", () -> FamilyDealScreen.build(nav));
         screens.put("S08-Confirm", () -> OrderConfirmScreen.build(nav, draft));
@@ -180,6 +181,8 @@ public final class ResponsiveLayoutTest {
                 checkLayout(entry.getKey(), w, h, root, issues);
                 if (w == 1280 && h == 720) {
                     saveSnapshot(scene, previewDir.resolve(entry.getKey() + ".png"));
+                } else if (isRedesignedScreen(entry.getKey())) {
+                    saveSnapshot(scene, previewDir.resolve(entry.getKey() + "-" + w + "x" + h + ".png"));
                 }
             }
         }
@@ -240,6 +243,11 @@ public final class ResponsiveLayoutTest {
                 collect(child, out);
             }
         }
+    }
+
+    private static boolean isRedesignedScreen(String key) {
+        return key.startsWith("S02-") || key.startsWith("S03-") || key.startsWith("S04-")
+                || key.startsWith("S05-") || key.startsWith("S07-");
     }
 
     private static void saveSnapshot(Scene scene, Path target) throws IOException {
