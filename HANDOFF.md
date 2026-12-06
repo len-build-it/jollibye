@@ -1,8 +1,8 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-12-06T12:42:00+08:00
-State: In progress - executing approved Kiosk UI Redesign (KIOSK_REDESIGN r1) on branch claude/project-thread-8ijody
+Updated: 2026-12-06T13:01:30+08:00
+State: Approved Kiosk UI Redesign (KIOSK_REDESIGN r1) complete and verified; local out/jollibye.jar rebuilt and smoke-tested; branch claude/project-thread-8ijody ready for Len walkthrough and merge
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
 
@@ -101,6 +101,13 @@ The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 5
   Checks that used removed members were moved to the remaining equivalents; `LinearSearch.findFirst` and `BinarySearch.indexOfRecursive` were kept as graded algorithm code.
   Verified on 2026-12-06: the check suite (compiled with Liberica `javac` and run with `jollibye.checks.CheckRunner`) passed 16 checks before and after, and `ResponsiveLayoutTest` passed at all three sizes with product photos and the dashboard confirmed by eye.
   Not run: `.\scripts\smoke.ps1` and `.\scripts\package.ps1`, because launching the app rewrites `backend/jollibye_data.sql`, which already had uncommitted changes; the release JAR was not rebuilt.
+- 2026-12-06 Kiosk UI Redesign (`docs/design/KIOSK_REDESIGN.md` r1, approved by Len on 2026-12-06):
+  - Docs & mockup sources (`af28a2a`): Recorded approval in `docs/design/KIOSK_REDESIGN.md` r1, added it to `docs/SPEC_INDEX.md`, pointed `HANDOFF.md` at it, and committed `docs/design/mockups/`.
+  - Phase 1 (`d0af97a`, `docs/evidence/REDESIGN-01.md`): Added the eight new images under `src/main/resources/jollibye/images/` (wiring only the four chosen constants in `Images.java` with scaled loading), updated `jollibye.css` and `UiControls.java` (96px kiosk header, >= 64px kiosk buttons/chips/cells, staff sizes unchanged, flat numbered-circle stepper with SVGPath checks, dashed sand primary disabled style, unified SVGPath arrows), and redesigned S02 Home (`HomeScreen.java`).
+  - Phase 2 (`63ae8be`, `docs/evidence/REDESIGN-02.md`): Redesigned S03 Plot Menu (`PlotMenuScreen.java`, five neighborhoods in one row, growing photos, top-left/bottom-left/bottom-right badges, honey Family Meal Deal tile, responsive detail hiding at height <= 800px) and S04 Plot Map (`PlotMapScreen.java`, stretched 10x6 grid, dashed honey reserved cells, red-ringed selected cell, unselected/selected side panel states); extended `ResponsiveLayoutTest` to verify S04 selected state and save 1366x768 and 1920x1080 previews.
+  - Phase 3 (`308d930`, `docs/evidence/REDESIGN-03.md`): Redesigned S05 Build Combo into three non-scrolling columns (`ComboBuilderPane.java`, `AddOnListPane.java`, `WreathRibbonBar.java`, `HeadstonePreview.java`, `PricePanel.java`, `CustomizeOrderScreen.java`, `OrderConfirmScreen.java`) with Direction A wreath ribbons (`ribbon-sash-white.png` / `ribbon-sash-red.png`), five tappable add-on rows with checkboxes, right-aligned Order Tray price column, and zero remaining ASCII `<-` arrows.
+  - Phase 4 (`ac19ec8`, `docs/evidence/REDESIGN-04.md`): Redesigned S07 Family Meal Deal (`FamilyDealScreen.java`, `FamilyPlotPickerPane.java`, `OrderRailStrip.java`) into four steps (`Pick Plots`, `Build Combo`, `Family Details`, `Review`) with Direction B Kitchen order rail (`order-rail.png`, `order-ticket-blank.png`, `HEAD`/`TAIL` tags, rotated `TAKEN`/`ON HOLD`/`OPEN`/`YOURS` stamps) built directly from each row's `LinkedList<Plot>` walk.
+  - Release build verification on 2026-12-06T13:00:59+08:00: `.\scripts\check.ps1` passed 16 checks (zero warnings), `.\scripts\responsive-test.ps1` passed across 1280x720, 1366x768, and 1920x1080, `.\scripts\package.ps1` rebuilt `out\jollibye.jar` (local, git-ignored), and `.\scripts\smoke.ps1` confirmed `java -jar jollibye.jar` ran 10 seconds with zero stderr exceptions from a temporary copy folder without modifying `data\` or `backend\jollibye_data.sql`.
 
 ## Pending Len checks
 
@@ -113,6 +120,7 @@ Gemini adds each check that needs a person here, with its phase and evidence fil
 - Phase 8 (`docs/evidence/PHASE-08.md`): Exercise staff S13 Dashboard, S15/S16 Bookings CRUD + search + Merge/Insertion Sort + binary Find by ID, S17/S25 form validation, S18 Plots status edit, S19 Pending Approvals, S20 Waitlists Offer freed plot, S21/S26 Activity Log Undo and Undo refused, and screenshot each screen.
 - Phase 9 (`docs/evidence/PHASE-09.md`, `docs/evidence/WALKTHROUGH.md`): Build the IntelliJ JAR artifact (`Build > Build Artifacts`), run the full live walkthrough including the UI close-and-reopen check, capture S01 to S27 screenshots at 1920 by 1080 into `docs/evidence/screenshots/`, and note any visual defects.
 - Phase 10 (`docs/evidence/PHASE-10.md`): Insert screenshots and team names into `docs/deliverables/DOCUMENTATION.md` and export to PDF; build the PowerPoint from `docs/deliverables/PRESENTATION.md`; fill presenter assignments in `docs/team/TEAM_GUIDE.md`.
+- Redesign walkthrough (`docs/evidence/REDESIGN-01.md` to `REDESIGN-04.md`): Run `java -jar out\jollibye.jar` live and test clicking through S02 Home, S03 Plot Menu filters and Family Meal Deal tile, S04 Plot Map selection/re-selection, S05 wreath ribbon picks (red sash transition) and add-on row toggles, and S07 four-step Family Meal Deal with the Kitchen order rail.
 
 ## Blockers and attempts
 
@@ -124,4 +132,4 @@ Do not reset a count on a new session or silently reinterpret a failed check as 
 
 ## Next action
 
-Execute the approved Kiosk UI Redesign (`docs/design/KIOSK_REDESIGN.md` r1) in verified phases, capture responsive snapshots and evidence, rebuild `out\jollibye.jar`, verify JAR launch in a temporary folder, update this handoff, and push `claude/project-thread-8ijody`.
+Len runs the live interactive walkthrough on the redesigned kiosk (`java -jar out\jollibye.jar`), captures final screenshots for `docs/deliverables/DOCUMENTATION.md` and the presentation, decides whether to merge `claude/project-thread-8ijody` into `main`, and resolves the existing uncommitted `backend/jollibye_data.sql` edit.
