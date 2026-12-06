@@ -1,7 +1,7 @@
 # Jollibye - CC 104 Final Project Documentation
 
 Created: 2026-11-25T11:02:30+08:00
-Updated: 2026-12-06T21:25:00+08:00
+Updated: 2026-12-07T07:25:00+08:00
 Revision: 3
 Status: Draft for Len to review; the Word and PDF files are built from this file with the college capstone template layout and 1.5 line spacing
 Writing standard: ASD-STE100 Simplified Technical English (short sentences, active voice, one topic for each sentence)
@@ -13,10 +13,11 @@ Each line below is one centered, bold line on the cover.
 
 - Jollibye: A Fast-Food Parody Cemetery Kiosk for Plot Reservation and Record Management, in Java and JavaFX
 - A Final Project by
-- [Member name]
-- [Member name]
-- [Member name]
-- [Member name]
+- Lenard Angelo Olajay
+- Jan Aris Andrade
+- Charles Francis Dela Ostia
+- Rutherford Balandra
+- Kenji Alvarez Neuvo
 - Submitted to the College of Computer Studies
 - Aklan State University - Kalibo
 - In Partial Fulfillment
@@ -32,7 +33,17 @@ The tagline of the kiosk is "A service to die for." and the slogan is "Bida ang 
 
 Student parody notice: Jollibye is an original student project for CC 104.
 It is not affiliated with, sponsored by, or endorsed by a real company.
-All names, records, and telephone numbers in this document are fictional.
+All customer names, records, and telephone numbers in this document are fictional.
+
+The project team has five members.
+
+| Member | Role |
+| --- | --- |
+| Lenard Angelo Olajay | Team Lead |
+| Jan Aris Andrade | Contributor |
+| Charles Francis Dela Ostia | Contributor |
+| Rutherford Balandra | Design |
+| Kenji Alvarez Neuvo | Contributor |
 
 ## 3. Introduction and background
 
