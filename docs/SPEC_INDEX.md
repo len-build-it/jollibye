@@ -12,10 +12,10 @@ Updated: 2026-12-06T12:42:00+08:00
 | Design | DESIGN_HANDOFF | [design/DESIGN_HANDOFF.md](design/DESIGN_HANDOFF.md) | 1 | Draft | - |
 | Design | KIOSK_REDESIGN | [design/KIOSK_REDESIGN.md](design/KIOSK_REDESIGN.md) | 1 | Approved | - |
 | Plan | IMPLEMENTATION_PLAN | [plans/IMPLEMENTATION_PLAN.md](plans/IMPLEMENTATION_PLAN.md) | 2 | Approved | - |
-| Deliverables | DOCUMENTATION | [deliverables/DOCUMENTATION.md](deliverables/DOCUMENTATION.md) | 2 | Draft | - |
+| Deliverables | DOCUMENTATION | [deliverables/DOCUMENTATION.md](deliverables/DOCUMENTATION.md) | 3 | Draft | - |
 | Deliverables | PRESENTATION | [deliverables/PRESENTATION.md](deliverables/PRESENTATION.md) | 1 | Draft | - |
 | Deliverables | PRESENTATION_SCRIPT | [deliverables/presentation/script.md](deliverables/presentation/script.md), with the deck, ad research, and image credits in the same folder | 3 | Draft | - |
-| Team | TEAM_GUIDE | [team/TEAM_GUIDE.md](team/TEAM_GUIDE.md) | 3 | Draft | - |
+| Team | TEAM_GUIDE | [team/TEAM_GUIDE.md](team/TEAM_GUIDE.md) | 4 | Draft | - |
 
 The current handoff is [../HANDOFF.md](../HANDOFF.md).
 The current implementation plan is `plans/IMPLEMENTATION_PLAN.md`, one plan for all features in place of separate feature specs.

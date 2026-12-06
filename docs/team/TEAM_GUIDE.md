@@ -1,8 +1,8 @@
 # Jollibye team guide
 
 Created: 2026-11-25T09:55:00+08:00
-Updated: 2026-12-06T02:00:00+08:00
-Revision: 3
+Updated: 2026-12-06T21:25:00+08:00
+Revision: 4
 Status: Finalized with real repository paths; presenter names and speaking assignments left for Len
 
 ## Why you are reading this
@@ -15,7 +15,7 @@ Read it once fully, then focus on the speaking part assigned to you.
 Jollibye is a Java 21 + JavaFX desktop kiosk for a fictional cemetery.
 It is a student parody of a fast-food self-service kiosk: choosing a grave feels like ordering a combo meal.
 Plots are shown on a menu board, extras are upsells, family bundles are Family Meal Deals, and booking numbers are order numbers.
-The mascot is Bye-Bee, an original haloed bee, the slogan is "Bida ang himlay.", and the tagline is "A service to die for."
+The mascot is Bye-Bee, a bee in a striped diner cap and red bow tie, the slogan is "Bida ang himlay.", and the tagline is "A service to die for."
 The About screen states clearly that this is a student parody not affiliated with any real company.
 
 There are two kinds of users.

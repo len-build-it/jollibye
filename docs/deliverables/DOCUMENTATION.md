@@ -1,8 +1,8 @@
 # Jollibye - CC 104 Final Project Documentation
 
 Created: 2026-11-25T11:02:30+08:00
-Updated: 2026-12-06T18:00:00+08:00
-Revision: 2
+Updated: 2026-12-06T21:25:00+08:00
+Revision: 3
 Status: Draft for Len to review; the Word and PDF files are built from this file with the college capstone template layout and 1.5 line spacing
 Writing standard: ASD-STE100 Simplified Technical English (short sentences, active voice, one topic for each sentence)
 
@@ -46,7 +46,7 @@ Jollibye solves these problems with one standalone desktop application.
 The application uses Java 21 and JavaFX, from the BellSoft Liberica Full JDK 21.
 It shows the cemetery as a cheerful fast-food self-service kiosk.
 This parody makes the classroom demonstration easy to remember.
-The mascot is Bye-Bee, an original bee with a halo and angel wings.
+The mascot is Bye-Bee, a cheerful bee with a striped diner cap, a red bow tie, and white gloves.
 
 The application has two types of users:
 
@@ -148,7 +148,9 @@ The staff screens use a dark side menu and dense tables, like a back-office dash
 The column headers in the tables do not sort the data.
 The staff use the sort controls, which call our own sort algorithms.
 
-The logo, the Bye-Bee mascot, and the product photos are original images in `src/main/resources/jollibye/images/` and `src/main/java/jollibye/ui/kiosk/`.
+The logo, the Bye-Bee mascot, and the product photos are in `src/main/resources/jollibye/images/`.
+The team made these images with an AI image generator.
+They do not copy a real logo, mascot, or photo.
 The live headstone preview draws the customer's epitaph on the photo of the selected headstone.
 
 ### 6.2 Screenshots
@@ -161,7 +163,7 @@ The data in the screenshots is fictional.
 
 ![S01 Attract screen](../evidence/screenshots/S01-attract.png)
 
-**S01 Attract screen.** The kiosk shows this screen when nobody uses it. A photo of the memorial park fills the screen. A card in the center shows the logo, Bye-Bee, the slogan, and the "Dying to see you! Tap to start." button. A tap opens the home screen. The "Staff Login" link is in the bottom-right corner.
+**S01 Attract screen.** The kiosk shows this screen when nobody uses it. A photo of the memorial park fills the screen. A card in the center shows the logo with Bye-Bee, the slogan, the tagline, and the "Dying to see you! Tap to start." button. A tap opens the home screen. The "Staff Login" link is in the bottom-right corner.
 
 ![S02 Home screen](../evidence/screenshots/S02-home.png)
 
