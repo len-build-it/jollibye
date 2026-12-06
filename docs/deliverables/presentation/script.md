@@ -1,182 +1,128 @@
 # Jollibye presentation script
 
 Created: 2026-12-06T02:20:00+08:00
-Updated: 2026-12-06T09:30:00+08:00
-Revision: 2
-Status: Draft for Len's review; revision 2 recasts the deck as a fast-food advertisement, as Len asked on 2026-12-06T09:00:05+08:00
+Updated: 2026-12-06T20:05:00+08:00
+Revision: 3
+Status: Draft for Len's review; revision 3 fits the instructor's time rule, with a 2-minute slide pitch and a 3-minute live demo, as Len asked on 2026-12-06T19:56:09+08:00
 
 - Event: CC 104 final project presentation and live demonstration
 - Audience: the CC 104 instructor, who grades, and classmates
-- Time limit: not stated in the brief; planned for about 15 minutes plus Q&A
-- Estimated spoken time: about 6 minutes of talk plus about 9 minutes of live demo
+- Time rule: the instructor gives each group a minimum of 5 minutes to present and demonstrate the system
+- Plan: about 2 minutes of slides, about 3 minutes of live demo, and a 10-second close, so about 5 minutes 10 seconds in total
 - Style: a fast-food commercial, not a serious pitch
-- Persona: Ana Dela Cruz, a fictional customer (her booking `B-0042` is in the seed data), whose family wants to rest side by side
-- Deck: `Jollibye-presentation.pptx` in this folder; each beat below is one slide, and its SAY line is in that slide's speaker notes
+- Persona: Ana Dela Cruz, a fictional customer (her booking `B-0042` is in the seed data)
+- Deck: `Jollibye-presentation.pptx` in this folder; the 11 shown slides carry their SAY lines in the speaker notes
 
-## How the ad is built
+## Instructor checklist
 
-Fast-food ads usually follow the same pattern: the food is shown big, then a bold price or deal, then a short reason it's good, then an "order now" cue.
-TV spots add a short family story with a happy ending, the logo and jingle early and often, and legal fine print at the end.
-This deck follows that pattern, and every course requirement still appears in the live demo.
-
-| Ad part | Slides | Course requirement it covers |
-| --- | --- | --- |
-| Cold open | 1 to 3 | Introduce the system and the problem it solves |
-| Introducing Jollibye | 4 to 6 | What the system is; the brief's checklist |
-| The menu | 7 to 10 | GUI and navigation, input forms, Clear Fields, Linked List |
-| Behind the counter | 11 to 12 | Login, Add, View, Update, Delete |
-| Why it's so good | 13 to 15 | Search, sort, all four data structures |
-| Promos | 16 to 19 | Recursion, Queue, Stack |
-| Reviews and quality | 20 to 22 | Dashboard, Exit System and saving, automated checks |
-| Order now, crew, sign-off | 23 to 25 | Questions, team, close |
+| Instructor's point | Where it is covered |
+| --- | --- |
+| Purpose and main features | Pitch slides 2 to 4 (problem, purpose, kiosk and back office) and the menu, deal, and recipe slides |
+| How the system works | The 3-minute live demo |
+| Data structures and algorithms | Slide 7 names all four structures; the demo shows each one working and says its complexity |
+| All important points in time | Timed lines below; slides 12 to 25 are hidden fallbacks |
 
 ## Who presents what
 
-The brief says every member must present.
+| Presenter | Part | Time |
+| --- | --- | --- |
+| Presenter A [add: name] | Pitch opening (slides 1 to 4) and the close (slides 10 and 11) | about 1 min 5 s |
+| Presenter B [add: name] | Pitch second half (slides 5 to 9) | about 1 min 5 s |
+| Presenter C [add: name] | Demo part 1: the kiosk, the Family Meal Deal, and staff login | about 1 min 25 s |
+| Presenter D [add: name] | Demo part 2: the back office | about 1 min 35 s |
 
-| Presenter | Ad parts | Team guide parts | Time |
-| --- | --- | --- | --- |
-| Presenter A [add: name] | Cold open, Introducing Jollibye, Order now, Crew, Sign-off | Part 1 | about 3.5 min |
-| Presenter B [add: name] | The menu (live) | Part 2 | about 3 min |
-| Presenter C [add: name] | Behind the counter and Why it's so good (live) | Parts 3 and 4 | about 4 min |
-| Presenter D [add: name] | Promos, Reviews and quality (live) | Parts 5 and 6 | about 4.5 min |
+Before presenting, delete the `data/` folder so the app starts with fresh seed data, open the app on the welcome screen, and keep the staff login ready (credentials are shared privately, never on a slide).
+Rehearse with a timer at least twice; if the demo runs long, skip the lines marked "skip if short on time".
 
-Before presenting, delete the `data/` folder so the app starts with fresh seed data, and keep the staff login ready (credentials are shared privately, never on a slide).
-Ad voice: say lines like a commercial voice-over, upbeat, with short pauses after each claim.
+## Part 1: pitch, about 2 minutes (slides)
 
-## 1. COLD OPEN (Presenter A)
+### Slide 1 (Presenter A, 0:15)
+[SLIDE] Park photo: "Every family has a favorite spot."
+[SAY] Ana's family has always done everything together: Sunday lunch, birthdays, every Christmas at the same long table. And Lolo always wanted the hillside, with everyone close by.
 
-### Beat 1
-[SLIDE] Park photo with the super "Every family has a favorite spot."
-[SAY] Ana's family has always done everything together: Sunday lunch, birthdays, and every Christmas at the same long table.
+### Slide 2 (Presenter A, 0:15)
+[SLIDE] Plot photo: "No long lines. No lost logbooks."
+[SAY] So when the day came, Ana didn't line up at an office while a clerk searched an old logbook. She walked up to a kiosk, and her family got their spots, side by side.
 
-### Beat 2
-[SLIDE] Hillside photo with the super "Lolo picked his long ago."
-[SAY] Her Lolo always said he wanted the hillside, with the best view in town, and the whole family close by, someday.
+### Slide 3 (Presenter A, 0:05)
+[SLIDE] Logo, Bye-Bee, and "Bida ang himlay!"
+[SAY] Introducing Jollibye! Bida ang himlay! (Say it like a jingle; the group can say it together.)
 
-### Beat 3
-[SLIDE] Plot photo with the super "No long lines. No lost logbooks."
-[SAY] So when the day came, Ana didn't queue at an office or wait while a clerk searched an old logbook; she walked up to a kiosk, and her whole family got their spot, side by side.
+### Slide 4 (Presenter A, 0:20)
+[SLIDE] "Order up front. Crew in the back.": the kiosk and the staff back office.
+[SAY] Jollibye is a Java 21 and JavaFX booking system for a memorial park, built like a fast-food kiosk. Up front, customers order a plot with no account. In the back, staff log in to manage, search, and sort every booking. Here's Presenter B with today's menu.
 
-## 2. INTRODUCING JOLLIBYE (Presenter A)
+### Slide 5 (Presenter B, 0:15)
+[SLIDE] "Today's menu": five sections with prices; Sunrise Lawn is sold out.
+[SAY] Five neighborhoods, all freshly mowed. Garden of Rest is our best seller, and Sunrise Lawn is so popular it's sold out.
 
-### Beat 4
-[SLIDE] Logo, Bye-Bee, and "Bida ang himlay!" on red.
-[SAY] Introducing Jollibye! Bida ang himlay! (Say the tagline like a jingle; the group can say it together.)
+### Slide 6 (Presenter B, 0:15)
+[SLIDE] Family Meal Deal poster with "10% OFF, 3+ plots".
+[SAY] Bring the whole family with the Family Meal Deal: book two to six plots side by side, and get ten percent off when you take three or more.
 
-### Beat 5
-[SLIDE] "Order up front. Crew in the back." with the kiosk (S02) and staff back office (S13).
-[SAY] It's a Java 21 and JavaFX kiosk where you order a cemetery plot like a combo meal, while the crew manages every record behind the counter.
+### Slide 7 (Presenter B, 0:20)
+[SLIDE] "Our secret recipe": ArrayList, Linked List, Stack, and Queue, each with its job.
+[SAY] And here's our secret recipe: four data structures, an ArrayList, a Linked List, a Stack, and a Queue, plus searches and sorts we wrote ourselves. You'll see every one of them working in the demo.
 
-### Beat 6
-[SLIDE] "The full menu": the brief's 9 GUI features and 8 functionalities, all ticked.
-[SAY] Everything the brief ordered is on the menu, and you'll see every item served live; here's Presenter B to take your order.
+### Slide 8 (Presenter B, 0:10)
+[SLIDE] "What our residents say": five-star joke reviews over the dashboard numbers.
+[SAY] Don't just take our word for it: one hundred percent customer retention. Nobody has ever left!
 
-## 3. THE MENU (Presenter B, live)
+### Slide 9 (Presenter B, 0:05)
+[SLIDE] "Try it live. Order now!"
+[SAY] So let's order! Presenter C, take it away.
+[DO] Switch the screen to the running app.
 
-### Beat 7
-[SLIDE] Menu board: five sections with photos, badges, and "Starts at" prices; Sunrise Lawn stamped "SOLD OUT".
-[SAY] Five neighborhoods, all freshly mowed: Garden of Rest is our best seller, and Sunrise Lawn is so popular it's sold out.
-[LIVE] Tap the welcome screen, tap Start My Order, and show the menu board.
+## Part 2: live demo, about 3 minutes (app on screen)
 
-### Beat 8
-[SLIDE] Plot map (S04) with a burst "Rows kept in order, a Linked List!"
-[SAY] Pick your exact spot: every row is walked in order from a Linked List of plots, so you always know who your neighbors are.
-[LIVE] Pick Premium Hillside, then an Available plot, then Build Your Combo.
+Each step pairs what to click with one "under the hood" line.
 
-### Beat 9
-[SLIDE] "Make it a combo!": three headstones and five sides with their menu names and prices.
-[SAY] Every plot comes as a combo: pick a headstone, then add sides like Jolly Spook-ghetti flowers or a Rest in Peach Mango Pie candle set.
-[LIVE] Choose a headstone and one or two add-ons.
+### Presenter C, about 1 min 25 s
 
-### Beat 10
-[SLIDE] Receipt (S09) with a burst "Order up!" and the line "Wrong input? We tell you. Clear Fields in one tap."
-[SAY] Leave a field blank and the form tells you right away; fill it in, and Ana gets an order number, just like a burger meal.
-[LIVE] Show one validation error, press Clear Fields, fill the form, place the order, and show the receipt; then on Home open the sold-out section and show the waitlist form.
+1. (0:20) Tap the welcome screen, Start My Order, then Premium Hillside, and open the plot map.
+   [SAY] Each row on this map is a Linked List of plots, walked in order, so the kiosk always knows who your neighbors are.
+2. (0:30) Pick an Available plot, Build Your Combo, choose a headstone and one add-on, leave a field blank and press order, then press Clear Fields, fill the form, and place the order.
+   [SAY] Every field checks itself and says what's wrong, and Clear Fields resets the form; the new booking is added to our ArrayList of bookings and lands in the Pending Approvals Queue.
+3. (0:25) Back on Home, open Family Meal Deal and choose 4 plots in Family Terrace, then read the total.
+   [SAY] The deal total is recursive: this plot's price plus the total of the rest, and the base case is the last plot, with nothing after it. Three or more plots take ten percent off.
+4. (0:10) Press Ctrl+Shift+A and log in.
+   [SAY] Staff sign in through a hidden login. Over to Presenter D.
 
-## 4. BEHIND THE COUNTER (Presenter C, live)
+### Presenter D, about 1 min 35 s
 
-### Beat 11
-[SLIDE] Staff login (S12): "Crew only."
-[SAY] Behind the counter, crew sign in through a small corner link, five quick taps on the logo, or Control Shift A.
-[LIVE] Log in.
+5. (0:10) The Dashboard opens.
+   [SAY] The dashboard sums revenue, occupancy, and the queues from the same records.
+6. (0:15) Open Pending Approvals and press Approve Next.
+   [SAY] Approvals are a Queue: first in, first out, so the first family to order is approved first.
+7. (0:20) Open Bookings, search "Dela Cruz", then Find by ID "B-0042".
+   [SAY] A name uses Linear Search, checking every record, O of n. An ID uses Binary Search on the list sorted by ID, halving it every step, O of log n.
+8. (0:15) Sort by Total Price with Merge Sort descending, then Insertion Sort ascending.
+   [SAY] Both sorts are our own code, Merge Sort at O of n log n and Insertion Sort at O of n squared, and the timer shows how long each took. No built-in sort anywhere.
+9. (0:15) Open Add to show the form and close it, update Ana's headstone, then Delete a record: Cancel once, then Yes.
+   [SAY] Add, view, update, and delete all work on this one table, and nothing is deleted without an "Are you sure?"
+10. (0:10) Press Undo Last Action and show the deleted record is back.
+    [SAY] Every change is pushed on a Stack, so Undo pops the newest one first, and it refuses if someone edited that record since.
+11. (0:10) Press Exit System and confirm.
+    [SAY] Exit saves everything to five text files, plus an SQL export our instructor allowed. Back to Presenter A. (Relaunching to show the data is still there is skip-if-short-on-time.)
 
-### Beat 12
-[SLIDE] Bookings table (S15): "Add. View. Update. Delete."
-[SAY] Every order lands in one table, where the crew can add, view, update, and delete, and nothing gets deleted without a "Are you sure?"
-[LIVE] Add, View, Update the headstone, then Delete with the Yes or Cancel dialog.
+## Part 3: close, about 10 seconds (slides)
 
-## 5. WHY IT'S SO GOOD (Presenter C, live, then Presenter D)
+### Slide 10 (Presenter A, 0:05)
+[SLIDE] "Meet the crew": four name tags.
+[SAY] That's our crew: [add: the four names].
 
-### Beat 13
-[SLIDE] "Found in a flash.": Linear Search O(n) and Binary Search O(log n).
-[SAY] Looking for someone? Type a name and we check every record one by one, or type an ID and we sort first, then cut the list in half every step.
-[LIVE] Search "Dela Cruz", then Find by ID "B-0042", and read the timing line.
+### Slide 11 (Presenter A, 0:05)
+[SLIDE] Hillside photo: "Together again, side by side."
+[SAY] Ana's family is together again, side by side. Jollibye: bida ang himlay! We're happy to take your questions.
 
-### Beat 14
-[SLIDE] Sort control (S16) with a burst "0 built-in sorts".
-[SAY] Freshly sorted, by hand: Merge Sort and Insertion Sort are both our own recipe, and the timer shows exactly how long each one took.
-[LIVE] Sort by Total Price with Merge Sort, then Insertion Sort, ascending and descending.
+## Hidden fallback slides
 
-### Beat 15 (Presenter D)
-[SLIDE] "Our secret recipe": four ingredients, ArrayList, Linked List, Stack, and Queue, each with its job.
-[SAY] And here's our secret recipe: four data structures, each with a job you can see on screen.
-
-## 6. PROMOS (Presenter D, live)
-
-### Beat 16
-[SLIDE] Family Meal Deal poster: park photo, a "10% OFF" burst, "2 to 6 side-by-side plots".
-[SAY] Bring the whole family: book two to six plots side by side, and get ten percent off when you take three or more.
-[LIVE] On the kiosk, open Family Meal Deal and choose 4 plots in Family Terrace.
-
-### Beat 17
-[SLIDE] "How the deal adds up": four linked plot nodes, the code line, and the base case.
-[SAY] The total is recursive: this plot's price plus the total of the rest, until the last plot has nothing after it, which is our base case.
-[LIVE] Read the deal's total and place the order.
-
-### Beat 18
-[SLIDE] "Sold out? Join the queue.": Sunrise Lawn photo with a SOLD OUT stamp, and a queue of orders.
-[SAY] Sold out? No problem: join the queue, and the first family in line is always served first, for the waitlist and for every order waiting for approval.
-[LIVE] In staff mode, open Pending Approvals and press Approve Next, then open Waitlists.
-
-### Beat 19
-[SLIDE] "Changed your mind? Undo.": a stack of recent actions and the activity log (S21), with fine print.
-[SAY] Changed your mind? Every change goes on a Stack, so Undo takes back the newest one first, and it won't undo if someone changed that record after you.
-[LIVE] Press Undo Last Action, then show the record is back.
-
-## 7. REVIEWS AND QUALITY (Presenter D, live)
-
-### Beat 20
-[SLIDE] Dashboard (S13) with five-star review cards: "100% customer retention. Nobody has ever left!" and "0 resident complaints. Dead silent satisfaction."
-[SAY] Don't just take our word for it: our dashboard tracks revenue, occupancy, and the busiest sections, and our reviews speak for themselves.
-[LIVE] Open the Dashboard.
-
-### Beat 21
-[SLIDE] "Close it. Reopen it. Nothing lost.": five text files, the SQL export, and four steps.
-[SAY] Only the crew can close up shop, and every order is saved to five text files, plus an SQL export that our instructor allowed.
-[LIVE] Exit System, confirm, relaunch, and show the new orders are still there.
-
-### Beat 22
-[SLIDE] "Quality checked": 16 automated check suites, with honest fine print.
-[SAY] Every batch is quality checked by sixteen automated check suites; the fine print: we haven't tried it on a real touch screen yet, it runs on one computer, and the SQL file is an export, not a live database.
-
-## 8. ORDER NOW, CREW, SIGN-OFF (Presenter A)
-
-### Beat 23
-[SLIDE] "Try it live. Order now!" with "Any booking. Any sort. Any undo." and the parody fine print.
-[SAY] So go ahead and order: give us any booking ID, any sort, or any record to delete and undo, and we'll serve it live, along with all sixteen check suites.
-
-### Beat 24
-[SLIDE] "Meet the crew": four member cards with neutral roles.
-[SAY] Your crew today: four students, and every one of us is standing here.
-
-### Beat 25
-[SLIDE] Sign-off: logo, Bye-Bee, "Bida ang himlay!", "A service to die for.", fine print.
-[SAY] Ana's family is together again, side by side. Jollibye: bida ang himlay!
+Slides 12 to 25 are hidden, so the slideshow skips them.
+Slides 12 to 22 follow the demo order (plot map, combo, order number, recursion, login, staff records, search, sort, queue, undo, saving); if the app fails, unhide them or jump to them and say the same demo lines.
+Slide 23 maps every brief feature to the presenter who demos it, slide 24 shows the 16 automated check suites, and slide 25 is the old "Lolo picked his long ago" photo.
 
 ## Placeholders
 - [add: name] for Presenters A to D, here and on the crew slide.
-- Time limit: the brief gives none; confirm with the instructor, and trim beats 20 and 21 first if time is short.
 
 ## Likely instructor questions
 - Why not `Collections.sort()`? The brief requires hand-written sorts, so `MergeSort` and `InsertionSort` live in `jollibye/algorithms/`, table header sorting is off, and `ArchitectureChecks` fails the build if product code calls a built-in sort.
