@@ -63,10 +63,6 @@ public final class ComboBuilderPane {
         return addOnList.view();
     }
 
-    public HBox view() {
-        return new HBox(16, leftColumn, addOnList.view());
-    }
-
     public void setCompact(boolean compact) {
         hsSub.setVisible(!compact);
         hsSub.setManaged(!compact);
