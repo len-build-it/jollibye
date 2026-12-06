@@ -20,8 +20,8 @@ import jollibye.ui.common.UiControls;
 import java.util.List;
 
 /**
- * Persistent Jollibee-style Order Tray with section thumbnail, crisp itemized lines,
- * and a stacked non-truncating Grand Total display.
+ * Persistent Order Tray with section thumbnail, crisp itemized lines with right-aligned prices,
+ * and a stacked non-truncating Estimated Total display.
  */
 public final class PricePanel {
     private final VBox container;
@@ -31,42 +31,60 @@ public final class PricePanel {
     private final VBox linesBox = new VBox(8);
     private final Label totalValueLabel = new Label();
     private String lastSectionId = "";
+    private boolean compactMode;
 
     public PricePanel() {
-        headerLabel.getStyleClass().add("h3");
+        headerLabel.setStyle("-fx-font-size: 21px; -fx-font-weight: 800; -fx-text-fill: -jb-ink;");
         plotSummaryLabel.getStyleClass().addAll("small", "muted");
         plotSummaryLabel.setWrapText(true);
         plotSummaryLabel.setMinHeight(Region.USE_PREF_SIZE);
 
         VBox titleCol = new VBox(2, headerLabel, plotSummaryLabel);
         titleCol.setAlignment(Pos.CENTER_LEFT);
+        titleCol.setMinWidth(0);
         HBox.setHgrow(titleCol, Priority.ALWAYS);
 
         HBox headerRow = new HBox(12, thumbHost, titleCol);
         headerRow.setAlignment(Pos.CENTER_LEFT);
 
-        Label totalCaption = new Label("Estimated Total");
+        Label totalCaption = new Label("Estimated total");
         totalCaption.getStyleClass().addAll("small", "muted");
-        totalValueLabel.getStyleClass().addAll("h2", "price-red");
+        totalValueLabel.setStyle("-fx-font-size: 32px; -fx-font-weight: 800; -fx-text-fill: -jb-red;");
         totalValueLabel.setMinWidth(Region.USE_PREF_SIZE);
 
         VBox totalBlock = new VBox(2, totalCaption, totalValueLabel);
         totalBlock.setAlignment(Pos.CENTER_LEFT);
 
-        container = UiControls.card(headerRow, new Separator(), linesBox, new Separator(), totalBlock);
-        container.setPrefWidth(336);
-        container.setMinWidth(308);
-        container.setMaxWidth(360);
+        container = new VBox(12, headerRow, new Separator(), linesBox, new Separator(), totalBlock);
+        container.getStyleClass().add("card");
+        container.setStyle("-fx-padding: 20px;");
+        container.setMinWidth(0);
+        container.setMaxWidth(Double.MAX_VALUE);
     }
 
     public VBox view() {
         return container;
     }
 
+    public void setCompact(boolean compact) {
+        this.compactMode = compact;
+        container.setSpacing(compact ? 8 : 12);
+        container.setStyle(compact ? "-fx-padding: 16px;" : "-fx-padding: 22px;");
+        totalValueLabel.setStyle("-fx-font-size: " + (compact ? "28px" : "34px")
+                + "; -fx-font-weight: 800; -fx-text-fill: -jb-red;");
+        linesBox.setSpacing(compact ? 6 : 9);
+    }
+
     public Money update(Section section, String plotSummary, int plotCount, Headstone headstone, List<AddOn> addOns) {
+        return update(section, plotSummary, plotCount, headstone, addOns, null);
+    }
+
+    public Money update(
+            Section section, String plotSummary, int plotCount, Headstone headstone, List<AddOn> addOns, String pendingNote
+    ) {
         if (section != null && !section.id().equals(lastSectionId)) {
             lastSectionId = section.id();
-            Node art = ProductCatalogUi.sectionVisual(section.id(), 64, 48, 10);
+            Node art = ProductCatalogUi.sectionVisual(section.id(), 70, 54, 10);
             thumbHost.getChildren().setAll(art);
         }
         plotSummaryLabel.setText(plotSummary);
@@ -86,15 +104,15 @@ public final class PricePanel {
         if (headstone != null) {
             addLine("Headstone: " + headstone.displayName() + (plotCount > 1 ? " x" + plotCount : ""),
                     headstone.price().multiply(plotCount).format(), false);
-        }
-        if (addOns != null && !addOns.isEmpty()) {
-            for (AddOn addOn : addOns) {
-                addLine("+ " + addOn.displayName() + (plotCount > 1 ? " x" + plotCount : ""),
-                        addOn.price().multiply(plotCount).format(), false);
+            if (addOns != null && !addOns.isEmpty()) {
+                for (AddOn addOn : addOns) {
+                    addLine("+ " + addOn.displayName() + (plotCount > 1 ? " x" + plotCount : ""),
+                            addOn.price().multiply(plotCount).format(), false);
+                }
             }
-        } else {
-            Label none = UiControls.wrapLabel("No add-ons selected yet.", "caption");
-            linesBox.getChildren().add(none);
+        } else if (pendingNote != null && !pendingNote.isBlank()) {
+            Label note = UiControls.wrapLabel(pendingNote, "small", "muted");
+            linesBox.getChildren().add(note);
         }
 
         Money perPlotTotal = headstone == null
@@ -106,14 +124,18 @@ public final class PricePanel {
     }
 
     private void addLine(String name, String price, boolean highlightSavings) {
-        Label left = UiControls.wrapLabel(name, "small");
+        String fontCss = "-fx-font-size: " + (compactMode ? "14px;" : "16px;");
+        Label left = UiControls.wrapLabel(name);
+        left.setStyle(fontCss + " -fx-text-fill: -jb-ink;");
+        left.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(left, Priority.ALWAYS);
+
         Label right = new Label(price);
-        right.getStyleClass().add("small");
         right.setMinWidth(Region.USE_PREF_SIZE);
-        right.setStyle(highlightSavings
-                ? "-fx-font-weight: bold; -fx-text-fill: -jb-success;"
-                : "-fx-font-weight: bold; -fx-text-fill: -jb-ink;");
+        right.setAlignment(Pos.TOP_RIGHT);
+        right.setStyle(fontCss + " -fx-font-weight: 700; -fx-text-fill: "
+                + (highlightSavings ? "-jb-success;" : "-jb-ink;"));
+
         HBox row = new HBox(10, left, right);
         row.setAlignment(Pos.TOP_LEFT);
         linesBox.getChildren().add(row);

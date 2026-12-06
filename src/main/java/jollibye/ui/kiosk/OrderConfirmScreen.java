@@ -40,7 +40,7 @@ public final class OrderConfirmScreen {
         VBox topArea = new VBox(
                 UiControls.kioskTopBar("Review Your Order", nav::back, nav::goHome, nav::recordLogoClick),
                 draft.isFamilyDeal()
-                        ? UiControls.stepperBar(3, "Pick Plots & Combo", "Family Details", "Review")
+                        ? UiControls.stepperBar(4, "Pick Plots", "Build Combo", "Family Details", "Review")
                         : UiControls.stepperBar(5, "Choose Neighborhood", "Pick Plot", "Build Combo", "Guest Details", "Review")
         );
         root.setTop(topArea);
@@ -91,7 +91,7 @@ public final class OrderConfirmScreen {
         HBox totalRow = new HBox(16, totalLabel, UiControls.spacer(), totalVal);
         totalRow.setAlignment(Pos.CENTER_LEFT);
 
-        Button editBtn = UiControls.secondaryButton("<- Edit Order", nav::back);
+        Button editBtn = UiControls.secondaryBackButton("Edit Order", nav::back);
         Button confirmBtn = UiControls.primaryButton("Confirm & Place Order", () -> placeOrder(nav, draft));
 
         HBox actions = new HBox(16, editBtn, UiControls.spacer(), confirmBtn);
