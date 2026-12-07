@@ -72,7 +72,8 @@ public final class ComboBuilderPane {
         leftColumn.setSpacing(compact ? 10 : 14);
         leftColumn.setStyle(compact ? "-fx-padding: 14px 16px;" : "-fx-padding: 20px 22px;");
         epitaphArea.setPrefHeight(compact ? 64 : 96);
-        epitaphArea.setMinHeight(compact ? 60 : 88);
+        epitaphArea.setMinHeight(compact ? 64 : 96);
+        epitaphArea.setMaxHeight(compact ? 64 : 96);
         ribbonBar.setCompact(compact);
         addOnList.setCompact(compact);
 
@@ -109,12 +110,12 @@ public final class ComboBuilderPane {
     }
 
     public boolean validateEpitaph() {
-        UiControls.setFieldError(epitaphArea, epitaphErr, null);
+        setEpitaphError(null);
         try {
             Validator.validateEpitaph(epitaphArea.getText());
             return true;
         } catch (ValidationException ex) {
-            UiControls.setFieldError(epitaphArea, epitaphErr, ex.getMessage());
+            setEpitaphError(ex.getMessage());
             return false;
         }
     }
@@ -124,12 +125,19 @@ public final class ComboBuilderPane {
         addOnList.reset();
         epitaphArea.clear();
         ribbonBar.syncText("");
-        UiControls.setFieldError(epitaphArea, epitaphErr, null);
+        setEpitaphError(null);
         refreshHeadstoneStyles();
         preview.update(selectedHeadstone, occupantPreviewName, "", plotReference);
         if (onChange != null) {
             onChange.run();
         }
+    }
+
+    private void setEpitaphError(String message) {
+        boolean hasError = message != null && !message.isBlank();
+        epitaphArea.pseudoClassStateChanged(UiControls.ERROR_PSEUDO, hasError);
+        epitaphErr.setText(hasError ? message : "");
+        epitaphErr.setVisible(hasError);
     }
 
     private VBox buildLeftColumn() {
@@ -221,9 +229,12 @@ public final class ComboBuilderPane {
         Label tip = UiControls.wrapLabel("Your message updates live on the headstone preview.", "help");
         epitaphErr.getStyleClass().add("field-error");
         epitaphErr.setWrapText(true);
-        epitaphErr.setMinHeight(Region.USE_PREF_SIZE);
+        epitaphErr.setAlignment(Pos.TOP_LEFT);
+        epitaphErr.setMinHeight(40);
+        epitaphErr.setPrefHeight(40);
+        epitaphErr.setMaxHeight(40);
         epitaphErr.setVisible(false);
-        epitaphErr.setManaged(false);
+        epitaphErr.setManaged(true);
 
         VBox box = new VBox(8, header, epitaphArea, tip, epitaphErr);
         box.setAlignment(Pos.TOP_LEFT);

@@ -48,8 +48,8 @@ public final class ActivityLogView {
         Button undoBtn = UiControls.primaryButton("Undo Last Action", () -> {
             try {
                 ActivityEntry undone = nav.services().activity().undoLast();
-                nav.notifier().showSuccess(Copy.undoSuccessBanner(undone.description()));
                 shell.select(StaffSection.ACTIVITY);
+                nav.notifier().showSuccess(Copy.undoSuccessBanner(undone.description()));
             } catch (ValidationException ex) {
                 nav.notifier().showError("Undo Refused", ex.getMessage());
             } catch (PersistenceException ex) {

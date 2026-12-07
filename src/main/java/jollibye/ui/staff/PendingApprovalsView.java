@@ -53,8 +53,8 @@ public final class PendingApprovalsView {
             Button approveBtn = UiControls.primaryButton("Approve Next (" + next.id() + ")", () -> {
                 try {
                     Booking approved = nav.services().approval().approveNext();
-                    nav.notifier().showSuccess(Copy.bookingApprovedBanner(approved.id()));
                     shell.select(StaffSection.PENDING);
+                    nav.notifier().showSuccess(Copy.bookingApprovedBanner(approved.id()));
                 } catch (ValidationException | PersistenceException ex) {
                     nav.notifier().showError("Approval Failed", ex.getMessage());
                 }
@@ -67,13 +67,14 @@ public final class PendingApprovalsView {
                 }
                 try {
                     CancellationResult res = nav.services().approval().cancelNext();
-                    nav.notifier().showSuccess(Copy.bookingCancelledBanner(res.booking().id(), res.freedPlotId()));
                     if (res.waitlistWaiting() && nav.notifier().confirm("Waitlist Waiting",
                             "Customers are waiting in " + res.sectionId() + ". Open Waitlists to offer " + res.freedPlotId() + "?")) {
                         shell.select(StaffSection.WAITLISTS);
+                        nav.notifier().showSuccess(Copy.bookingCancelledBanner(res.booking().id(), res.freedPlotId()));
                         return;
                     }
                     shell.select(StaffSection.PENDING);
+                    nav.notifier().showSuccess(Copy.bookingCancelledBanner(res.booking().id(), res.freedPlotId()));
                 } catch (ValidationException | PersistenceException ex) {
                     nav.notifier().showError("Cancellation Failed", ex.getMessage());
                 }

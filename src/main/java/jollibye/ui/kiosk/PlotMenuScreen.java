@@ -1,5 +1,7 @@
 package jollibye.ui.kiosk;
 
+import javafx.beans.property.DoubleProperty;
+import javafx.beans.property.SimpleDoubleProperty;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -74,6 +76,16 @@ public final class PlotMenuScreen {
         grid.getRowConstraints().add(row);
 
         List<VBox> detailBlocks = new ArrayList<>();
+        DoubleProperty photoHeight = new SimpleDoubleProperty(260);
+        Runnable syncPhotoHeight = () -> {
+            double h = grid.getHeight();
+            if (h > 0) {
+                boolean compact = root.getHeight() > 0 && root.getHeight() <= 800;
+                photoHeight.set(compact ? Math.max(110, h - 210) : Math.max(160, h - 340));
+            }
+        };
+        grid.heightProperty().addListener((obs, o, n) -> syncPhotoHeight.run());
+
         Runnable populate = () -> {
             grid.getChildren().clear();
             detailBlocks.clear();
@@ -91,7 +103,7 @@ public final class PlotMenuScreen {
                 };
                 if (match && colIdx < 5) {
                     VBox details = new VBox(5);
-                    VBox card = sectionCard(nav, section, details, compact);
+                    VBox card = sectionCard(nav, section, details, compact, photoHeight);
                     detailBlocks.add(details);
                     grid.add(card, colIdx++, 0);
                 }
@@ -124,6 +136,7 @@ public final class PlotMenuScreen {
                 details.setVisible(!compact);
                 details.setManaged(!compact);
             }
+            syncPhotoHeight.run();
         });
 
         populate.run();
@@ -165,7 +178,9 @@ public final class PlotMenuScreen {
         return tile;
     }
 
-    private static VBox sectionCard(Navigator nav, Section section, VBox detailsBox, boolean compact) {
+    private static VBox sectionCard(
+            Navigator nav, Section section, VBox detailsBox, boolean compact, DoubleProperty photoHeight
+    ) {
         int open = nav.services().state().availablePlotCount(section.id());
         int total = nav.services().state().totalPlotCount(section.id());
         boolean soldOut = open == 0;
@@ -182,14 +197,16 @@ public final class PlotMenuScreen {
 
         StackPane pic = new StackPane(photo, featureBadge, openBadge, codeBadge);
         pic.setMinSize(0, 100);
-        pic.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+        pic.minHeightProperty().bind(photoHeight);
+        pic.prefHeightProperty().bind(photoHeight);
+        pic.maxHeightProperty().bind(photoHeight);
+        pic.setMaxWidth(Double.MAX_VALUE);
         StackPane.setAlignment(featureBadge, Pos.TOP_LEFT);
         StackPane.setMargin(featureBadge, new Insets(10));
         StackPane.setAlignment(openBadge, Pos.BOTTOM_LEFT);
         StackPane.setMargin(openBadge, new Insets(10));
         StackPane.setAlignment(codeBadge, Pos.BOTTOM_RIGHT);
         StackPane.setMargin(codeBadge, new Insets(10));
-        VBox.setVgrow(pic, Priority.ALWAYS);
 
         Label name = new Label(section.name());
         name.setStyle("-fx-font-size: 21px; -fx-font-weight: 800; -fx-text-fill: -jb-ink;");
@@ -216,7 +233,7 @@ public final class PlotMenuScreen {
                 : UiControls.primaryButton("Choose Plot", () -> nav.push(() -> PlotMapScreen.build(nav, section)));
         actionBtn.setMaxWidth(Double.MAX_VALUE);
 
-        VBox card = new VBox(8, pic, name, priceBox, detailsBox, actionBtn);
+        VBox card = new VBox(8, pic, name, priceBox, detailsBox, UiControls.spacer(), actionBtn);
         card.getStyleClass().add("card");
         card.setStyle("-fx-padding: 14px;");
         card.setMinSize(0, 0);

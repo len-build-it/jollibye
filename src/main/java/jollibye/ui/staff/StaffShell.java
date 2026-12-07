@@ -39,6 +39,7 @@ public final class StaffShell {
     }
 
     public void select(StaffSection section) {
+        nav.notifier().clearSuccessBanner();
         for (Map.Entry<StaffSection, Button> entry : navButtons.entrySet()) {
             entry.getValue().getStyleClass().remove("active");
             if (entry.getKey() == section) {
@@ -58,6 +59,7 @@ public final class StaffShell {
     }
 
     public void showSubView(Node node) {
+        nav.notifier().clearSuccessBanner();
         refreshPendingBadge();
         root.setCenter(node);
     }
@@ -108,8 +110,8 @@ public final class StaffShell {
     private void handleLogout() {
         if (nav.notifier().confirm(Copy.CONFIRM_LOGOUT_TITLE, Copy.CONFIRM_LOGOUT_BODY)) {
             nav.services().auth().logout();
-            nav.notifier().showSuccess("Clocked out. Back to customer kiosk mode.");
             nav.goHome();
+            nav.notifier().showSuccess("Clocked out. Back to customer kiosk mode.");
         }
     }
 

@@ -32,6 +32,7 @@ public final class Notifier {
     private Window owner;
     private HBox activeBanner;
     private PauseTransition activeHide;
+    private boolean activeIsSuccess;
 
     public Notifier(StackPane overlayHost, String stylesheetUrl) {
         this.overlayHost = overlayHost;
@@ -46,6 +47,7 @@ public final class Notifier {
         clearBanner();
         HBox banner = buildBanner(message, "banner-success", false);
         activeBanner = banner;
+        activeIsSuccess = true;
         overlayHost.getChildren().add(banner);
         activeHide = new PauseTransition(Duration.seconds(SUCCESS_SECONDS));
         activeHide.setOnFinished(e -> clearBanner());
@@ -56,7 +58,14 @@ public final class Notifier {
         clearBanner();
         HBox banner = buildBanner(message, "banner-error", true);
         activeBanner = banner;
+        activeIsSuccess = false;
         overlayHost.getChildren().add(banner);
+    }
+
+    public void clearSuccessBanner() {
+        if (activeIsSuccess) {
+            clearBanner();
+        }
     }
 
     public void clearBanner() {
@@ -68,6 +77,7 @@ public final class Notifier {
             overlayHost.getChildren().remove(activeBanner);
             activeBanner = null;
         }
+        activeIsSuccess = false;
     }
 
     public void showError(String title, String message) {
@@ -112,8 +122,8 @@ public final class Notifier {
             banner.getChildren().add(close);
         }
 
-        StackPane.setAlignment(banner, Pos.TOP_CENTER);
-        StackPane.setMargin(banner, new Insets(86, 24, 0, 24));
+        StackPane.setAlignment(banner, Pos.CENTER);
+        StackPane.setMargin(banner, new Insets(8, 24, 8, 24));
         return banner;
     }
 

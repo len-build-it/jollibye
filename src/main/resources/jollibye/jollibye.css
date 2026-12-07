@@ -397,6 +397,7 @@
     -fx-border-width: 2px;
     -fx-border-style: segments(5, 3);
     -fx-border-radius: 999px;
+    -fx-padding: 3px 10px;
     -fx-text-fill: -jb-pending-text;
 }
 .badge-occupied  { -fx-background-color: -jb-occupied; -fx-text-fill: white; }

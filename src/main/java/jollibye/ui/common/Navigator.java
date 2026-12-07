@@ -65,12 +65,14 @@ public final class Navigator {
     }
 
     public void showRoot(Supplier<Parent> factory) {
+        notifier.clearBanner();
         history.clear();
         currentNode = factory.get();
         contentHost.getChildren().setAll(currentNode);
     }
 
     public void push(Supplier<Parent> factory) {
+        notifier.clearBanner();
         if (currentNode != null) {
             history.push(currentNode);
         }
@@ -79,6 +81,7 @@ public final class Navigator {
     }
 
     public void back() {
+        notifier.clearBanner();
         if (!history.isEmpty()) {
             currentNode = history.pop();
             contentHost.getChildren().setAll(currentNode);

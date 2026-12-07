@@ -6,7 +6,9 @@ import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import jollibye.activity.ActivityService;
 import jollibye.analytics.AnalyticsService;
@@ -64,13 +66,15 @@ public class App extends Application {
                 () -> { store.save(state); sqlExporter.export(state); }
         );
 
+        StackPane bannerHost = new StackPane();
         StackPane contentHost = new StackPane();
-        StackPane sceneRoot = new StackPane(contentHost);
+        VBox.setVgrow(contentHost, Priority.ALWAYS);
+        VBox sceneRoot = new VBox(bannerHost, contentHost);
 
         var cssUrl = getClass().getResource("/jollibye/jollibye.css");
         String cssHref = cssUrl == null ? null : cssUrl.toExternalForm();
 
-        Notifier notifier = new Notifier(sceneRoot, cssHref);
+        Notifier notifier = new Notifier(bannerHost, cssHref);
         Navigator navigator = new Navigator(contentHost, services, notifier);
 
         navigator.registerRoutes(

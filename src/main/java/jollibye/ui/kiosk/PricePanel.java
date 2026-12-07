@@ -90,6 +90,12 @@ public final class PricePanel {
         plotSummaryLabel.setText(plotSummary);
         linesBox.getChildren().clear();
 
+        if (plotCount <= 0) {
+            linesBox.getChildren().add(UiControls.wrapLabel("No plots selected", "small", "muted"));
+            totalValueLabel.setText(Money.ZERO.format());
+            return Money.ZERO;
+        }
+
         boolean discount = plotCount >= Catalog.FAMILY_DISCOUNT_MIN_PLOTS;
         Money perPlotBase = discount
                 ? section.basePrice().discountPercent(Catalog.FAMILY_DISCOUNT_PERCENT)

@@ -23,7 +23,7 @@ import java.util.Set;
 /**
  * Kitchen order rail plot strip (Direction B): walks the chosen row's existing LinkedList<Plot>
  * from head to tail, hanging one order ticket per plot from order-rail.png with HEAD/TAIL tags
- * and rotated TAKEN / ON HOLD / OPEN / YOURS rubber stamps.
+ * and rotated TAKEN / RESERVED / OPEN / YOURS rubber stamps.
  */
 public final class OrderRailStrip {
     private final VBox container;
@@ -224,7 +224,7 @@ public final class OrderRailStrip {
         numLbl.setStyle("-fx-font-size: " + (dense ? "26px" : "42px")
                 + "; -fx-font-weight: 900; -fx-text-fill: " + (taken ? "#8C7D70;" : "-jb-ink;"));
 
-        String stampText = isYours ? "YOURS" : taken ? "TAKEN" : onHold ? "ON HOLD" : "OPEN";
+        String stampText = isYours ? "YOURS" : taken ? "TAKEN" : onHold ? "RESERVED" : "OPEN";
         String stampColor = isYours ? "#C7253E" : taken ? "#5B4636" : onHold ? "#B07A00" : "#1F5F8B";
         double angle = (!isYours && !taken && !onHold) ? 4.0 : -7.0;
 

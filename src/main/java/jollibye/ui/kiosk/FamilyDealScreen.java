@@ -15,6 +15,7 @@ import jollibye.domain.Catalog;
 import jollibye.domain.Money;
 import jollibye.domain.Plot;
 import jollibye.domain.Section;
+import jollibye.domain.ValidationException;
 import jollibye.domain.Validator;
 import jollibye.ui.common.Navigator;
 import jollibye.ui.common.UiControls;
@@ -68,7 +69,8 @@ public final class FamilyDealScreen {
                     : sec.id());
 
             if (currentStep[0] == 1) {
-                pricePanel.update(sec, summary, count, null, null, "Headstone and add-ons come next");
+                pricePanel.update(sec, hasRun ? summary : "No plots selected", hasRun ? count : 0,
+                        null, null, "Headstone and add-ons come next");
                 primaryBtn.setDisable(!hasRun);
             } else {
                 pricePanel.update(sec, summary, count,
@@ -102,6 +104,7 @@ public final class FamilyDealScreen {
         comboColumns.add(comboPane.middleColumn(), 1, 0);
 
         VBox step3Wrap = new VBox(guestForm.view());
+        step3Wrap.setAlignment(Pos.TOP_CENTER);
         step3Wrap.setMinWidth(0);
         HBox.setHgrow(step3Wrap, Priority.ALWAYS);
 
@@ -126,18 +129,11 @@ public final class FamilyDealScreen {
         Runnable[] showStep2Ref = new Runnable[1];
 
         Runnable rebuildTop = () -> topArea.getChildren().setAll(
-                UiControls.kioskTopBar("Family Meal Deal Builder",
-                        () -> {
-                            if (currentStep[0] == 3) {
-                                showStep2Ref[0].run();
-                            } else if (currentStep[0] == 2) {
-                                showStep1Ref[0].run();
-                            } else {
-                                nav.back();
-                            }
-                        },
-                        nav::goHome,
-                        nav::recordLogoClick),
+                UiControls.kioskTopBar("Family Meal Deal Builder", () -> {
+                    if (currentStep[0] == 3) { showStep2Ref[0].run(); }
+                    else if (currentStep[0] == 2) { showStep1Ref[0].run(); }
+                    else { nav.back(); }
+                }, nav::goHome, nav::recordLogoClick),
                 UiControls.stepperBar(currentStep[0], "Pick Plots", "Build Combo", "Family Details", "Review")
         );
 
@@ -190,22 +186,11 @@ public final class FamilyDealScreen {
             rebuildTop.run();
         };
 
-        backStepBtn.setOnAction(e -> {
-            if (currentStep[0] == 3) {
-                showStep2.run();
-            } else {
-                showStep1.run();
-            }
-        });
-
+        backStepBtn.setOnAction(e -> { if (currentStep[0] == 3) { showStep2.run(); } else { showStep1.run(); } });
         primaryBtn.setOnAction(e -> {
-            if (currentStep[0] == 1) {
-                showStep2.run();
-            } else if (currentStep[0] == 2) {
-                showStep3.run();
-            } else {
-                submitFamilyDeal(nav, picker.selectedSection(), picker.selectedRun(), comboPane, guestForm, pricePanel, showStep1);
-            }
+            if (currentStep[0] == 1) { showStep2.run(); }
+            else if (currentStep[0] == 2) { showStep3.run(); }
+            else { submitFamilyDeal(nav, picker.selectedSection(), picker.selectedRun(), comboPane, guestForm, pricePanel, showStep1); }
         });
 
         root.heightProperty().addListener((obs, o, newH) -> {
@@ -245,6 +230,14 @@ public final class FamilyDealScreen {
             nav.notifier().showErrorBanner("Please fix the highlighted fields before continuing.");
             return;
         }
+        List<String> occupants;
+        try {
+            occupants = parseOccupants(guestForm.occupantText(), chosen.size());
+        } catch (ValidationException ex) {
+            guestForm.setOccupantError(ex.getMessage());
+            nav.notifier().showErrorBanner("Please fix the highlighted fields before continuing.");
+            return;
+        }
         nav.notifier().clearBanner();
         Money total = pricePanel.update(sec,
                 chosen.get(0).id() + " to " + shortPos(chosen.get(chosen.size() - 1)) + " · " + chosen.size() + " plots",
@@ -253,7 +246,7 @@ public final class FamilyDealScreen {
                 sec, chosen,
                 Validator.requireText("buyerName", guestForm.buyerName()),
                 Validator.normalizePhone("contactNumber", guestForm.contactNumber()),
-                parseOccupants(guestForm.occupantText(), chosen.size()),
+                occupants,
                 comboPane.selectedHeadstone(),
                 Validator.validateEpitaph(comboPane.epitaph()),
                 comboPane.selectedAddOns(),
@@ -268,11 +261,20 @@ public final class FamilyDealScreen {
     }
 
     private static List<String> parseOccupants(String raw, int count) {
+        List<String> entered = new ArrayList<>();
+        if (raw != null && !raw.isBlank()) {
+            for (String part : raw.split(",", -1)) {
+                String trimmed = part.trim();
+                if (!trimmed.isEmpty()) { entered.add(trimmed); }
+            }
+        }
+        if (entered.size() > count) {
+            throw new ValidationException("occupantName",
+                    "You entered " + entered.size() + " names for " + count + " plots.");
+        }
         List<String> result = new ArrayList<>(count);
-        String[] parts = raw == null || raw.isBlank() ? new String[0] : raw.split(",");
         for (int i = 0; i < count; i++) {
-            String name = i < parts.length ? parts[i].trim() : "";
-            result.add(name.isEmpty() ? "To be determined" : name);
+            result.add(i < entered.size() ? entered.get(i) : "To be determined");
         }
         return result;
     }

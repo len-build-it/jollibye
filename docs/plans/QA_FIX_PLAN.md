@@ -1,7 +1,7 @@
 # Implementation Plan: Final QA fixes
 
 Created: 2026-12-07T08:40:00+08:00
-Updated: 2026-12-07T08:40:38+08:00
+Updated: 2026-12-07T08:54:21+08:00
 Revision: 1
 Status: Approved
 Source of findings: [../reviews/QA_FINAL_USER_TEST.md](../reviews/QA_FINAL_USER_TEST.md), with screenshots in `docs/reviews/qa-final-2026-12-07/`.
@@ -61,35 +61,35 @@ Checkpoint message: `fix: keep kiosk order state on back and keep the review but
 ## Phase 2: Kiosk ordering fixes
 
 Findings: 3, 4, 5, 6, 8, 10, 11, 12, 13, 16, 17, 20, 24, 25.
-State: Approved
+State: Complete
 
 ### Tasks
 
-- [ ] Finding 3: in `FamilyDealScreen.parseOccupants`, refuse more names than chosen plots with an inline field error ("You entered 4 names for 3 plots.") instead of dropping the extras.
-- [ ] Finding 4: when no adjacent run exists, the Order Tray shows no plot price, discount, or total; show "No plots selected" and a zero or blank total.
-- [ ] Finding 5: make the S04 button fit at 1366x768 without an ellipsis, for example the shorter label "Build Combo" or a smaller arrow gap; apply the same rule to every kiosk primary button.
-- [ ] Finding 6: stop banners covering content.
+- [x] Finding 3: in `FamilyDealScreen.parseOccupants`, refuse more names than chosen plots with an inline field error ("You entered 4 names for 3 plots.") instead of dropping the extras.
+- [x] Finding 4: when no adjacent run exists, the Order Tray shows no plot price, discount, or total; show "No plots selected" and a zero or blank total.
+- [x] Finding 5: make the S04 button fit at 1366x768 without an ellipsis, for example the shorter label "Build Combo" or a smaller arrow gap; apply the same rule to every kiosk primary button.
+- [x] Finding 6: stop banners covering content.
   In `Notifier`, place banners so they do not hide the stepper, the receipt or ticket card, or staff toolbars (for example below the kiosk top bar with the page content pushed down, or bottom-center), and dismiss the success banner when the screen changes.
-- [ ] Finding 8: add an itemized price breakdown to S08 that matches the Order Tray lines, including "x3" multipliers on Family Meal Deal headstone and add-ons.
-- [ ] Finding 10: label the single-plot field "Occupant Name (required)".
-- [ ] Finding 11: make the "To be determined" button at least 64px tall on kiosk screens, as KIOSK_REDESIGN r1 requires.
-- [ ] Finding 12: give every S03 card the same photo height so titles and prices line up at 1920x1080.
-- [ ] Finding 13: make the "Reserved" legend badge the same height as the others, and use one word for this status on the Plot Map and the order rail (keep the plot status value unchanged; only the shown label changes).
-- [ ] Finding 16: cap the Guest Details and Family Details input width (around 720px) so the form does not stretch across 1920px.
-- [ ] Finding 17: list add-ons and occupant names on the S09 receipt; keep the recursion sentence.
-- [ ] Finding 20: show "None" consistently for an empty epitaph and empty add-ons on S08.
-- [ ] Finding 24: reserve the epitaph error line's space so the field and help text do not move when the error appears.
-- [ ] Finding 25: restrict contact number fields to digits and spaces with a `TextFormatter`; keep the existing validator.
+- [x] Finding 8: add an itemized price breakdown to S08 that matches the Order Tray lines, including "x3" multipliers on Family Meal Deal headstone and add-ons.
+- [x] Finding 10: label the single-plot field "Occupant Name (required)".
+- [x] Finding 11: make the "To be determined" button at least 64px tall on kiosk screens, as KIOSK_REDESIGN r1 requires.
+- [x] Finding 12: give every S03 card the same photo height so titles and prices line up at 1920x1080.
+- [x] Finding 13: make the "Reserved" legend badge the same height as the others, and use one word for this status on the Plot Map and the order rail (keep the plot status value unchanged; only the shown label changes).
+- [x] Finding 16: cap the Guest Details and Family Details input width (around 720px) so the form does not stretch across 1920px.
+- [x] Finding 17: list add-ons and occupant names on the S09 receipt; keep the recursion sentence.
+- [x] Finding 20: show "None" consistently for an empty epitaph and empty add-ons on S08.
+- [x] Finding 24: reserve the epitaph error line's space so the field and help text do not move when the error appears.
+- [x] Finding 25: restrict contact number fields to digits and spaces with a `TextFormatter`; keep the existing validator.
 
 ### Verification
 
-- [ ] `.\scripts\check.ps1` and `.\scripts\responsive-test.ps1` pass.
-- [ ] From a temporary copy folder, place one single-plot order and one 3-plot Family Meal Deal and check each fix by eye at 1366x768 and 1920x1080.
-- [ ] Evidence in `docs/evidence/QA-FIX-02.md` with screenshots of S04, S05, S07 steps 1 and 3, S08, and S09.
+- [x] `.\scripts\check.ps1` and `.\scripts\responsive-test.ps1` pass.
+- [x] From a temporary copy folder, place one single-plot order and one 3-plot Family Meal Deal and check each fix by eye at 1366x768 and 1920x1080.
+- [x] Evidence in `docs/evidence/QA-FIX-02.md` with screenshots of S04, S05, S07 steps 1 and 3, S08, and S09.
 
 ### Review and checkpoint
 
-- [ ] Same gates as Phase 1.
+- [x] Same gates as Phase 1.
 
 Checkpoint message: `fix: tidy kiosk validation, order tray, review, receipt, and banners from final QA`
 

@@ -8,6 +8,8 @@ import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Control;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -83,7 +85,7 @@ public final class UiControls {
     public static void applyForwardArrow(Button btn, String strokeHex) {
         btn.setGraphic(forwardArrow(strokeHex));
         btn.setContentDisplay(ContentDisplay.RIGHT);
-        btn.setGraphicTextGap(10);
+        btn.setGraphicTextGap(8);
     }
 
     public static Node forwardArrow(String strokeHex) {
@@ -156,6 +158,11 @@ public final class UiControls {
         errorLabel.setManaged(false);
         box.getChildren().add(errorLabel);
         return box;
+    }
+
+    public static void applyPhoneFormatter(TextField field) {
+        field.setTextFormatter(new TextFormatter<>(change ->
+                change.getControlNewText().matches("[0-9 ]*") ? change : null));
     }
 
     public static void setFieldError(Control field, Label errorLabel, String message) {

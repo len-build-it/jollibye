@@ -35,13 +35,13 @@ public final class CustomizationForm {
 
         buyerField.setPromptText("e.g., Ana Dela Cruz");
         contactField.setPromptText("0917 123 4567");
+        UiControls.applyPhoneFormatter(contactField);
         occupantField.setPromptText(multiOccupantMode
                 ? "Optional: comma-separated names (blank defaults to 'To be determined')"
                 : "Full name, or tap 'To be determined'");
 
         HBox.setHgrow(occupantField, Priority.ALWAYS);
         Button tbdBtn = UiControls.secondaryButton("To be determined", () -> occupantField.setText("To be determined"));
-        tbdBtn.getStyleClass().add("btn-compact");
         tbdBtn.setMinWidth(Region.USE_PREF_SIZE);
 
         HBox occRow = new HBox(10, occupantField, tbdBtn);
@@ -51,7 +51,7 @@ public final class CustomizationForm {
             occupantField.textProperty().addListener((obs, o, n) -> onOccupantChange.accept(n));
         }
 
-        Label occTitle = new Label(multiOccupantMode ? "Occupant Names (optional)" : "Occupant Name");
+        Label occTitle = new Label(multiOccupantMode ? "Occupant Names (optional)" : "Occupant Name (required)");
         occTitle.getStyleClass().add("field-label");
         Label occHelp = UiControls.wrapLabel(multiOccupantMode
                 ? "Leave blank or separate names with commas. Any empty slot defaults to 'To be determined'."
@@ -69,6 +69,8 @@ public final class CustomizationForm {
                 UiControls.fieldGroup("Contact Number (required)", contactField, contactErr, "11 digits starting with 09 (spaces allowed)."),
                 new VBox(5, occTitle, occRow, occHelp, occupantErr)
         );
+        root.setMinWidth(0);
+        root.setMaxWidth(760);
     }
 
     public VBox view() {
@@ -98,6 +100,10 @@ public final class CustomizationForm {
         UiControls.setFieldError(buyerField, buyerErr, null);
         UiControls.setFieldError(contactField, contactErr, null);
         UiControls.setFieldError(occupantField, occupantErr, null);
+    }
+
+    public void setOccupantError(String message) {
+        UiControls.setFieldError(occupantField, occupantErr, message);
     }
 
     public boolean validateAll(boolean requireOccupant) {

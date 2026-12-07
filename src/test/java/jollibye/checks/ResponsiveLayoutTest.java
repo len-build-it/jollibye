@@ -213,6 +213,14 @@ public final class ResponsiveLayoutTest {
                                 + Math.round(b.getMinY()) + ".." + Math.round(b.getMaxY()) + "] vs height " + h);
                     }
                 }
+                if (screen.startsWith("S") && !screen.startsWith("S12") && !screen.startsWith("S17")
+                        && btn.getStyleClass().contains("btn-primary")
+                        && btn.getText() != null && !btn.getText().isBlank()
+                        && btn.prefWidth(-1) > b.getWidth() + 2) {
+                    issues.add(screen + " @" + w + "x" + h + ": Primary button '" + btn.getText()
+                            + "' clipped/ellipsized (pref " + Math.round(btn.prefWidth(-1))
+                            + " vs actual " + Math.round(b.getWidth()) + ")");
+                }
                 if (b.getMinX() < -2 || b.getMaxX() > w + 2) {
                     issues.add(screen + " @" + w + "x" + h + ": Button '" + btn.getText()
                             + "' overflows X [" + Math.round(b.getMinX()) + ".." + Math.round(b.getMaxX()) + "] vs width " + w);

@@ -15,7 +15,9 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import jollibye.domain.AddOn;
 import jollibye.domain.Booking;
+import jollibye.domain.Catalog;
 import jollibye.domain.FamilyBundle;
+import jollibye.domain.Money;
 import jollibye.domain.Plot;
 import jollibye.domain.ValidationException;
 import jollibye.store.PersistenceException;
@@ -48,6 +50,9 @@ public final class OrderConfirmScreen {
         Label heading = new Label(draft.isFamilyDeal() ? "Confirm Family Meal Deal" : "Confirm Plot Order");
         heading.getStyleClass().add("h2");
 
+        int count = draft.plots().size();
+        String mult = count > 1 ? " x" + count : "";
+
         // Visual summary strip showing Section + Headstone thumbnails
         FlowPane visualStrip = new FlowPane(12, 10);
         visualStrip.getChildren().add(miniThumb(
@@ -57,12 +62,12 @@ public final class OrderConfirmScreen {
         visualStrip.getChildren().add(miniThumb(
                 ProductCatalogUi.headstoneVisual(draft.headstone(), 72, 52, 8),
                 draft.headstone().displayName(),
-                draft.headstone().price().format()));
+                draft.headstone().price().format() + mult));
         for (AddOn addOn : draft.addOns()) {
             visualStrip.getChildren().add(miniThumb(
                     ProductCatalogUi.addOnVisual(addOn, 72, 52, 8),
                     addOn.displayName(),
-                    "+" + addOn.price().format()));
+                    "+" + addOn.price().format() + mult));
         }
 
         String plotIds = draft.plots().stream().map(Plot::id).collect(Collectors.joining(", "));
@@ -73,15 +78,16 @@ public final class OrderConfirmScreen {
 
         VBox details = new VBox(10,
                 row("Section", draft.section().name() + " (" + draft.section().id() + ")"),
-                row(draft.isFamilyDeal() ? "Adjacent Plots (" + draft.plots().size() + ")" : "Plot", plotIds),
+                row(draft.isFamilyDeal() ? "Adjacent Plots (" + count + ")" : "Plot", plotIds),
                 row("Buyer Name", draft.buyerName()),
                 row("Contact Number", draft.contactNumber()),
                 row("Occupant(s)", occupantText),
-                row("Headstone", draft.headstone().displayName() + " (" + draft.headstone().price().format() + ")"),
-                row("Epitaph", draft.epitaph().isEmpty() ? "(None)" : "\"" + draft.epitaph() + "\""),
+                row("Headstone", draft.headstone().displayName() + " (" + draft.headstone().price().format() + mult + ")"),
+                row("Epitaph", draft.epitaph().isEmpty() ? "None" : "\"" + draft.epitaph() + "\""),
                 row("Add-Ons", addOnText),
                 row("Family Discount", draft.familyDiscount() ? "10% off section base price" : "Not applicable")
         );
+        VBox breakdown = buildBreakdown(draft, count, mult);
 
         Label totalLabel = new Label("Grand Total");
         totalLabel.getStyleClass().addAll("small", "muted");
@@ -108,7 +114,7 @@ public final class OrderConfirmScreen {
         footerBar.setStyle("-fx-background-color: -jb-surface; "
                 + "-fx-border-color: -jb-line transparent transparent transparent; -fx-border-width: 2 0 0 0;");
 
-        VBox card = UiControls.card(heading, visualStrip, new Separator(), details);
+        VBox card = UiControls.card(heading, visualStrip, new Separator(), details, new Separator(), breakdown);
         card.setMaxWidth(920);
 
         VBox center = new VBox(card);
@@ -155,8 +161,8 @@ public final class OrderConfirmScreen {
                         draft.epitaph(),
                         draft.addOns()
                 );
-                nav.notifier().showSuccess(Copy.familyDealBanner(bundle.bundleId(), bundle.plotCount()));
                 nav.showRoot(() -> ReceiptScreen.forFamilyBundle(nav, bundle));
+                nav.notifier().showSuccess(Copy.familyDealBanner(bundle.bundleId(), bundle.plotCount()));
             } else {
                 Booking created = nav.services().booking().placeOrder(
                         draft.plots().get(0).id(),
@@ -167,14 +173,48 @@ public final class OrderConfirmScreen {
                         draft.epitaph(),
                         draft.addOns()
                 );
-                nav.notifier().showSuccess(Copy.orderPlacedBanner(created.id()));
                 nav.showRoot(() -> ReceiptScreen.forBooking(nav, created));
+                nav.notifier().showSuccess(Copy.orderPlacedBanner(created.id()));
             }
         } catch (ValidationException ex) {
             nav.notifier().showError("Could Not Place Order", ex.getMessage());
         } catch (PersistenceException ex) {
             nav.notifier().showError("Order Saved In Memory Only", ex.getMessage());
         }
+    }
+
+    private static VBox buildBreakdown(OrderDraft draft, int count, String mult) {
+        Label title = new Label("Price Breakdown");
+        title.getStyleClass().add("h3");
+        VBox box = new VBox(8, title);
+        Money baseTotal = draft.section().basePrice().multiply(count);
+        box.getChildren().add(priceRow(draft.section().name() + " x" + count, baseTotal.format(), false));
+        if (draft.familyDiscount()) {
+            Money discounted = draft.section().basePrice().discountPercent(Catalog.FAMILY_DISCOUNT_PERCENT).multiply(count);
+            Money savings = Money.ofCentavos(baseTotal.centavos() - discounted.centavos());
+            box.getChildren().add(priceRow("Family Deal (10% off base)", "-" + savings.format(), true));
+        }
+        box.getChildren().add(priceRow(
+                "Headstone: " + draft.headstone().displayName() + mult,
+                draft.headstone().price().multiply(count).format(), false));
+        for (AddOn addOn : draft.addOns()) {
+            box.getChildren().add(priceRow(
+                    "+ " + addOn.displayName() + mult,
+                    addOn.price().multiply(count).format(), false));
+        }
+        return box;
+    }
+
+    private static HBox priceRow(String label, String amount, boolean savings) {
+        Label k = UiControls.wrapLabel(label, "body");
+        k.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(k, Priority.ALWAYS);
+        Label v = new Label(amount);
+        v.setMinWidth(Region.USE_PREF_SIZE);
+        v.setStyle("-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: " + (savings ? "-jb-success;" : "-jb-ink;"));
+        HBox row = new HBox(16, k, v);
+        row.setAlignment(Pos.CENTER_LEFT);
+        return row;
     }
 
     private static HBox row(String key, String value) {

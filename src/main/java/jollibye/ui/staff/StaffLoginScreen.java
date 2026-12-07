@@ -47,8 +47,8 @@ public final class StaffLoginScreen {
             UiControls.setFieldError(passField, passErr, null);
             try {
                 var session = nav.services().auth().login(userField.getText(), passField.getText());
-                nav.notifier().showSuccess(Copy.loginWelcomeBanner(session.username()));
                 nav.openStaff(StaffSection.DASHBOARD.name());
+                nav.notifier().showSuccess(Copy.loginWelcomeBanner(session.username()));
                 if (nav.services().loadReport().hasWarnings()) {
                     nav.notifier().showError("Startup Load Report",
                             "Some data issues were detected at startup:\n\n" + nav.services().loadReport().summary());

@@ -101,6 +101,7 @@ public final class CustomizeOrderScreen {
         step3Body.setMinSize(0, 0);
 
         VBox step4Wrap = new VBox(guestForm.view());
+        step4Wrap.setAlignment(Pos.TOP_CENTER);
         step4Wrap.setMinWidth(0);
         HBox.setHgrow(step4Wrap, Priority.ALWAYS);
 

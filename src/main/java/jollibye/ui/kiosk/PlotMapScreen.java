@@ -81,7 +81,7 @@ public final class PlotMapScreen {
             statusTitle.setText("Plot " + chosen.id() + " selected");
             statusDetail.setText(String.format("Row %d, plot %02d. Tap another plot to change.",
                     chosen.row(), chosen.position()));
-            continueBtn.setText("Build Your Combo");
+            continueBtn.setText("Build Combo");
             UiControls.applyForwardArrow(continueBtn, "#FFFFFF");
             continueBtn.setDisable(false);
         };
@@ -205,6 +205,7 @@ public final class PlotMapScreen {
             sidePhoto.setMinHeight(photoH);
             sidePhoto.setPrefHeight(photoH);
             sidePhoto.setMaxHeight(photoH);
+            continueBtn.setStyle(compact ? "-fx-font-size: 19px; -fx-min-height: 66px; -fx-padding: 0 18px;" : "");
         });
         root.widthProperty().addListener((obs, o, newW) -> {
             double w = newW.doubleValue();

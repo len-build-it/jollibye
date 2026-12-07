@@ -143,9 +143,9 @@ public final class BookingsView {
             }
             try {
                 CancellationResult res = nav.services().records().cancelBooking(sel.id());
+                shell.select(StaffSection.BOOKINGS);
                 nav.notifier().showSuccess(Copy.bookingCancelledBanner(res.booking().id(), res.freedPlotId()));
                 promptWaitlistIfWaiting(nav, shell, res);
-                shell.select(StaffSection.BOOKINGS);
             } catch (ValidationException | PersistenceException ex) {
                 nav.notifier().showError("Could Not Cancel", ex.getMessage());
             }
@@ -161,9 +161,9 @@ public final class BookingsView {
             }
             try {
                 CancellationResult res = nav.services().records().deleteBooking(sel.id());
+                shell.select(StaffSection.BOOKINGS);
                 nav.notifier().showSuccess(Copy.bookingDeletedBanner(sel.id()));
                 promptWaitlistIfWaiting(nav, shell, res);
-                shell.select(StaffSection.BOOKINGS);
             } catch (ValidationException | PersistenceException ex) {
                 nav.notifier().showError("Could Not Delete", ex.getMessage());
             }
