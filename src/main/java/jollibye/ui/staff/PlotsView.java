@@ -40,12 +40,12 @@ public final class PlotsView {
         heading.getStyleClass().add("h2");
 
         TextField searchField = new TextField();
-        searchField.setPromptText("Linear search (plot ID, section, status)...");
-        searchField.setPrefWidth(260);
+        searchField.setPromptText("Search plot ID, section, or status");
+        searchField.setPrefWidth(310);
 
         TextField findIdField = new TextField();
-        findIdField.setPromptText("Exact Plot ID (e.g. HILL-R2-07)");
-        findIdField.setPrefWidth(200);
+        findIdField.setPromptText("Exact Plot ID (HILL-R2-07)");
+        findIdField.setPrefWidth(235);
 
         ComboBox<PlotSortField> sortFieldBox = new ComboBox<>();
         sortFieldBox.getItems().addAll(PlotSortField.values());

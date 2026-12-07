@@ -1,8 +1,8 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-12-07T08:54:21+08:00
-State: QA_FIX_PLAN r1 Phase 2 complete; starting Phase 3 on branch claude/project-thread-ll0hn5
+Updated: 2026-12-07T08:58:42+08:00
+State: QA_FIX_PLAN r1 Phase 3 complete; starting Phase 4 on branch claude/project-thread-ll0hn5
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
 
@@ -115,14 +115,15 @@ The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 5
   Tested against the release JAR and Windows zip from scratch copies of `data/` and `backend/`; the repository's data files were not touched.
 - 2026-12-07T08:40:38+08:00 QA Fix Phase 1 (`docs/evidence/QA-FIX-01.md`): `Navigator` now stores live `Parent` nodes in history for `back()` (Findings 1, 23) and `OrderConfirmScreen` places `Edit Order`, `Grand Total`, and `Confirm & Place Order` in a fixed footer bar outside the `ScrollPane` (Finding 2). `.\scripts\check.ps1` passed 16 checks with zero warnings, `.\scripts\responsive-test.ps1` passed across 1280x720, 1366x768, and 1920x1080 including the S08 Confirm bounds check with all 5 add-ons, and temporary-copy verification confirmed single-plot and Family Meal Deal state survives Back and Edit Order.
 - 2026-12-07T08:54:21+08:00 QA Fix Phase 2 (`docs/evidence/QA-FIX-02.md`): fixed Findings 3, 4, 5, 6, 8, 10, 11, 12, 13, 16, 17, 20, 24, and 25 across kiosk forms, banners, Plot Menu, Plot Map, Order Tray, Order Rail, Review, and Receipt while keeping the recursion note verbatim. `.\scripts\check.ps1` passed 16 checks with zero warnings, `.\scripts\responsive-test.ps1` passed across all 3 viewports including kiosk primary-button no-ellipsis checks, and temporary-copy verification (`Phase2Verify`) passed at 1366x768 and 1920x1080.
+- 2026-12-07T08:58:42+08:00 QA Fix Phase 3 (`docs/evidence/QA-FIX-03.md`): fixed Findings 7, 9, 14, 15, 18, 19, and 21 across Staff Login, Dashboard KPI grid, segmented toggles and sidebar CSS, Bookings/Plots search hints, `µs` timing labels, Waitlists disabled offer button, error alert header graphic, and About team credits. `.\scripts\check.ps1` passed 16 checks with zero warnings, `.\scripts\responsive-test.ps1` passed across all 3 viewports, and temporary-copy verification (`Phase3Verify`) passed at 1366x768 and 1920x1080.
 
 ## QA fix progress
 
 | QA_FIX_PLAN phase | State | Checkpoint commit |
 | --- | --- | --- |
 | 1 Edit Order keeps the order, Review fits the screen | Complete | `fix: keep kiosk order state on back and keep the review button on screen` (`71627fc`) |
-| 2 Kiosk ordering fixes | Complete | `fix: tidy kiosk validation, order tray, review, receipt, and banners from final QA` |
-| 3 Staff back-office fixes and About credits | Not started | - |
+| 2 Kiosk ordering fixes | Complete | `fix: tidy kiosk validation, order tray, review, receipt, and banners from final QA` (`abfbf8d`) |
+| 3 Staff back-office fixes and About credits | Complete | `fix: tidy staff login, dashboard, records toolbars, and about credits from final QA` |
 | 4 Release build and final check | Not started | - |
 
 ## Pending Len checks

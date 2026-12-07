@@ -12,7 +12,8 @@ import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -38,9 +39,8 @@ public final class DashboardView {
         Label subtitle = new Label("Live numbers from current records. Revenue counts approved and occupied bookings.");
         subtitle.getStyleClass().add("caption");
 
-        FlowPane kpis = new FlowPane(16, 16);
         int used = m.reservedPlots() + m.occupiedPlots();
-        kpis.getChildren().addAll(
+        java.util.List<VBox> kpiCards = java.util.List.of(
                 kpiCard("Confirmed Revenue", m.totalRevenue().format(), "Approved & Occupied bookings", "-jb-red"),
                 kpiCard("Plot Occupancy", used + " / " + m.totalPlots(),
                         m.availablePlots() + " open, " + m.reservedPlots() + " reserved, " + m.occupiedPlots() + " occupied", "-jb-sky-deep"),
@@ -49,6 +49,31 @@ public final class DashboardView {
                 kpiCard(Copy.JOKE_RETENTION_LABEL, m.customerRetentionPercent() + "%", Copy.JOKE_RETENTION_NOTE, "-jb-success"),
                 kpiCard(Copy.JOKE_COMPLAINTS_LABEL, Integer.toString(m.zeroComplaintsCount()), Copy.JOKE_COMPLAINTS_NOTE, "-jb-success")
         );
+
+        GridPane kpis = new GridPane();
+        kpis.setHgap(16);
+        kpis.setVgap(16);
+        kpis.setMaxWidth(Double.MAX_VALUE);
+        int[] lastCols = {0};
+        java.util.function.IntConsumer layoutKpis = cols -> {
+            if (cols == lastCols[0]) {
+                return;
+            }
+            lastCols[0] = cols;
+            kpis.getChildren().clear();
+            kpis.getColumnConstraints().clear();
+            for (int c = 0; c < cols; c++) {
+                ColumnConstraints cc = new ColumnConstraints();
+                cc.setPercentWidth(100.0 / cols);
+                cc.setHgrow(Priority.ALWAYS);
+                cc.setFillWidth(true);
+                kpis.getColumnConstraints().add(cc);
+            }
+            for (int i = 0; i < kpiCards.size(); i++) {
+                kpis.add(kpiCards.get(i), i % cols, i / cols);
+            }
+        };
+        layoutKpis.accept(3);
 
         VBox pieCard = UiControls.staffCard(sectionHeading("Occupancy Breakdown"), buildOccupancyPie(m));
         VBox barCard = UiControls.staffCard(sectionHeading("Sales by Section (Pesos)"), buildSectionBar(m));
@@ -68,6 +93,11 @@ public final class DashboardView {
 
         VBox content = new VBox(18, new VBox(4, heading, subtitle), kpis, chartRow1, chartRow2, buildSqlExportCard(nav));
         content.setPadding(new Insets(20, 24, 28, 24));
+        content.widthProperty().addListener((obs, o, w) -> {
+            if (w.doubleValue() > 0) {
+                layoutKpis.accept(w.doubleValue() >= 1300 ? 6 : 3);
+            }
+        });
 
         return UiControls.cleanScroll(content);
     }
@@ -81,7 +111,9 @@ public final class DashboardView {
         n.getStyleClass().add("caption");
         n.setWrapText(true);
         VBox card = UiControls.staffCard(t, v, n);
-        card.setPrefWidth(226);
+        card.setMinWidth(0);
+        card.setMaxWidth(Double.MAX_VALUE);
+        card.setMaxHeight(Double.MAX_VALUE);
         card.setMinHeight(112);
         return card;
     }

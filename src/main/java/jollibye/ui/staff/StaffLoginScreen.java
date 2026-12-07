@@ -56,12 +56,8 @@ public final class StaffLoginScreen {
             } catch (ValidationException ex) {
                 if ("username".equals(ex.field())) {
                     UiControls.setFieldError(userField, userErr, ex.getMessage());
-                } else if ("password".equals(ex.field())) {
-                    UiControls.setFieldError(passField, passErr, ex.getMessage());
                 } else {
-                    UiControls.setFieldError(userField, userErr, "Check username or password.");
                     UiControls.setFieldError(passField, passErr, ex.getMessage());
-                    nav.notifier().showError("Login Failed", ex.getMessage());
                 }
             }
         };

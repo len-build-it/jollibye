@@ -130,7 +130,7 @@ public final class WaitlistsView {
             } else {
                 freedPlotBox.setValue(null);
             }
-            offerBtn.setDisable(entries.isEmpty());
+            offerBtn.setDisable(entries.isEmpty() || openPlots.isEmpty());
             infoLabel.setText(entries.size() + " waiting in " + sec.name() + "  |  " + openPlots.size() + " freed plot(s) ready to offer.");
         };
 

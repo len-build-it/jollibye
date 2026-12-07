@@ -1,7 +1,7 @@
 # Implementation Plan: Final QA fixes
 
 Created: 2026-12-07T08:40:00+08:00
-Updated: 2026-12-07T08:54:21+08:00
+Updated: 2026-12-07T08:58:42+08:00
 Revision: 1
 Status: Approved
 Source of findings: [../reviews/QA_FINAL_USER_TEST.md](../reviews/QA_FINAL_USER_TEST.md), with screenshots in `docs/reviews/qa-final-2026-12-07/`.
@@ -96,27 +96,27 @@ Checkpoint message: `fix: tidy kiosk validation, order tray, review, receipt, an
 ## Phase 3: Staff back-office fixes and About credits
 
 Findings: 7, 9, 14, 15, 18, 19, 21.
-State: Approved
+State: Complete
 
 ### Tasks
 
-- [ ] Finding 7: on a wrong staff password, show one message: keep the inline error under the password field and remove the extra modal dialog and duplicate username error.
-- [ ] Finding 9: make the six dashboard KPI cards fill the row evenly at 1920x1080 (for example a `GridPane` or `HBox` with equal growing columns) and wrap to two even rows of three at 1366x768 and below.
-- [ ] Finding 14: give the staff sort toggles one fixed height whether selected or not, and stop the active sidebar button shifting by 1px.
-- [ ] Finding 15: widen the Bookings and Plots search fields or shorten their hints so the hint text is not cut off at 1366x768.
-- [ ] Finding 18: change `TimedResult` to print "µs" instead of "us".
-- [ ] Finding 19: disable "Offer Freed Plot to Next Guest" when no freed plot is listed, and remove or replace the red X header graphic on alert dialogs so it does not look like a close button.
-- [ ] Finding 21: add a "Team" block to S11 About with the five member names and roles from the team table in `docs/deliverables/DOCUMENTATION.md`, described neutrally.
+- [x] Finding 7: on a wrong staff password, show one message: keep the inline error under the password field and remove the extra modal dialog and duplicate username error.
+- [x] Finding 9: make the six dashboard KPI cards fill the row evenly at 1920x1080 (for example a `GridPane` or `HBox` with equal growing columns) and wrap to two even rows of three at 1366x768 and below.
+- [x] Finding 14: give the staff sort toggles one fixed height whether selected or not, and stop the active sidebar button shifting by 1px.
+- [x] Finding 15: widen the Bookings and Plots search fields or shorten their hints so the hint text is not cut off at 1366x768.
+- [x] Finding 18: change `TimedResult` to print "µs" instead of "us".
+- [x] Finding 19: disable "Offer Freed Plot to Next Guest" when no freed plot is listed, and remove or replace the red X header graphic on alert dialogs so it does not look like a close button.
+- [x] Finding 21: add a "Team" block to S11 About with the five member names and roles from the team table in `docs/deliverables/DOCUMENTATION.md`, described neutrally.
 
 ### Verification
 
-- [ ] `.\scripts\check.ps1` and `.\scripts\responsive-test.ps1` pass.
-- [ ] From a temporary copy folder, log in with a wrong then the right password, view the Dashboard, Bookings, Plots, and Waitlists at 1366x768 and 1920x1080, and record screenshots.
-- [ ] Evidence in `docs/evidence/QA-FIX-03.md`.
+- [x] `.\scripts\check.ps1` and `.\scripts\responsive-test.ps1` pass.
+- [x] From a temporary copy folder, log in with a wrong then the right password, view the Dashboard, Bookings, Plots, and Waitlists at 1366x768 and 1920x1080, and record screenshots.
+- [x] Evidence in `docs/evidence/QA-FIX-03.md`.
 
 ### Review and checkpoint
 
-- [ ] Same gates as Phase 1.
+- [x] Same gates as Phase 1.
 
 Checkpoint message: `fix: tidy staff login, dashboard, records toolbars, and about credits from final QA`
 

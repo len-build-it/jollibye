@@ -13,6 +13,7 @@ import jollibye.records.BookingSortField;
 import jollibye.records.PlotSortField;
 import jollibye.records.RecordsService;
 import jollibye.records.SortDirection;
+import jollibye.records.TimedResult;
 import jollibye.store.CemeteryState;
 
 import java.time.Clock;
@@ -92,5 +93,9 @@ public final class RecordsServiceChecks implements Check {
         // Direct plot status edit on unbooked plot succeeds
         service.updatePlotStatus("QUIE-R3-08", PlotStatus.OCCUPIED);
         Assert.assertEquals(PlotStatus.OCCUPIED, state.findPlot("QUIE-R3-08").status(), "Unbooked plot marked Occupied directly");
+
+        // Microsecond timing uses µs symbol
+        Assert.assertEquals("441.3 \u00B5s", new TimedResult<>(null, "Test", 441_300L).formattedDuration(),
+                "Microsecond timing formats with µs");
     }
 }

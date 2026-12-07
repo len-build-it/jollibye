@@ -134,6 +134,9 @@ public final class Notifier {
         alert.setTitle(title);
         alert.setHeaderText(title);
         alert.setContentText(message);
+        if (alert.getAlertType() == Alert.AlertType.ERROR) {
+            alert.setGraphic(null);
+        }
         DialogPane pane = alert.getDialogPane();
         if (stylesheetUrl != null) {
             pane.getStylesheets().add(stylesheetUrl);
