@@ -5,12 +5,7 @@ import jollibye.analytics.DashboardMetrics;
 import jollibye.domain.Money;
 import jollibye.store.CemeteryState;
 
-import java.time.Clock;
-import java.time.Instant;
-import java.time.ZoneOffset;
-
 public final class AnalyticsServiceChecks implements Check {
-    private static final Clock FIXED_CLOCK = Clock.fixed(Instant.parse("2026-11-25T02:50:00Z"), ZoneOffset.ofHours(8));
 
     @Override
     public String name() {
@@ -22,7 +17,7 @@ public final class AnalyticsServiceChecks implements Check {
         InMemoryDataStore store = new InMemoryDataStore();
         CemeteryState state = new CemeteryState();
         store.load(state);
-        AnalyticsService service = new AnalyticsService(state, store, FIXED_CLOCK);
+        AnalyticsService service = new AnalyticsService(state);
 
         DashboardMetrics metrics = service.compute();
         Assert.assertTrue(metrics.totalRevenue().compareTo(Money.ZERO) > 0, "Revenue from Approved/Occupied > 0");

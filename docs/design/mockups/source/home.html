@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="mock.css">
+<style>
+main { flex-direction: column; padding-bottom: 36px; }
+.hero { flex: 1.65; position: relative; overflow: hidden; border-radius: 26px; background: url(../../../../src/main/resources/jollibye/images/hero-single-plot.png) center 60%/cover; display: flex; align-items: center; padding: 0 64px; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(43,26,18,.78) 0%, rgba(43,26,18,.45) 42%, rgba(43,26,18,0) 70%); }
+.hero-copy { position: relative; max-width: 760px; color: #fff; display: flex; flex-direction: column; gap: 18px; }
+.hero h2 { font-size: clamp(48px, 4.4vw, 84px); font-weight: 800; line-height: 1.02; }
+.hero p { font-size: clamp(20px, 1.4vw, 26px); color: #FFF3DF; }
+.hero .meta { font-size: 18px; color: #FFE7A3; font-weight: 600; }
+.hero .bee { position: absolute; right: 7%; bottom: 8%; height: 62%; }
+.tiles { flex: 1; display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 24px; min-height: 0; }
+.tile { display: flex; gap: 22px; padding: 22px; align-items: stretch; min-height: 0; }
+.tile img.photo { width: 38%; object-fit: cover; border-radius: 16px; }
+.tile .body { display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: center; }
+.tile h3 { font-size: clamp(24px, 1.7vw, 32px); font-weight: 800; }
+.tile p { font-size: clamp(16px, 1vw, 19px); color: var(--muted); }
+.tile .btn { align-self: flex-start; margin-top: auto; }
+.tile.small img.icon { height: 64%; align-self: center; }
+.staff-link { position: fixed; right: 32px; bottom: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
+</style></head>
+<body>
+<div class="top"><img class="logo" src="../../../../src/main/resources/jollibye/images/logo.png"><h1>Welcome to Jollibye</h1></div>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <h2>Bida ang himlay.</h2>
+      <p>Freshly dug deals, served with a smile! What can we get started for you today?</p>
+      <button class="btn btn-primary btn-xl" style="align-self:flex-start">Start My Order
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <span class="meta">5 neighborhoods now serving &middot; browse plots, pick a row, build your combo</span>
+    </div>
+    <img class="bee" src="../../../../src/main/resources/jollibye/images/byebee-wave.png">
+  </section>
+  <section class="tiles">
+    <div class="card tile">
+      <img class="photo" src="../../../../src/main/resources/jollibye/images/hero-family-deal.png">
+      <div class="body">
+        <span class="badge badge-gold" style="align-self:flex-start">10% off for 3+ plots</span>
+        <h3>Family Meal Deal</h3>
+        <p>Keep the whole family together: 2 to 6 side-by-side plots in one bundle.</p>
+        <button class="btn btn-honey">Build Family Deal</button>
+      </div>
+    </div>
+    <div class="card tile small">
+      <div class="body">
+        <h3>Sold out?</h3>
+        <p>Join the waitlist and get a queue ticket. We call you when a spot opens.</p>
+        <button class="btn btn-secondary">Join Queue</button>
+      </div>
+      <img class="icon" src="../../../../src/main/resources/jollibye/images/byebee-sorry.png">
+    </div>
+    <div class="card tile small">
+      <div class="body">
+        <h3>About Jollibye</h3>
+        <p>Our student parody disclaimer and CC 104 credits.</p>
+        <button class="btn btn-secondary">Read About</button>
+      </div>
+      <img class="icon" src="../../../../src/main/resources/jollibye/images/byebee-celebrate.png">
+    </div>
+  </section>
+</main>
+<span class="staff-link">Staff Login</span>
+</body></html>

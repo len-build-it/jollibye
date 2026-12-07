@@ -48,9 +48,5 @@ public final class ValidatorChecks implements Check {
         Assert.assertThrows(ValidationException.class, () -> Validator.normalizePhone("contactNumber", "0917123456"), "Must be 11 digits (short)");
         Assert.assertThrows(ValidationException.class, () -> Validator.normalizePhone("contactNumber", "091712345678"), "Must be 11 digits (long)");
         Assert.assertThrows(ValidationException.class, () -> Validator.normalizePhone("contactNumber", "0917-123-4567"), "Hyphens rejected");
-
-        ValidationException negEx = Assert.assertThrows(ValidationException.class,
-                () -> Validator.requireNonNegative("price", -5L), "Negative number rejected");
-        Assert.assertEquals("price", negEx.field(), "Negative error names field");
     }
 }

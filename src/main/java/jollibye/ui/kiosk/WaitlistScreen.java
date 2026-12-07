@@ -92,6 +92,7 @@ public final class WaitlistScreen {
 
         TextField phoneField = new TextField();
         phoneField.setPromptText("0917 123 4567");
+        UiControls.applyPhoneFormatter(phoneField);
         Label phoneErr = new Label();
 
         Label subtitle = UiControls.wrapLabel(Copy.WAITLIST_SUBTITLE, "body", "muted");

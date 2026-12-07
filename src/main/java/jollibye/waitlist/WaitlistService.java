@@ -89,10 +89,6 @@ public final class WaitlistService {
         return next;
     }
 
-    public boolean hasWaiting(String sectionId) {
-        return !state.waitlistQueue(sectionId).isEmpty();
-    }
-
     public List<WaitlistEntry> queueForSection(String sectionId) {
         return List.copyOf(state.waitlistQueue(sectionId));
     }

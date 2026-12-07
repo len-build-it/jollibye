@@ -51,10 +51,10 @@ public final class RestartChecks implements Check {
             Assert.assertFalse(report2.hasWarnings(), "Clean reload in session 2: " + report2.summary());
             Assert.assertNotNull(state2.findBooking(created.id()), "Booking persisted across restart");
             Assert.assertEquals(PlotStatus.RESERVED, state2.findPlot("HILL-R4-09").status(), "Plot status persisted");
-            Assert.assertTrue(state2.hasActivity(), "Activity stack persisted");
+            Assert.assertNotNull(state2.peekActivity(), "Activity stack persisted");
 
             // Undo in session 2 works and saves!
-            ActivityService activity2 = new ActivityService(state2, store2, FIXED_CLOCK);
+            ActivityService activity2 = new ActivityService(state2, store2);
             activity2.undoLast();
             Assert.assertNull(state2.findBooking(created.id()), "Booking undone after restart");
             Assert.assertEquals(PlotStatus.AVAILABLE, state2.findPlot("HILL-R4-09").status(), "Plot freed by undo after restart");

@@ -74,13 +74,6 @@ public final class Validator {
         return compact;
     }
 
-    public static long requireNonNegative(String field, long value) {
-        if (value < 0) {
-            throw new ValidationException(field, label(field) + " cannot be negative.");
-        }
-        return value;
-    }
-
     public static int requirePositive(String field, int value) {
         if (value <= 0) {
             throw new ValidationException(field, label(field) + " must be greater than zero.");

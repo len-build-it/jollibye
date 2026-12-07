@@ -13,6 +13,7 @@ import jollibye.records.BookingSortField;
 import jollibye.records.PlotSortField;
 import jollibye.records.RecordsService;
 import jollibye.records.SortDirection;
+import jollibye.records.TimedResult;
 import jollibye.store.CemeteryState;
 
 import java.time.Clock;
@@ -36,27 +37,27 @@ public final class RecordsServiceChecks implements Check {
         RecordsService service = new RecordsService(state, store, FIXED_CLOCK);
 
         // REQ-034: linear search case-insensitive
-        List<Booking> foundAna = service.search("dela cruz");
+        List<Booking> foundAna = service.searchTimed("dela cruz").value();
         Assert.assertEquals(1, foundAna.size(), "Found Ana by buyer name");
         Assert.assertEquals("B-0042", foundAna.get(0).id(), "Matched B-0042");
-        Assert.assertEquals(1, service.search("hill-r2-07").size(), "Found by plot ID");
-        Assert.assertEquals(1, service.search("09178880042").size(), "Found by phone");
+        Assert.assertEquals(1, service.searchTimed("hill-r2-07").value().size(), "Found by plot ID");
+        Assert.assertEquals(1, service.searchTimed("09178880042").value().size(), "Found by phone");
 
         // REQ-035: binary search by ID
-        Booking byId = service.findById("B-0042");
+        Booking byId = service.findByIdTimed("B-0042").value();
         Assert.assertNotNull(byId, "Binary search finds B-0042");
         Assert.assertEquals("Ana Dela Cruz", byId.buyerName(), "Correct booking");
-        Assert.assertNull(service.findById("B-9999"), "Missing ID returns null");
+        Assert.assertNull(service.findByIdTimed("B-9999").value(), "Missing ID returns null");
 
         // REQ-036: sorting bookings (both algorithms, both directions)
-        List<Booking> byTotalMergeAsc = service.sort(BookingSortField.TOTAL, SortDirection.ASC, SortAlgorithm.MERGE);
-        List<Booking> byTotalInsAsc = service.sort(BookingSortField.TOTAL, SortDirection.ASC, SortAlgorithm.INSERTION);
+        List<Booking> byTotalMergeAsc = service.sortTimed(service.allBookings(), BookingSortField.TOTAL, SortDirection.ASC, SortAlgorithm.MERGE).value();
+        List<Booking> byTotalInsAsc = service.sortTimed(service.allBookings(), BookingSortField.TOTAL, SortDirection.ASC, SortAlgorithm.INSERTION).value();
         Assert.assertEquals(byTotalMergeAsc.size(), byTotalInsAsc.size(), "Same count");
         for (int i = 1; i < byTotalMergeAsc.size(); i++) {
             Assert.assertTrue(byTotalMergeAsc.get(i - 1).total().compareTo(byTotalMergeAsc.get(i).total()) <= 0, "Total asc order");
             Assert.assertEquals(byTotalMergeAsc.get(i).total(), byTotalInsAsc.get(i).total(), "Merge and Insertion agree");
         }
-        List<Booking> byNameDesc = service.sort(BookingSortField.BUYER_NAME, SortDirection.DESC, SortAlgorithm.INSERTION);
+        List<Booking> byNameDesc = service.sortTimed(service.allBookings(), BookingSortField.BUYER_NAME, SortDirection.DESC, SortAlgorithm.INSERTION).value();
         Assert.assertTrue(byNameDesc.get(0).buyerName().compareToIgnoreCase(byNameDesc.get(byNameDesc.size() - 1).buyerName()) >= 0, "Buyer desc");
 
         // Plot sorting
@@ -86,11 +87,15 @@ public final class RecordsServiceChecks implements Check {
 
         // Deleting a booking removes it and frees its plot
         service.deleteBooking(added.id());
-        Assert.assertNull(service.findById(added.id()), "Deleted booking removed");
+        Assert.assertNull(service.findByIdTimed(added.id()).value(), "Deleted booking removed");
         Assert.assertEquals(PlotStatus.AVAILABLE, state.findPlot("QUIE-R3-08").status(), "Deleted active booking frees plot");
 
         // Direct plot status edit on unbooked plot succeeds
         service.updatePlotStatus("QUIE-R3-08", PlotStatus.OCCUPIED);
         Assert.assertEquals(PlotStatus.OCCUPIED, state.findPlot("QUIE-R3-08").status(), "Unbooked plot marked Occupied directly");
+
+        // Microsecond timing uses µs symbol
+        Assert.assertEquals("441.3 \u00B5s", new TimedResult<>(null, "Test", 441_300L).formattedDuration(),
+                "Microsecond timing formats with µs");
     }
 }

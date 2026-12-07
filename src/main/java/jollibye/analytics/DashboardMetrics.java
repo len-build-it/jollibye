@@ -12,7 +12,6 @@ public record DashboardMetrics(
         int occupiedPlots,
         int pendingCount,
         int waitlistCount,
-        int totalBookings,
         List<SectionMetric> sectionMetrics,
         List<AddOnMetric> addOnPopularity,
         List<String> dailyRevenueLabels,

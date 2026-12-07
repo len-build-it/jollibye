@@ -43,12 +43,12 @@ public final class BookingsView {
         heading.getStyleClass().add("h2");
 
         TextField searchField = new TextField();
-        searchField.setPromptText("Linear search (ID, buyer, occupant, phone, plot)...");
-        searchField.setPrefWidth(280);
+        searchField.setPromptText("Search ID, buyer, occupant, phone, plot");
+        searchField.setPrefWidth(340);
 
         TextField findIdField = new TextField();
-        findIdField.setPromptText("Exact ID (e.g. B-0042)");
-        findIdField.setPrefWidth(170);
+        findIdField.setPromptText("Exact ID (B-0042)");
+        findIdField.setPrefWidth(185);
 
         ComboBox<BookingSortField> sortFieldBox = new ComboBox<>();
         sortFieldBox.getItems().addAll(BookingSortField.values());
@@ -143,9 +143,9 @@ public final class BookingsView {
             }
             try {
                 CancellationResult res = nav.services().records().cancelBooking(sel.id());
+                shell.select(StaffSection.BOOKINGS);
                 nav.notifier().showSuccess(Copy.bookingCancelledBanner(res.booking().id(), res.freedPlotId()));
                 promptWaitlistIfWaiting(nav, shell, res);
-                shell.select(StaffSection.BOOKINGS);
             } catch (ValidationException | PersistenceException ex) {
                 nav.notifier().showError("Could Not Cancel", ex.getMessage());
             }
@@ -161,9 +161,9 @@ public final class BookingsView {
             }
             try {
                 CancellationResult res = nav.services().records().deleteBooking(sel.id());
+                shell.select(StaffSection.BOOKINGS);
                 nav.notifier().showSuccess(Copy.bookingDeletedBanner(sel.id()));
                 promptWaitlistIfWaiting(nav, shell, res);
-                shell.select(StaffSection.BOOKINGS);
             } catch (ValidationException | PersistenceException ex) {
                 nav.notifier().showError("Could Not Delete", ex.getMessage());
             }

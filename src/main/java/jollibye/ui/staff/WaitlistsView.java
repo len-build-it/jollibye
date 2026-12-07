@@ -99,10 +99,10 @@ public final class WaitlistsView {
             }
             try {
                 WaitlistEntry front = nav.services().waitlist().offerNext(sec.id());
-                nav.notifier().showSuccess("Dequeued " + front.customerName() + " (" + front.id()
-                        + "). Complete the prefilled Pending booking for " + chosenPlot + ".");
                 showSubView.accept(StaffBookingForm.forWaitlistOffer(
                         nav, front, chosenPlot, () -> shell.select(StaffSection.BOOKINGS)));
+                nav.notifier().showSuccess("Dequeued " + front.customerName() + " (" + front.id()
+                        + "). Complete the prefilled Pending booking for " + chosenPlot + ".");
             } catch (ValidationException | PersistenceException ex) {
                 nav.notifier().showError("Could Not Offer Plot", ex.getMessage());
             }
@@ -130,7 +130,7 @@ public final class WaitlistsView {
             } else {
                 freedPlotBox.setValue(null);
             }
-            offerBtn.setDisable(entries.isEmpty());
+            offerBtn.setDisable(entries.isEmpty() || openPlots.isEmpty());
             infoLabel.setText(entries.size() + " waiting in " + sec.name() + "  |  " + openPlots.size() + " freed plot(s) ready to offer.");
         };
 

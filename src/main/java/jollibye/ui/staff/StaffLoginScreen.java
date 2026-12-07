@@ -29,7 +29,7 @@ public final class StaffLoginScreen {
         root.getStyleClass().add("kiosk");
         root.setTop(UiControls.kioskTopBar("Staff Login", nav::back, nav::goHome, null));
 
-        ImageView logo = Images.view(Images.LOGO, 220);
+        ImageView logo = Images.view(Images.LOGO, 150);
         Label heading = new Label("Back Counter Access");
         heading.getStyleClass().add("h2");
         Label sub = UiControls.wrapLabel("Authorized staff only. Enter your credentials to open the management console.", "small", "muted");
@@ -47,8 +47,8 @@ public final class StaffLoginScreen {
             UiControls.setFieldError(passField, passErr, null);
             try {
                 var session = nav.services().auth().login(userField.getText(), passField.getText());
-                nav.notifier().showSuccess(Copy.loginWelcomeBanner(session.username()));
                 nav.openStaff(StaffSection.DASHBOARD.name());
+                nav.notifier().showSuccess(Copy.loginWelcomeBanner(session.username()));
                 if (nav.services().loadReport().hasWarnings()) {
                     nav.notifier().showError("Startup Load Report",
                             "Some data issues were detected at startup:\n\n" + nav.services().loadReport().summary());
@@ -56,12 +56,8 @@ public final class StaffLoginScreen {
             } catch (ValidationException ex) {
                 if ("username".equals(ex.field())) {
                     UiControls.setFieldError(userField, userErr, ex.getMessage());
-                } else if ("password".equals(ex.field())) {
-                    UiControls.setFieldError(passField, passErr, ex.getMessage());
                 } else {
-                    UiControls.setFieldError(userField, userErr, "Check username or password.");
                     UiControls.setFieldError(passField, passErr, ex.getMessage());
-                    nav.notifier().showError("Login Failed", ex.getMessage());
                 }
             }
         };

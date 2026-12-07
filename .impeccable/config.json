@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "hard-offset-shadow",
+        "value": "*",
+        "files": [
+          "docs/design/mockups/source/*.html"
+        ],
+        "createdAt": "2026-12-06T04:36:00.606Z",
+        "reason": "Kiosk chunky press-down buttons and card edges, part of the approved fast-food visual direction"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "docs/design/mockups/source/*.html"
+        ],
+        "createdAt": "2026-12-06T04:36:00.689Z",
+        "reason": "Jollibye brand cream page background already used by the shipped kiosk"
+      }
+    ]
+  }
+}

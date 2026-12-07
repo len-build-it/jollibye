@@ -52,7 +52,7 @@ public final class PersistenceChecks implements Check {
         Assert.assertTrue(state.isSectionSoldOut("SUNR"), "SUNR must be seeded sold out");
         Assert.assertEquals(3, state.pendingQueue().size(), "3 pending bookings seeded");
         Assert.assertEquals(2, state.waitlistQueue("SUNR").size(), "2 SUNR waitlist entries seeded");
-        Assert.assertFalse(state.hasActivity(), "Activity log starts empty");
+        Assert.assertNull(state.peekActivity(), "Activity log starts empty");
 
         Booking ana = state.findBooking("B-0042");
         Assert.assertNotNull(ana, "Seeded booking B-0042 must exist");
@@ -128,7 +128,7 @@ public final class PersistenceChecks implements Check {
 
         CemeteryState reloaded = new CemeteryState();
         LoadReport report = store.load(reloaded);
-        Assert.assertEquals(List.of(TextFileDataStore.WAITLIST_FILE), report.seededFiles(), "Only missing file seeded");
+        Assert.assertFalse(report.hasWarnings(), "Missing file seeded without warnings");
         Assert.assertEquals(PlotStatus.OCCUPIED, reloaded.findPlot("HILL-R4-10").status(), "Existing plots.txt preserved");
         Assert.assertEquals(SeedData.waitlistEntries().size(), reloaded.waitlistEntries().size(), "Waitlist seeded");
     }

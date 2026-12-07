@@ -2,38 +2,47 @@ package jollibye.ui.kiosk;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
+import javafx.scene.layout.RowConstraints;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import jollibye.domain.Plot;
 import jollibye.domain.PlotStatus;
 import jollibye.domain.Section;
+import jollibye.ui.common.Images;
 import jollibye.ui.common.Navigator;
 import jollibye.ui.common.ProductCatalogUi;
 import jollibye.ui.common.UiControls;
 
 import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 
 /**
- * S04: Plot Map drawing each row from its LinkedList<Plot> in physical order (REQ-061),
- * paired with a visual Section & Selected Plot preview panel on the right.
+ * S04: Plot Map drawing each row from its LinkedList<Plot> in physical order (REQ-061).
+ * The 10x6 grid stretches to fill its card; reserved cells use a dashed honey border;
+ * the selected cell gets a red fill with white and red rings; the side panel switches
+ * cleanly between "No plot selected yet" and "Plot <ID> selected".
  */
 public final class PlotMapScreen {
     private PlotMapScreen() {
     }
 
     public static Parent build(Navigator nav, Section section) {
+        return build(nav, section, null);
+    }
+
+    /** Optional initialPlotId supports previewing the selected state directly in responsive checks. */
+    public static Parent build(Navigator nav, Section section, String initialPlotId) {
         BorderPane root = new BorderPane();
         root.getStyleClass().add("kiosk");
 
@@ -47,20 +56,39 @@ public final class PlotMapScreen {
         final Plot[] selected = {null};
         Map<String, Button> plotButtons = new HashMap<>();
 
-        Label selectedBadge = UiControls.badge("No plot selected yet", "badge-sample");
-        Label selectedDetail = UiControls.wrapLabel("Tap any blue Available plot on the row map to select your resting spot.", "small", "muted");
+        Label statusTitle = UiControls.wrapLabel("No plot selected yet");
+        statusTitle.setStyle("-fx-font-size: 19px; -fx-font-weight: 800;");
+        Label statusDetail = UiControls.wrapLabel("Tap any blue Available plot on the map.");
+        statusDetail.setStyle("-fx-font-size: 15px;");
+        VBox statusBox = new VBox(3, statusTitle, statusDetail);
+        statusBox.getStyleClass().addAll("status-box", "status-box-none");
 
-        Button continueBtn = UiControls.primaryButton("Build Your Combo →", () -> {
+        Button continueBtn = UiControls.primaryButton("Pick a plot first", () -> {
             if (selected[0] != null) {
                 nav.push(() -> CustomizeOrderScreen.build(nav, section, selected[0]));
             }
         });
+        continueBtn.getStyleClass().add("btn-xl");
         continueBtn.setMaxWidth(Double.MAX_VALUE);
         continueBtn.setDisable(true);
 
+        Runnable selectPlotAction = () -> {
+            Plot chosen = selected[0];
+            if (chosen == null) {
+                return;
+            }
+            statusBox.getStyleClass().setAll("status-box", "status-box-picked");
+            statusTitle.setText("Plot " + chosen.id() + " selected");
+            statusDetail.setText(String.format("Row %d, plot %02d. Tap another plot to change.",
+                    chosen.row(), chosen.position()));
+            continueBtn.setText("Build Combo");
+            UiControls.applyForwardArrow(continueBtn, "#FFFFFF");
+            continueBtn.setDisable(false);
+        };
+
         Label legendLabel = new Label("Legend:");
-        legendLabel.getStyleClass().add("field-label");
-        FlowPane legend = new FlowPane(10, 8,
+        legendLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: 700;");
+        HBox legend = new HBox(12,
                 legendLabel,
                 UiControls.badge("Available", "badge-available"),
                 UiControls.badge("Reserved", "badge-reserved"),
@@ -69,28 +97,62 @@ public final class PlotMapScreen {
         );
         legend.setAlignment(Pos.CENTER_LEFT);
 
-        VBox rowsBox = new VBox(12);
-        for (int rowNum : nav.services().state().sortedRowNumbers(section.id())) {
-            LinkedList<Plot> rowPlots = nav.services().state().rowsForSection(section.id()).get(rowNum);
+        List<Integer> rowNums = nav.services().state().sortedRowNumbers(section.id());
+        Map<Integer, LinkedList<Plot>> rowsMap = nav.services().state().rowsForSection(section.id());
+        int maxCols = 1;
+        for (int rowNum : rowNums) {
+            LinkedList<Plot> rowPlots = rowsMap.get(rowNum);
+            if (rowPlots != null && rowPlots.size() > maxCols) {
+                maxCols = rowPlots.size();
+            }
+        }
+
+        GridPane board = new GridPane();
+        board.setHgap(10);
+        board.setVgap(10);
+        board.setMinSize(0, 0);
+        VBox.setVgrow(board, Priority.ALWAYS);
+
+        ColumnConstraints labelCol = new ColumnConstraints();
+        labelCol.setMinWidth(66);
+        labelCol.setPrefWidth(76);
+        labelCol.setMaxWidth(84);
+        board.getColumnConstraints().add(labelCol);
+
+        for (int c = 0; c < maxCols; c++) {
+            ColumnConstraints cellCol = new ColumnConstraints();
+            cellCol.setHgrow(Priority.ALWAYS);
+            cellCol.setFillWidth(true);
+            board.getColumnConstraints().add(cellCol);
+        }
+
+        int gridRow = 0;
+        for (int rowNum : rowNums) {
+            LinkedList<Plot> rowPlots = rowsMap.get(rowNum);
             if (rowPlots == null) {
                 continue;
             }
+            RowConstraints rc = new RowConstraints();
+            rc.setVgrow(Priority.ALWAYS);
+            rc.setFillHeight(true);
+            board.getRowConstraints().add(rc);
+
             Label rowLabel = new Label("Row " + rowNum);
-            rowLabel.getStyleClass().add("field-label");
-            rowLabel.setMinWidth(68);
+            rowLabel.setStyle("-fx-font-size: 17px; -fx-font-weight: 700; -fx-text-fill: -jb-ink;");
+            board.add(rowLabel, 0, gridRow);
 
-            FlowPane rowCells = new FlowPane(8, 8);
-            rowCells.setAlignment(Pos.CENTER_LEFT);
-            HBox.setHgrow(rowCells, Priority.ALWAYS);
-
+            int col = 1;
             for (Plot plot : rowPlots) {
                 Button cell = new Button(String.format("R%d-%02d", plot.row(), plot.position()));
                 cell.getStyleClass().add("plot");
+                cell.setMaxWidth(Double.MAX_VALUE);
+                cell.setMaxHeight(110);
+                cell.setPrefWidth(0);
                 applyStatusStyle(cell, plot.status());
                 plotButtons.put(plot.id(), cell);
 
                 if (plot.status() == PlotStatus.AVAILABLE) {
-                    cell.setOnAction(e -> {
+                    Runnable pickThis = () -> {
                         if (selected[0] != null) {
                             Button prev = plotButtons.get(selected[0].id());
                             if (prev != null) {
@@ -101,63 +163,86 @@ public final class PlotMapScreen {
                         selected[0] = plot;
                         cell.getStyleClass().remove("plot-available");
                         cell.getStyleClass().add("plot-selected");
-                        selectedBadge.setText("Selected: " + plot.id());
-                        selectedBadge.getStyleClass().setAll("badge", "badge-sold-out");
-                        selectedDetail.setText("Row " + plot.row() + ", Position " + plot.position()
-                                + " in " + section.name() + ". Ready to pick a headstone & add-ons!");
-                        continueBtn.setDisable(false);
-                    });
+                        selectPlotAction.run();
+                    };
+                    cell.setOnAction(e -> pickThis.run());
+                    if (initialPlotId != null && initialPlotId.equals(plot.id())) {
+                        pickThis.run();
+                    }
                 } else {
                     cell.setDisable(true);
                 }
-                rowCells.getChildren().add(cell);
+                board.add(cell, col++, gridRow);
             }
-            HBox rowStrip = new HBox(12, rowLabel, rowCells);
-            rowStrip.setAlignment(Pos.CENTER_LEFT);
-            rowsBox.getChildren().add(rowStrip);
+            gridRow++;
         }
 
-        VBox mapCard = UiControls.card(legend, new Separator(), rowsBox);
+        VBox mapCard = new VBox(12, legend, board);
+        mapCard.getStyleClass().add("card");
+        mapCard.setStyle("-fx-padding: 18px 22px;");
+        mapCard.setMinSize(0, 0);
         HBox.setHgrow(mapCard, Priority.ALWAYS);
 
-        VBox sideCard = buildSectionPreviewPanel(section, selectedBadge, selectedDetail, continueBtn);
+        VBox highlightsBox = new VBox(4);
+        StackPane sidePhoto = Images.responsiveCoverPane(
+                ProductCatalogUi.section(section.id()).imagePath(), 480, 260, 14, 0.50);
+        VBox sideCard = buildSectionPreviewPanel(section, sidePhoto, highlightsBox, statusBox, continueBtn);
 
-        HBox body = new HBox(24, mapCard, sideCard);
-        body.setPadding(new Insets(20, 36, 28, 36));
-        body.setAlignment(Pos.TOP_LEFT);
+        HBox body = new HBox(22, mapCard, sideCard);
+        body.setPadding(new Insets(18, 32, 20, 32));
+        body.setMinSize(0, 0);
 
-        ScrollPane scroll = UiControls.cleanScroll(body);
-        root.setCenter(scroll);
+        root.heightProperty().addListener((obs, o, newH) -> {
+            double h = newH.doubleValue();
+            boolean compact = h <= 800;
+            body.setPadding(compact ? new Insets(12, 28, 14, 28) : new Insets(22, 32, 24, 32));
+            mapCard.setStyle(compact ? "-fx-padding: 12px 18px;" : "-fx-padding: 20px 26px;");
+            board.setVgap(compact ? 7 : 12);
+            board.setHgap(compact ? 8 : 12);
+            highlightsBox.setVisible(!compact);
+            highlightsBox.setManaged(!compact);
+            double photoH = compact ? 116 : 176;
+            sidePhoto.setMinHeight(photoH);
+            sidePhoto.setPrefHeight(photoH);
+            sidePhoto.setMaxHeight(photoH);
+            continueBtn.setStyle(compact ? "-fx-font-size: 19px; -fx-min-height: 66px; -fx-padding: 0 18px;" : "");
+        });
+        root.widthProperty().addListener((obs, o, newW) -> {
+            double w = newW.doubleValue();
+            double sideW = Math.max(320, Math.min(420, w * 0.225));
+            sideCard.setMinWidth(sideW);
+            sideCard.setPrefWidth(sideW);
+            sideCard.setMaxWidth(sideW);
+        });
+
+        root.setCenter(body);
         return root;
     }
 
     private static VBox buildSectionPreviewPanel(
-            Section section, Label selectedBadge, Label selectedDetail, Button continueBtn
+            Section section, StackPane photo, VBox highlights, VBox statusBox, Button continueBtn
     ) {
         ProductCatalogUi.SectionMeta meta = ProductCatalogUi.section(section.id());
-        Node visual = ProductCatalogUi.sectionVisual(section.id(), 286, 134, 12);
+        photo.setMinHeight(120);
+        photo.setPrefHeight(136);
+        photo.setMaxHeight(180);
 
-        Label secTitle = UiControls.wrapLabel(section.name(), "h3");
+        Label secTitle = UiControls.wrapLabel(section.name());
+        secTitle.setStyle("-fx-font-size: 25px; -fx-font-weight: 800; -fx-text-fill: -jb-ink;");
         Label price = new Label("Base lot: " + section.basePrice().format());
-        price.getStyleClass().addAll("body-l", "price-red");
-        Label tagline = UiControls.wrapLabel(meta.tagline(), "caption");
+        price.setStyle("-fx-font-size: 23px; -fx-font-weight: 800; -fx-text-fill: -jb-red;");
 
-        VBox highlights = new VBox(4);
         for (String h : meta.highlights()) {
-            Label item = UiControls.wrapLabel("•  " + h, "caption");
-            item.setStyle("-fx-text-fill: -jb-ink;");
+            Label item = UiControls.wrapLabel("•  " + h, "small", "muted");
             highlights.getChildren().add(item);
         }
 
-        VBox card = UiControls.card(
-                visual, secTitle, price, tagline, highlights,
-                new Separator(), selectedBadge, selectedDetail, continueBtn
-        );
-        card.setSpacing(10);
-        card.setStyle("-fx-padding: 16px;");
-        card.setPrefWidth(322);
-        card.setMinWidth(300);
-        card.setMaxWidth(340);
+        VBox card = new VBox(10, photo, secTitle, price, highlights, new Separator(), statusBox, UiControls.spacer(), continueBtn);
+        card.getStyleClass().add("card");
+        card.setStyle("-fx-padding: 18px;");
+        card.setMinWidth(320);
+        card.setPrefWidth(340);
+        card.setMaxWidth(420);
         return card;
     }
 

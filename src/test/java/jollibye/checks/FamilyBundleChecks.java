@@ -28,7 +28,7 @@ public final class FamilyBundleChecks implements Check {
         FamilyBundle single = FamilyBundle.fromBookings(List.of(one));
         Assert.assertEquals(1, single.plotCount(), "1-plot count");
         Assert.assertEquals(one.total(), single.totalPrice(), "1-plot total");
-        Assert.assertNull(single.root().next(), "1-plot chain tail is null");
+        Assert.assertEquals(List.of(one), single.bookings(), "1-plot chain holds only the lead booking");
 
         // 3 plots with 10% discount on section base price (140,000 -> 126,000 + 18,000 Granite = 144,000 each)
         List<Booking> threeBookings = new ArrayList<>();

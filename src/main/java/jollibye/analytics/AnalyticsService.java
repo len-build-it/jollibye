@@ -9,9 +9,7 @@ import jollibye.domain.Plot;
 import jollibye.domain.PlotStatus;
 import jollibye.domain.Section;
 import jollibye.store.CemeteryState;
-import jollibye.store.DataStore;
 
-import java.time.Clock;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -23,10 +21,8 @@ import java.util.Objects;
 public final class AnalyticsService {
     private final CemeteryState state;
 
-    public AnalyticsService(CemeteryState state, DataStore store, Clock clock) {
+    public AnalyticsService(CemeteryState state) {
         this.state = Objects.requireNonNull(state, "state must not be null");
-        Objects.requireNonNull(store, "store must not be null");
-        Objects.requireNonNull(clock, "clock must not be null");
     }
 
     public DashboardMetrics compute() {
@@ -36,21 +32,13 @@ public final class AnalyticsService {
         int occupiedPlots = 0;
 
         Map<String, String> plotToSection = new HashMap<>();
-        Map<String, int[]> sectionPlotCounts = new HashMap<>();
-        for (Section s : state.sections()) {
-            sectionPlotCounts.put(s.id(), new int[3]); // [available, reserved, occupied]
-        }
         for (Plot p : state.plots()) {
             plotToSection.put(p.id(), p.sectionId());
-            int[] counts = sectionPlotCounts.computeIfAbsent(p.sectionId(), k -> new int[3]);
             if (p.status() == PlotStatus.AVAILABLE) {
-                counts[0]++;
                 availablePlots++;
             } else if (p.status() == PlotStatus.RESERVED) {
-                counts[1]++;
                 reservedPlots++;
             } else {
-                counts[2]++;
                 occupiedPlots++;
             }
         }
@@ -81,9 +69,8 @@ public final class AnalyticsService {
 
         List<SectionMetric> sectionMetrics = new ArrayList<>();
         for (Section s : state.sections()) {
-            int[] c = sectionPlotCounts.getOrDefault(s.id(), new int[3]);
             sectionMetrics.add(new SectionMetric(
-                    s.id(), s.name(), c[0] + c[1] + c[2], c[0], c[1], c[2],
+                    s.id(),
                     bookingsBySection.getOrDefault(s.id(), 0),
                     revenueBySection.getOrDefault(s.id(), Money.ZERO)
             ));
@@ -112,7 +99,6 @@ public final class AnalyticsService {
                 occupiedPlots,
                 state.pendingQueue().size(),
                 state.waitlistEntries().size(),
-                state.bookings().size(),
                 List.copyOf(sectionMetrics),
                 List.copyOf(sortedAddOns),
                 List.copyOf(dailyLabels),

@@ -1,39 +1,49 @@
 # Jollibye - CC 104 Final Project Documentation
 
 Created: 2026-11-25T11:02:30+08:00
-Updated: 2026-12-05T18:10:00+08:00
-Revision: 2
-Status: Draft for Len to review before PDF export
+Updated: 2026-12-07T07:25:00+08:00
+Revision: 3
+Status: Draft for Len to review; the Word and PDF files are built from this file with the college capstone template layout and 1.5 line spacing
 Writing standard: ASD-STE100 Simplified Technical English (short sentences, active voice, one topic for each sentence)
 
 ## 1. Cover page
 
-**Jollibye: A Cemetery Plot Reservation and Management Kiosk**
+The cover page follows the college capstone template (`Nov2026Capstone-Template-1.docx`).
+Each line below is one centered, bold line on the cover.
 
-"A service to die for." - "Bida ang himlay."
-
-| Item | Value |
-| --- | --- |
-| Institution | [Insert university or college name] |
-| Department or program | [Insert department or program] |
-| Course | CC 104 - Data Structures and Algorithms |
-| Instructor | [Insert instructor name] |
-| Date of submission | [Insert date] |
-
-| Group member | Role |
-| --- | --- |
-| [Member name] | Development |
-| [Member name] | Development |
-| [Member name] | Documentation and Presentation |
-| [Member name] | Visual Design |
-
-Student parody notice: Jollibye is an original student project for CC 104.
-It is not affiliated with, sponsored by, or endorsed by a real company.
-All names, records, and telephone numbers in this document are fictional.
+- Jollibye: A Fast-Food Parody Cemetery Kiosk for Plot Reservation and Record Management, in Java and JavaFX
+- A Final Project by
+- Lenard Angelo Olajay
+- Jan Aris Andrade
+- Charles Francis Dela Ostia
+- Rutherford Balandra
+- Kenji Alvarez Neuvo
+- Submitted to the College of Computer Studies
+- Aklan State University - Kalibo
+- In Partial Fulfillment
+- of the Requirements for the Course
+- CC 104 - Data Structures and Algorithms
+- December 2026
 
 ## 2. Project title
 
 **Jollibye: A Fast-Food Parody Cemetery Kiosk for Plot Reservation and Record Management, in Java and JavaFX**
+
+The tagline of the kiosk is "A service to die for." and the slogan is "Bida ang himlay."
+
+Student parody notice: Jollibye is an original student project for CC 104.
+It is not affiliated with, sponsored by, or endorsed by a real company.
+All customer names, records, and telephone numbers in this document are fictional.
+
+The project team has five members.
+
+| Member | Role |
+| --- | --- |
+| Lenard Angelo Olajay | Team Lead |
+| Jan Aris Andrade | Contributor |
+| Charles Francis Dela Ostia | Contributor |
+| Rutherford Balandra | Design |
+| Kenji Alvarez Neuvo | Contributor |
 
 ## 3. Introduction and background
 
@@ -47,7 +57,7 @@ Jollibye solves these problems with one standalone desktop application.
 The application uses Java 21 and JavaFX, from the BellSoft Liberica Full JDK 21.
 It shows the cemetery as a cheerful fast-food self-service kiosk.
 This parody makes the classroom demonstration easy to remember.
-The mascot is Bye-Bee, an original bee with a halo and angel wings.
+The mascot is Bye-Bee, a cheerful bee with a striped diner cap, a red bow tie, and white gloves.
 
 The application has two types of users:
 
@@ -116,7 +126,7 @@ The user cannot type the total.
 | --- | --- | --- |
 | Login Page | Staff Login screen | S12 |
 | Dashboard | Staff analytics dashboard, and the kiosk home screen for customers | S13, S02 |
-| Navigation Menu | Staff side menu, and the kiosk home tiles and step bar | S14, S02 |
+| Navigation Menu | Staff side menu, and the kiosk home cards and step bar | S14, S02 |
 | Input Forms | Customize order form, waitlist form, and staff booking form | S05, S10, S17 |
 | Data Table | Bookings, Plots, Pending Approvals, Waitlists, and Activity Log tables | S15, S18 to S21 |
 | Search Bar | Linear search box and "Find by ID" box on the Bookings and Plots screens | S15, S18 |
@@ -149,12 +159,14 @@ The staff screens use a dark side menu and dense tables, like a back-office dash
 The column headers in the tables do not sort the data.
 The staff use the sort controls, which call our own sort algorithms.
 
-The logo, the Bye-Bee mascot, and the product photos are original images in `src/main/resources/jollibye/images/` and `src/main/java/jollibye/ui/kiosk/`.
+The logo, the Bye-Bee mascot, and the product photos are in `src/main/resources/jollibye/images/`.
+The team made these images with an AI image generator.
+They do not copy a real logo, mascot, or photo.
 The live headstone preview draws the customer's epitaph on the photo of the selected headstone.
 
 ### 6.2 Screenshots
 
-We captured these screenshots from the real JavaFX screens at 1920 by 1080 pixels on 2026-12-05.
+We captured these screenshots from the real JavaFX screens at 1920 by 1080 pixels on 2026-12-06.
 A capture tool drove the real screens with the seed data and the in-memory store.
 The data in the screenshots is fictional.
 
@@ -162,11 +174,11 @@ The data in the screenshots is fictional.
 
 ![S01 Attract screen](../evidence/screenshots/S01-attract.png)
 
-**S01 Attract screen.** The kiosk shows this screen when nobody uses it. A tap opens the home screen. The "Staff Login" link is in the bottom corner.
+**S01 Attract screen.** The kiosk shows this screen when nobody uses it. A photo of the memorial park fills the screen. A card in the center shows the logo with Bye-Bee, the slogan, the tagline, and the "Dying to see you! Tap to start." button. A tap opens the home screen. The "Staff Login" link is in the bottom-right corner.
 
 ![S02 Home screen](../evidence/screenshots/S02-home.png)
 
-**S02 Home screen.** This is the customer dashboard and navigation menu. The tiles open Browse Plots, Family Meal Deal, Join Waitlist, and About.
+**S02 Home screen.** This is the customer dashboard and navigation menu. The large photo banner at the top has the "Start My Order" button, which opens the plot menu board. The three cards below it open the Family Meal Deal, the waitlist ("Join Queue"), and the About screen. The "Staff Login" link is in the bottom-right corner.
 
 ![S03 Plot menu board](../evidence/screenshots/S03-plot-menu.png)
 
@@ -178,15 +190,15 @@ The data in the screenshots is fictional.
 
 ![S05 Customize order](../evidence/screenshots/S05-customize.png)
 
-**S05 Customize order.** The customer selects a headstone, writes an epitaph, and adds optional add-ons. The Order Tray on the right side shows the running total.
+**S05 Customize order.** The screen has three columns. In the left column, the customer selects a headstone and writes an optional epitaph. The ribbons below the preview give epitaph ideas. In the middle column, the customer adds optional add-ons. The Order Tray in the right column shows the running total.
 
 ![S06 Live order summary](../evidence/screenshots/S06-order-summary.png)
 
-**S06 Live order summary.** When the customer selects Marble and two add-ons, the tray and the total change immediately. The headstone preview shows the epitaph on the marble headstone.
+**S06 Live order summary.** When the customer selects Marble and two add-ons, the check boxes, the tray, and the total change immediately. The headstone preview shows the epitaph on the marble headstone.
 
 ![S07 Family Meal Deal builder](../evidence/screenshots/S07-family-deal.png)
 
-**S07 Family Meal Deal builder.** The customer selects a section and a number of plots. The system shows only runs of adjacent available plots in one row. For 4 plots, the 10% discount applies.
+**S07 Family Meal Deal builder.** The family order has 4 steps: Pick Plots, Build Combo, Family Details, and Review. The customer selects a section and a number of plots. The system walks the Linked List of each row and shows only runs of adjacent available plots. The row strip shows the row from head to tail: "YOURS" marks the selected plots, "ON HOLD" marks reserved plots, and "OPEN" marks available plots. For 4 plots, the 10% discount applies.
 
 ![S08 Order confirmation](../evidence/screenshots/S08-order-confirm.png)
 

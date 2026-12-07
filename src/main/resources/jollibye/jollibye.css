@@ -58,24 +58,24 @@
 .clean-scroll > .corner { -fx-background-color: transparent; }
 
 /* ---------- Type scale ---------- */
-.h-display { -fx-font-size: 56px; -fx-font-weight: 800; -fx-text-fill: -jb-ink; }
-.h1        { -fx-font-size: 38px; -fx-font-weight: 800; -fx-text-fill: -jb-ink; }
-.h2        { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -jb-ink; }
-.h3        { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: -jb-ink; }
-.body-l    { -fx-font-size: 18px; -fx-text-fill: -jb-ink; }
-.body      { -fx-font-size: 16px; -fx-text-fill: -jb-ink; }
-.small     { -fx-font-size: 14px; -fx-text-fill: -jb-ink; }
-.caption   { -fx-font-size: 13px; -fx-text-fill: -jb-muted; }
-.muted     { -fx-text-fill: -jb-muted; }
-.price-red { -fx-text-fill: -jb-red; -fx-font-weight: 800; }
+.h1          { -fx-font-size: 38px; -fx-font-weight: 800; -fx-text-fill: -jb-ink; }
+.kiosk-title { -fx-font-size: 32px; -fx-font-weight: 700; -fx-text-fill: -jb-ink; }
+.h2          { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -jb-ink; }
+.h3          { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: -jb-ink; }
+.body-l      { -fx-font-size: 18px; -fx-text-fill: -jb-ink; }
+.body        { -fx-font-size: 16px; -fx-text-fill: -jb-ink; }
+.small       { -fx-font-size: 14px; -fx-text-fill: -jb-ink; }
+.caption     { -fx-font-size: 13px; -fx-text-fill: -jb-muted; }
+.muted       { -fx-text-fill: -jb-muted; }
+.price-red   { -fx-text-fill: -jb-red; -fx-font-weight: 800; }
 .order-number { -fx-font-size: 76px; -fx-font-weight: 800; -fx-text-fill: -jb-red; }
 
 /* ---------- Surfaces ---------- */
 .card {
     -fx-background-color: -jb-surface;
-    -fx-background-radius: 20px;
+    -fx-background-radius: 22px;
     -fx-padding: 22px;
-    -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.09), 12, 0, 0, 3);
+    -fx-effect: dropshadow(gaussian, rgba(43,26,18,0.08), 18, 0, 0, 6);
 }
 .card-s {
     -fx-background-color: -jb-line-soft, -jb-surface;
@@ -86,19 +86,20 @@
 }
 .kiosk-bar {
     -fx-background-color: -jb-surface;
-    -fx-min-height: 76px;
-    -fx-padding: 10px 36px;
-    -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.08), 8, 0, 0, 2);
+    -fx-min-height: 96px;
+    -fx-pref-height: 96px;
+    -fx-max-height: 96px;
+    -fx-padding: 0 32px;
+    -fx-effect: dropshadow(gaussian, rgba(43,26,18,0.06), 8, 0, 0, 2);
 }
 
-/* POS selectable product cards (headstones, add-ons, menu items) */
+/* POS selectable product cards (headstones, add-on rows) */
 .pos-card {
     -fx-background-color: -jb-line, -jb-surface;
     -fx-background-insets: 0, 2;
-    -fx-background-radius: 18px, 16px;
-    -fx-padding: 14px;
+    -fx-background-radius: 16px, 14px;
+    -fx-padding: 10px;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.07), 8, 0, 0, 2);
 }
 .pos-card:hover {
     -fx-background-color: -jb-honey-edge, -jb-surface;
@@ -106,41 +107,138 @@
 .pos-card-selected {
     -fx-background-color: -jb-red, -jb-red-soft;
     -fx-background-insets: 0, 3;
-    -fx-background-radius: 18px, 15px;
-    -fx-effect: dropshadow(gaussian, rgba(199,37,62,0.18), 12, 0, 0, 4);
+    -fx-background-radius: 16px, 13px;
 }
 
-/* Stepper bar for guided POS flow */
+/* Add-on tappable row checkbox box */
+.addon-check {
+    -fx-min-width: 40px;
+    -fx-pref-width: 40px;
+    -fx-max-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+    -fx-background-color: -jb-surface;
+    -fx-background-radius: 10px;
+    -fx-border-color: -jb-line-strong;
+    -fx-border-width: 2.5px;
+    -fx-border-radius: 10px;
+}
+.addon-check-on {
+    -fx-background-color: -jb-red;
+    -fx-border-color: -jb-red;
+}
+
+/* Family deal honey shortcut tile in S03 filter row */
+.deal-link {
+    -fx-min-height: 64px;
+    -fx-pref-height: 64px;
+    -fx-background-color: -jb-honey-soft;
+    -fx-background-radius: 16px;
+    -fx-border-color: -jb-honey-edge;
+    -fx-border-width: 2px;
+    -fx-border-radius: 16px;
+    -fx-padding: 0 10px 0 8px;
+    -fx-cursor: hand;
+}
+.deal-link:hover {
+    -fx-background-color: -jb-honey;
+}
+.deal-link-go {
+    -fx-min-width: 44px;
+    -fx-pref-width: 44px;
+    -fx-max-width: 44px;
+    -fx-min-height: 44px;
+    -fx-pref-height: 44px;
+    -fx-max-height: 44px;
+    -fx-background-color: -jb-honey;
+    -fx-background-radius: 999px;
+}
+
+/* Flat numbered-circle stepper bar */
 .stepper-bar {
     -fx-background-color: -jb-sand;
-    -fx-padding: 10px 36px;
-    -fx-border-color: transparent transparent -jb-line transparent;
+    -fx-min-height: 70px;
+    -fx-pref-height: 70px;
+    -fx-max-height: 70px;
+    -fx-padding: 0 32px;
 }
-.step-pill {
-    -fx-font-size: 14px;
-    -fx-font-weight: 600;
-    -fx-padding: 6px 16px;
+.step-dot {
+    -fx-min-width: 36px;
+    -fx-pref-width: 36px;
+    -fx-max-width: 36px;
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+    -fx-max-height: 36px;
+    -fx-background-color: -jb-cream;
     -fx-background-radius: 999px;
-    -fx-background-color: -jb-surface;
+    -fx-border-color: -jb-line-strong;
+    -fx-border-width: 2px;
+    -fx-border-radius: 999px;
+}
+.step-dot-text {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
     -fx-text-fill: -jb-muted;
 }
-.step-pill-active {
+.step-dot-active {
     -fx-background-color: -jb-red;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
+    -fx-border-color: -jb-red;
 }
-.step-pill-done {
-    -fx-background-color: -jb-success-soft;
+.step-dot-active .step-dot-text {
+    -fx-text-fill: white;
+}
+.step-dot-done {
+    -fx-background-color: -jb-success;
+    -fx-border-color: -jb-success;
+}
+.step-label {
+    -fx-font-size: 17px;
+    -fx-font-weight: normal;
+    -fx-text-fill: -jb-muted;
+}
+.step-label-active {
+    -fx-font-weight: 700;
+    -fx-text-fill: -jb-ink;
+}
+.step-label-done {
+    -fx-font-weight: 600;
     -fx-text-fill: -jb-success;
-    -fx-font-weight: bold;
+}
+.step-line {
+    -fx-background-color: -jb-line-strong;
+    -fx-min-height: 2px;
+    -fx-pref-height: 2px;
+    -fx-max-height: 2px;
+}
+.step-line-done {
+    -fx-background-color: -jb-success;
 }
 
-/* ---------- Buttons (kiosk: 52px tall, staff: 40px) ---------- */
+/* Status callout box on S04 Plot Map side panel */
+.status-box {
+    -fx-background-radius: 14px;
+    -fx-padding: 12px 16px;
+}
+.status-box-none {
+    -fx-background-color: -jb-halo-sky;
+}
+.status-box-none .label {
+    -fx-text-fill: -jb-sky-deep;
+}
+.status-box-picked {
+    -fx-background-color: -jb-red-soft;
+}
+.status-box-picked .label {
+    -fx-text-fill: -jb-red;
+}
+
+/* ---------- Buttons (kiosk: 64px tall, staff: 40px) ---------- */
 .button {
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-    -fx-min-height: 52px;
-    -fx-padding: 0 26px;
+    -fx-font-size: 19px;
+    -fx-font-weight: 700;
+    -fx-min-height: 64px;
+    -fx-padding: 0 28px;
     -fx-background-radius: 999px;
     -fx-cursor: hand;
     -fx-text-fill: -jb-ink;
@@ -148,25 +246,45 @@
 .button.btn-primary {
     -fx-background-color: -jb-red-pressed, -jb-red;
     -fx-background-insets: 0, 0 0 4 0;
+    -fx-background-radius: 999px;
     -fx-text-fill: white;
 }
 .button.btn-primary:pressed { -fx-background-insets: 0, 4 0 0 0; }
+.button.btn-primary:disabled {
+    -fx-opacity: 1.0;
+    -fx-background-color: -jb-cancelled;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999px;
+    -fx-border-color: -jb-line-strong;
+    -fx-border-width: 2px;
+    -fx-border-style: segments(7, 5);
+    -fx-border-radius: 999px;
+    -fx-text-fill: -jb-muted;
+    -fx-effect: none;
+}
 .button.btn-accent {
     -fx-background-color: -jb-honey-edge, -jb-honey;
     -fx-background-insets: 0, 0 0 4 0;
+    -fx-background-radius: 999px;
     -fx-text-fill: -jb-ink;
 }
 .button.btn-accent:pressed { -fx-background-insets: 0, 4 0 0 0; }
 .button.btn-secondary {
-    -fx-background-color: -jb-line, -jb-surface;
+    -fx-background-color: -jb-line-strong, -jb-surface;
     -fx-background-insets: 0, 2;
+    -fx-background-radius: 999px;
     -fx-text-fill: -jb-ink;
 }
 .button.btn-ghost { -fx-background-color: transparent; -fx-text-fill: -jb-ink; }
 .button.btn-danger { -fx-background-color: -jb-error; -fx-text-fill: white; }
+.button.btn-xl {
+    -fx-min-height: 76px;
+    -fx-font-size: 23px;
+    -fx-padding: 0 32px;
+}
 .button.btn-compact {
     -fx-font-size: 15px;
-    -fx-min-height: 40px;
+    -fx-min-height: 44px;
     -fx-padding: 0 18px;
 }
 .button:disabled { -fx-opacity: 0.72; -fx-background-color: -jb-cancelled; -fx-text-fill: -jb-muted; }
@@ -178,18 +296,19 @@
     -fx-padding: 0 16px;
     -fx-background-radius: 10px;
 }
-.staff .button.btn-primary { -fx-background-color: -jb-red; -fx-background-insets: 0; -fx-text-fill: white; }
+.staff .button.btn-primary { -fx-background-color: -jb-red; -fx-background-insets: 0; -fx-text-fill: white; -fx-background-radius: 10px; }
+.staff .button.btn-primary:disabled { -fx-background-color: -jb-cancelled; -fx-text-fill: -jb-muted; -fx-background-radius: 10px; -fx-border-radius: 10px; }
 .staff .button.btn-secondary { -fx-background-color: -jb-line-strong, -jb-surface; -fx-background-insets: 0, 1; -fx-background-radius: 10px, 9px; -fx-text-fill: -jb-ink; }
 .staff .button.btn-danger { -fx-background-color: -jb-error; -fx-text-fill: white; }
 
 /* ---------- Inputs ---------- */
-.label.field-label { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -jb-ink; }
+.label.field-label { -fx-font-size: 17px; -fx-font-weight: 700; -fx-text-fill: -jb-ink; }
 .text-field, .text-area, .combo-box, .date-picker {
-    -fx-font-size: 17px;
-    -fx-pref-height: 48px;
+    -fx-font-size: 18px;
+    -fx-pref-height: 58px;
     -fx-background-color: -jb-line, -jb-surface;
     -fx-background-insets: 0, 2;
-    -fx-background-radius: 12px, 10px;
+    -fx-background-radius: 14px, 12px;
     -fx-padding: 0 16px;
     -fx-text-fill: -jb-ink;
     -fx-prompt-text-fill: -jb-muted;
@@ -200,14 +319,15 @@
 .text-field:focused, .text-area:focused {
     -fx-background-color: -jb-halo-sky, -jb-sky-deep, -jb-surface;
     -fx-background-insets: -3, 0, 2;
-    -fx-background-radius: 15px, 12px, 10px;
+    -fx-background-radius: 17px, 14px, 12px;
 }
 .text-field:error, .text-area:error {
     -fx-background-color: -jb-error, #FFFBFA;
 }
-.label.help { -fx-font-size: 13px; -fx-text-fill: -jb-muted; }
+.label.help { -fx-font-size: 14px; -fx-text-fill: -jb-muted; }
 .label.field-error { -fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: -jb-error; }
 
+.staff .label.field-label { -fx-font-size: 15px; }
 .staff .text-field, .staff .combo-box, .staff .date-picker {
     -fx-font-size: 14px;
     -fx-pref-height: 40px;
@@ -219,12 +339,13 @@
 .staff .text-area { -fx-font-size: 14px; -fx-pref-height: 78px; }
 .staff .text-field:error { -fx-background-color: -jb-error, -jb-surface; -fx-background-insets: 0, 2; }
 
-/* Choice chips & filter tabs */
+/* Choice chips & filter tabs (kiosk: 64px tall) */
 .toggle-button.chip {
-    -fx-font-size: 15px;
+    -fx-font-size: 18px;
     -fx-font-weight: 600;
-    -fx-min-height: 44px;
-    -fx-padding: 0 18px;
+    -fx-min-height: 64px;
+    -fx-pref-height: 64px;
+    -fx-padding: 0 24px;
     -fx-background-color: -jb-line, -jb-surface;
     -fx-background-insets: 0, 2;
     -fx-background-radius: 999px;
@@ -236,60 +357,137 @@
     -fx-text-fill: -jb-red;
 }
 
-.button.idea-chip {
-    -fx-font-size: 13px;
-    -fx-font-weight: 600;
-    -fx-min-height: 34px;
-    -fx-padding: 0 14px;
-    -fx-background-color: -jb-honey-edge, -jb-honey-soft;
-    -fx-background-insets: 0, 1;
-    -fx-background-radius: 999px;
-    -fx-text-fill: -jb-ink;
+/* Wreath ribbon epitaph buttons (at least 64px tall) */
+.button.ribbon-btn {
+    -fx-min-height: 64px;
+    -fx-pref-height: 68px;
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
     -fx-cursor: hand;
 }
-.button.idea-chip:hover { -fx-background-color: -jb-honey-edge, -jb-honey; }
+.button.ribbon-fallback {
+    -fx-background-color: #F3ECDF;
+    -fx-border-color: #C9A227;
+    -fx-border-width: 2px 0 2px 0;
+    -fx-padding: 0 22px;
+}
+.button.ribbon-fallback-on {
+    -fx-background-color: -jb-red;
+    -fx-border-color: -jb-honey;
+    -fx-border-width: 2px 0 2px 0;
+    -fx-padding: 0 22px;
+}
 
 /* ---------- Badges ---------- */
 .badge {
     -fx-font-size: 13px;
-    -fx-font-weight: bold;
-    -fx-padding: 4px 12px;
+    -fx-font-weight: 700;
+    -fx-padding: 5px 12px;
     -fx-background-radius: 999px;
 }
-.badge-available { -fx-background-color: -jb-sky-deep, white; -fx-background-insets: 0, 2; -fx-text-fill: -jb-sky-deep; }
-.badge-reserved  { -fx-background-color: -jb-honey; -fx-text-fill: -jb-ink; }
+.badge-available {
+    -fx-background-color: -jb-sky-deep, white;
+    -fx-background-insets: 0, 2;
+    -fx-text-fill: -jb-sky-deep;
+}
+.badge-reserved {
+    -fx-background-color: -jb-honey-soft;
+    -fx-border-color: -jb-honey-edge;
+    -fx-border-width: 2px;
+    -fx-border-style: segments(5, 3);
+    -fx-border-radius: 999px;
+    -fx-padding: 3px 10px;
+    -fx-text-fill: -jb-pending-text;
+}
 .badge-occupied  { -fx-background-color: -jb-occupied; -fx-text-fill: white; }
 .badge-sold-out  { -fx-background-color: -jb-red; -fx-text-fill: white; }
 .badge-pending   { -fx-background-color: -jb-honey-soft; -fx-text-fill: -jb-pending-text; }
 .badge-approved  { -fx-background-color: -jb-success-soft; -fx-text-fill: -jb-success; }
 .badge-cancelled { -fx-background-color: -jb-cancelled; -fx-text-fill: -jb-occupied; }
-.badge-sample    { -fx-background-color: -jb-halo-sky; -fx-text-fill: -jb-sky-deep; -fx-font-size: 12px; }
-.badge-gold      { -fx-background-color: -jb-honey; -fx-text-fill: -jb-ink; -fx-font-size: 12px; }
+.badge-sample    { -fx-background-color: -jb-halo-sky; -fx-text-fill: -jb-sky-deep; }
+.badge-gold      { -fx-background-color: -jb-honey; -fx-text-fill: -jb-ink; }
 
-/* ---------- Plot map cells ---------- */
+/* ---------- Plot map cells (at least 64px tall) ---------- */
 .button.plot {
-    -fx-min-width: 66px; -fx-min-height: 58px;
-    -fx-font-size: 14px;
-    -fx-background-radius: 12px;
-    -fx-padding: 0 6px;
+    -fx-min-width: 60px;
+    -fx-min-height: 64px;
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-background-radius: 14px;
+    -fx-padding: 0 4px;
 }
-.button.plot-available { -fx-background-color: -jb-sky-deep, white; -fx-background-insets: 0, 2; -fx-text-fill: -jb-sky-deep; }
-.button.plot-reserved  { -fx-background-color: -jb-honey; -fx-text-fill: -jb-ink; }
-.button.plot-occupied  { -fx-background-color: -jb-occupied; -fx-text-fill: white; }
-.button.plot-selected  { -fx-background-color: -jb-red, white, -jb-red; -fx-background-insets: -6, -3, 0; -fx-background-radius: 16px, 14px, 12px; -fx-text-fill: white; }
+.button.plot-available {
+    -fx-background-color: -jb-sky-deep, white;
+    -fx-background-insets: 0, 2.5;
+    -fx-background-radius: 14px, 11.5px;
+    -fx-text-fill: -jb-sky-deep;
+}
+.button.plot-reserved {
+    -fx-opacity: 1.0;
+    -fx-background-color: -jb-honey-soft;
+    -fx-background-insets: 0;
+    -fx-background-radius: 14px;
+    -fx-border-color: -jb-honey-edge;
+    -fx-border-width: 2.5px;
+    -fx-border-style: segments(6, 4);
+    -fx-border-radius: 14px;
+    -fx-text-fill: -jb-pending-text;
+}
+.button.plot-occupied {
+    -fx-opacity: 1.0;
+    -fx-background-color: -jb-occupied;
+    -fx-background-radius: 14px;
+    -fx-text-fill: white;
+}
+.button.plot-selected {
+    -fx-background-color: -jb-red, white, -jb-red;
+    -fx-background-insets: -5, -2.5, 0;
+    -fx-background-radius: 18px, 16px, 14px;
+    -fx-text-fill: white;
+}
+
+/* Kitchen order rail strip */
+.rail-wrap {
+    -fx-background-color: -jb-cream;
+    -fx-background-radius: 18px;
+    -fx-border-color: -jb-line-soft;
+    -fx-border-width: 2px;
+    -fx-border-radius: 18px;
+    -fx-padding: 12px 16px;
+}
+.rail-tag {
+    -fx-background-color: -jb-ink;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+    -fx-padding: 3px 8px;
+    -fx-background-radius: 5px;
+}
+.ticket-stamp {
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+    -fx-padding: 2px 7px;
+    -fx-border-width: 2.5px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
 
 /* ---------- Staff side menu ---------- */
 .side-menu { -fx-background-color: -jb-ink; -fx-pref-width: 236px; -fx-min-width: 224px; -fx-padding: 20px 14px; -fx-spacing: 6px; }
 .side-menu .button {
     -fx-background-color: transparent;
+    -fx-background-insets: 0;
     -fx-text-fill: #F6EADB;
     -fx-font-size: 15px;
     -fx-min-height: 42px;
+    -fx-pref-height: 42px;
+    -fx-max-height: 42px;
     -fx-padding: 0 14px;
     -fx-alignment: center-left;
     -fx-background-radius: 10px;
 }
-.side-menu .button.active { -fx-background-color: -jb-honey; -fx-text-fill: -jb-ink; }
+.side-menu .button.active { -fx-background-color: -jb-honey; -fx-background-insets: 0; -fx-text-fill: -jb-ink; }
 
 /* ---------- Tables ---------- */
 .table-view {
@@ -327,12 +525,11 @@
     -fx-effect: dropshadow(gaussian, rgba(43,26,18,0.35), 48, 0, 0, 18);
 }
 .dialog-pane > .content.label { -fx-font-size: 16px; -fx-text-fill: -jb-ink; -fx-wrap-text: true; }
-.scrim { -fx-background-color: rgba(43,26,18,0.55); }
 
 /* Segmented control for sort direction and algorithm */
 .segmented { -fx-background-color: -jb-sand; -fx-background-radius: 10px; -fx-padding: 3px; -fx-spacing: 4px; }
-.segmented .toggle-button { -fx-background-color: transparent; -fx-text-fill: -jb-occupied; -fx-font-size: 13px; -fx-font-weight: 600; -fx-background-radius: 8px; -fx-min-height: 34px; -fx-padding: 0 12px; }
-.segmented .toggle-button:selected { -fx-background-color: white; -fx-text-fill: -jb-ink; -fx-effect: dropshadow(gaussian, rgba(59,31,14,0.15), 3, 0, 0, 1); }
+.segmented .toggle-button { -fx-background-color: transparent; -fx-background-insets: 0; -fx-text-fill: -jb-occupied; -fx-font-size: 13px; -fx-font-weight: 600; -fx-background-radius: 8px; -fx-min-height: 34px; -fx-pref-height: 34px; -fx-max-height: 34px; -fx-padding: 0 12px; }
+.segmented .toggle-button:selected { -fx-background-color: -jb-line-strong, white; -fx-background-insets: 0, 1; -fx-background-radius: 8px, 7px; -fx-text-fill: -jb-ink; }
 
 /* Charts: brand colors, matching the plot map legend (available, reserved, occupied). */
 .chart { CHART_COLOR_1: -jb-halo-line; CHART_COLOR_2: -jb-honey; CHART_COLOR_3: -jb-occupied; }

@@ -38,11 +38,6 @@ public final class SqlExporter {
         this.outFile = outFile;
     }
 
-    /** Returns the absolute path of the SQL output file (shown in the Staff Dashboard). */
-    public Path outFile() {
-        return outFile.toAbsolutePath();
-    }
-
     /**
      * Writes a complete, re-runnable SQL INSERT script for all current records.
      * Silently returns on any I/O error so a failed export never crashes the app.

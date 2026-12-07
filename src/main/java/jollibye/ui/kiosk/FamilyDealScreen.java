@@ -4,23 +4,19 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.ToggleButton;
-import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.StackPane;
+import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
 import jollibye.domain.Catalog;
 import jollibye.domain.Money;
 import jollibye.domain.Plot;
 import jollibye.domain.Section;
+import jollibye.domain.ValidationException;
 import jollibye.domain.Validator;
-import jollibye.ui.common.Copy;
 import jollibye.ui.common.Navigator;
 import jollibye.ui.common.UiControls;
 
@@ -28,8 +24,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * S07: Guided 2-step Family Meal Deal builder selecting 2 to 6 adjacent plots from a row LinkedList
- * with wrapping plot-count chips, visual combo builder, live headstone preview, and Order Tray (REQ-064, D-10, D-11).
+ * S07: Four-step Family Meal Deal builder (Pick Plots -> Build Combo -> Family Details -> Review).
+ * Step 1 delegates to FamilyPlotPickerPane with OrderRailStrip; Step 2 reuses ComboBuilderPane's
+ * three-column S05 layout; Step 3 shows family contact/occupant details; Step 4 opens OrderConfirmScreen.
  */
 public final class FamilyDealScreen {
     private FamilyDealScreen() {
@@ -42,133 +39,74 @@ public final class FamilyDealScreen {
         final int[] currentStep = {1};
         VBox topArea = new VBox();
 
-        Label subtitle = UiControls.wrapLabel(Copy.FAMILY_SUBTITLE, "body", "muted");
-
-        ComboBox<Section> sectionBox = new ComboBox<>();
-        sectionBox.setMaxWidth(Double.MAX_VALUE);
-        sectionBox.getItems().addAll(nav.services().state().sections());
-        sectionBox.setConverter(new javafx.util.StringConverter<>() {
-            @Override
-            public String toString(Section s) {
-                return s == null ? "" : s.name() + " (" + s.id() + ") - " + s.basePrice().format();
-            }
-
-            @Override
-            public Section fromString(String s) {
-                return null;
-            }
-        });
-        Section defaultSection = nav.services().state().findSection("FAMT");
-        if (defaultSection == null && !sectionBox.getItems().isEmpty()) {
-            defaultSection = sectionBox.getItems().get(0);
-        }
-        sectionBox.setValue(defaultSection);
-
-        ToggleGroup countGroup = new ToggleGroup();
-        FlowPane countBar = new FlowPane(10, 10);
-        countBar.setAlignment(Pos.CENTER_LEFT);
-        final int[] plotCount = {4};
-        for (int n = Catalog.FAMILY_DEAL_MIN_PLOTS; n <= Catalog.FAMILY_DEAL_MAX_PLOTS; n++) {
-            ToggleButton tb = new ToggleButton(n + " Plots" + (n >= 3 ? " (10% off)" : ""));
-            tb.getStyleClass().add("chip");
-            tb.setToggleGroup(countGroup);
-            tb.setUserData(n);
-            if (n == 4) {
-                tb.setSelected(true);
-            }
-            countBar.getChildren().add(tb);
-        }
-
-        ComboBox<List<Plot>> runBox = new ComboBox<>();
-        runBox.setMaxWidth(Double.MAX_VALUE);
-        runBox.setConverter(new javafx.util.StringConverter<>() {
-            @Override
-            public String toString(List<Plot> plots) {
-                if (plots == null || plots.isEmpty()) {
-                    return "";
-                }
-                Plot first = plots.get(0);
-                Plot last = plots.get(plots.size() - 1);
-                return "Row " + first.row() + ": " + first.id() + " to " + last.id() + " (" + plots.size() + " adjacent plots)";
-            }
-
-            @Override
-            public List<Plot> fromString(String s) {
-                return null;
-            }
-        });
-        Label runErr = new Label();
-
         PricePanel pricePanel = new PricePanel();
         final ComboBuilderPane[] comboHolder = new ComboBuilderPane[1];
+        final FamilyPlotPickerPane[] pickerHolder = new FamilyPlotPickerPane[1];
 
-        Runnable updatePrice = () -> {
-            Section sec = sectionBox.getValue();
-            List<Plot> chosen = runBox.getValue();
-            if (sec == null || comboHolder[0] == null) {
-                return;
-            }
-            String summary = (chosen == null || chosen.isEmpty())
-                    ? "No adjacent run for " + plotCount[0] + " plots in " + sec.name()
-                    : chosen.get(0).id() + " .. " + chosen.get(chosen.size() - 1).id() + " (" + chosen.size() + " plots)";
-            comboHolder[0].setPlotReference(chosen == null || chosen.isEmpty() ? sec.id() : chosen.get(0).id() + " .. " + chosen.get(chosen.size() - 1).id());
-            pricePanel.update(sec, summary, plotCount[0],
-                    comboHolder[0].selectedHeadstone(), comboHolder[0].selectedAddOns());
-        };
-
-        Runnable refreshRuns = () -> {
-            Section sec = sectionBox.getValue();
-            runBox.getItems().clear();
-            if (sec != null) {
-                List<List<Plot>> runs = nav.services().booking().findAdjacentAvailableRuns(sec.id(), plotCount[0]);
-                runBox.getItems().addAll(runs);
-                if (!runs.isEmpty()) {
-                    runBox.setValue(runs.get(0));
-                    UiControls.setFieldError(runBox, runErr, null);
-                } else {
-                    runBox.setValue(null);
-                    UiControls.setFieldError(runBox, runErr,
-                            "No " + plotCount[0] + " adjacent available plots left in " + sec.name() + ". Try another section or count.");
-                }
-            }
-            updatePrice.run();
-        };
-
-        ComboBuilderPane comboPane = new ComboBuilderPane("FAMT", updatePrice);
-        comboHolder[0] = comboPane;
-        CustomizationForm guestForm = new CustomizationForm(true, comboPane::setOccupantPreview);
-
-        sectionBox.setOnAction(e -> refreshRuns.run());
-        runBox.setOnAction(e -> updatePrice.run());
-        countGroup.selectedToggleProperty().addListener((obs, oldT, newT) -> {
-            if (newT == null && oldT != null) {
-                oldT.setSelected(true);
-            } else if (newT != null) {
-                plotCount[0] = (Integer) newT.getUserData();
-                refreshRuns.run();
-            }
-        });
-        refreshRuns.run();
-
-        Label countTitle = new Label("How many adjacent plots?");
-        countTitle.getStyleClass().add("field-label");
-        VBox selectorCard = UiControls.card(
-                subtitle,
-                UiControls.fieldGroup("Section", sectionBox, new Label(), null),
-                new VBox(6, countTitle, countBar),
-                UiControls.fieldGroup("Available Adjacent Plots (Row LinkedList)", runBox, runErr,
-                        "Found by walking each row's LinkedList in physical order.")
-        );
-
-        VBox step1Content = new VBox(18, selectorCard, comboPane.view());
-        StackPane leftHost = new StackPane(step1Content);
-        HBox.setHgrow(leftHost, Priority.ALWAYS);
-
-        Button primaryBtn = UiControls.primaryButton("Next: Family Details →", () -> { });
+        Button primaryBtn = UiControls.primaryArrowButton("Next: Build Combo", () -> { });
+        primaryBtn.getStyleClass().add("btn-xl");
         primaryBtn.setMaxWidth(Double.MAX_VALUE);
 
-        Button backStepBtn = UiControls.secondaryButton("<- Back to Bundle", () -> { });
+        Button backStepBtn = UiControls.secondaryBackButton("Back to Plots", () -> { });
         backStepBtn.setMaxWidth(Double.MAX_VALUE);
+
+        Runnable updateTray = () -> {
+            if (pickerHolder[0] == null || comboHolder[0] == null) {
+                return;
+            }
+            Section sec = pickerHolder[0].selectedSection();
+            List<Plot> chosen = pickerHolder[0].selectedRun();
+            int count = pickerHolder[0].plotCount();
+            if (sec == null) {
+                return;
+            }
+            boolean hasRun = chosen != null && !chosen.isEmpty();
+            String summary = hasRun
+                    ? chosen.get(0).id() + " to " + shortPos(chosen.get(chosen.size() - 1)) + " · " + chosen.size() + " plots"
+                    : "No adjacent run for " + count + " plots in " + sec.name();
+            comboHolder[0].setPlotReference(hasRun
+                    ? chosen.get(0).id() + " .. " + chosen.get(chosen.size() - 1).id()
+                    : sec.id());
+
+            if (currentStep[0] == 1) {
+                pricePanel.update(sec, hasRun ? summary : "No plots selected", hasRun ? count : 0,
+                        null, null, "Headstone and add-ons come next");
+                primaryBtn.setDisable(!hasRun);
+            } else {
+                pricePanel.update(sec, summary, count,
+                        comboHolder[0].selectedHeadstone(), comboHolder[0].selectedAddOns());
+                primaryBtn.setDisable(false);
+            }
+        };
+
+        ComboBuilderPane comboPane = new ComboBuilderPane("FAMT", updateTray);
+        comboHolder[0] = comboPane;
+        FamilyPlotPickerPane picker = new FamilyPlotPickerPane(nav, updateTray);
+        pickerHolder[0] = picker;
+        CustomizationForm guestForm = new CustomizationForm(true, comboPane::setOccupantPreview);
+
+        GridPane comboColumns = new GridPane();
+        comboColumns.setHgap(18);
+        comboColumns.setMinSize(0, 0);
+        HBox.setHgrow(comboColumns, Priority.ALWAYS);
+        ColumnConstraints colA = new ColumnConstraints();
+        colA.setPercentWidth(58);
+        colA.setHgrow(Priority.ALWAYS);
+        ColumnConstraints colB = new ColumnConstraints();
+        colB.setPercentWidth(42);
+        colB.setHgrow(Priority.ALWAYS);
+        comboColumns.getColumnConstraints().addAll(colA, colB);
+        RowConstraints fullRow = new RowConstraints();
+        fullRow.setPercentHeight(100);
+        fullRow.setVgrow(Priority.ALWAYS);
+        comboColumns.getRowConstraints().add(fullRow);
+        comboColumns.add(comboPane.leftColumn(), 0, 0);
+        comboColumns.add(comboPane.middleColumn(), 1, 0);
+
+        VBox step3Wrap = new VBox(guestForm.view());
+        step3Wrap.setAlignment(Pos.TOP_CENTER);
+        step3Wrap.setMinWidth(0);
+        HBox.setHgrow(step3Wrap, Priority.ALWAYS);
 
         Button clearBtn = UiControls.secondaryButton("Clear Fields", () -> {
             comboPane.reset();
@@ -177,121 +115,166 @@ public final class FamilyDealScreen {
         });
         clearBtn.setMaxWidth(Double.MAX_VALUE);
 
-        ScrollPane[] scrollRef = new ScrollPane[1];
+        VBox rightCol = new VBox(14, pricePanel.view(), UiControls.spacer(), primaryBtn, backStepBtn, clearBtn);
+        rightCol.setAlignment(Pos.TOP_CENTER);
+        rightCol.setMinWidth(290);
+        rightCol.setPrefWidth(350);
+        rightCol.setMaxWidth(420);
+
+        HBox body = new HBox(20, picker.view(), rightCol);
+        body.setPadding(new Insets(18, 32, 20, 32));
+        body.setMinSize(0, 0);
+
+        Runnable[] showStep1Ref = new Runnable[1];
+        Runnable[] showStep2Ref = new Runnable[1];
 
         Runnable rebuildTop = () -> topArea.getChildren().setAll(
-                UiControls.kioskTopBar("Family Meal Deal Builder",
-                        () -> {
-                            if (currentStep[0] == 2) {
-                                currentStep[0] = 1;
-                                leftHost.getChildren().setAll(step1Content);
-                                primaryBtn.setText("Next: Family Details →");
-                                backStepBtn.setVisible(false);
-                                backStepBtn.setManaged(false);
-                                if (scrollRef[0] != null) {
-                                    scrollRef[0].setVvalue(0);
-                                }
-                                topArea.getChildren().set(1, UiControls.stepperBar(1, "Pick Plots & Combo", "Family Details", "Review"));
-                            } else {
-                                nav.back();
-                            }
-                        },
-                        nav::goHome,
-                        nav::recordLogoClick),
-                UiControls.stepperBar(currentStep[0], "Pick Plots & Combo", "Family Details", "Review")
+                UiControls.kioskTopBar("Family Meal Deal Builder", () -> {
+                    if (currentStep[0] == 3) { showStep2Ref[0].run(); }
+                    else if (currentStep[0] == 2) { showStep1Ref[0].run(); }
+                    else { nav.back(); }
+                }, nav::goHome, nav::recordLogoClick),
+                UiControls.stepperBar(currentStep[0], "Pick Plots", "Build Combo", "Family Details", "Review")
         );
 
         Runnable showStep1 = () -> {
             currentStep[0] = 1;
-            leftHost.getChildren().setAll(step1Content);
-            primaryBtn.setText("Next: Family Details →");
+            body.getChildren().setAll(picker.view(), rightCol);
+            primaryBtn.setText("Next: Build Combo");
+            UiControls.applyForwardArrow(primaryBtn, "#FFFFFF");
             backStepBtn.setVisible(false);
             backStepBtn.setManaged(false);
+            updateTray.run();
             rebuildTop.run();
-            if (scrollRef[0] != null) {
-                scrollRef[0].setVvalue(0);
-            }
         };
+        showStep1Ref[0] = showStep1;
 
         Runnable showStep2 = () -> {
-            List<Plot> chosen = runBox.getValue();
+            List<Plot> chosen = picker.selectedRun();
             if (chosen == null || chosen.size() < Catalog.FAMILY_DEAL_MIN_PLOTS) {
-                UiControls.setFieldError(runBox, runErr, "Please choose an available adjacent plot group.");
+                picker.showMissingRunError();
                 nav.notifier().showErrorBanner("Please pick a section with enough adjacent available plots.");
                 return;
             }
+            nav.notifier().clearBanner();
+            currentStep[0] = 2;
+            body.getChildren().setAll(comboColumns, rightCol);
+            primaryBtn.setText("Next: Family Details");
+            UiControls.applyForwardArrow(primaryBtn, "#FFFFFF");
+            backStepBtn.setText("Back to Plots");
+            backStepBtn.setVisible(true);
+            backStepBtn.setManaged(true);
+            updateTray.run();
+            rebuildTop.run();
+        };
+        showStep2Ref[0] = showStep2;
+
+        Runnable showStep3 = () -> {
             if (!comboPane.validateEpitaph()) {
                 nav.notifier().showErrorBanner("Please fix the epitaph before continuing.");
                 return;
             }
             nav.notifier().clearBanner();
-            currentStep[0] = 2;
-            leftHost.getChildren().setAll(guestForm.view());
-            primaryBtn.setText("Review Family Deal →");
+            currentStep[0] = 3;
+            body.getChildren().setAll(step3Wrap, rightCol);
+            primaryBtn.setText("Review Family Deal");
+            UiControls.applyForwardArrow(primaryBtn, "#FFFFFF");
+            backStepBtn.setText("Back to Combo");
             backStepBtn.setVisible(true);
             backStepBtn.setManaged(true);
+            updateTray.run();
             rebuildTop.run();
-            if (scrollRef[0] != null) {
-                scrollRef[0].setVvalue(0);
-            }
         };
 
-        backStepBtn.setOnAction(e -> showStep1.run());
+        backStepBtn.setOnAction(e -> { if (currentStep[0] == 3) { showStep2.run(); } else { showStep1.run(); } });
         primaryBtn.setOnAction(e -> {
-            if (currentStep[0] == 1) {
-                showStep2.run();
-                return;
-            }
-            List<Plot> chosen = runBox.getValue();
-            if (chosen == null || chosen.size() < Catalog.FAMILY_DEAL_MIN_PLOTS) {
-                showStep1.run();
-                return;
-            }
-            if (!guestForm.validateAll(false) || !comboPane.validateEpitaph()) {
-                nav.notifier().showErrorBanner("Please fix the highlighted fields before continuing.");
-                return;
-            }
-            nav.notifier().clearBanner();
-            Section sec = sectionBox.getValue();
-            Money total = pricePanel.update(sec, chosen.get(0).id() + " .. " + chosen.get(chosen.size() - 1).id(),
-                    chosen.size(), comboPane.selectedHeadstone(), comboPane.selectedAddOns());
-            List<String> occupants = parseOccupants(guestForm.occupantText(), chosen.size());
-            OrderDraft draft = new OrderDraft(
-                    sec, chosen,
-                    Validator.requireText("buyerName", guestForm.buyerName()),
-                    Validator.normalizePhone("contactNumber", guestForm.contactNumber()),
-                    occupants,
-                    comboPane.selectedHeadstone(),
-                    Validator.validateEpitaph(comboPane.epitaph()),
-                    comboPane.selectedAddOns(),
-                    chosen.size() >= Catalog.FAMILY_DISCOUNT_MIN_PLOTS,
-                    total
-            );
-            nav.push(() -> OrderConfirmScreen.build(nav, draft));
+            if (currentStep[0] == 1) { showStep2.run(); }
+            else if (currentStep[0] == 2) { showStep3.run(); }
+            else { submitFamilyDeal(nav, picker.selectedSection(), picker.selectedRun(), comboPane, guestForm, pricePanel, showStep1); }
         });
 
-        VBox rightCol = new VBox(14, pricePanel.view(), primaryBtn, backStepBtn, clearBtn);
-        rightCol.setAlignment(Pos.TOP_CENTER);
-
-        HBox body = new HBox(24, leftHost, rightCol);
-        body.setPadding(new Insets(20, 36, 32, 36));
-        body.setAlignment(Pos.TOP_LEFT);
-
-        ScrollPane scroll = UiControls.cleanScroll(body);
-        scrollRef[0] = scroll;
+        root.heightProperty().addListener((obs, o, newH) -> {
+            boolean compact = newH.doubleValue() <= 800;
+            picker.setCompact(compact);
+            comboPane.setCompact(compact);
+            pricePanel.setCompact(compact);
+            body.setPadding(compact ? new Insets(12, 24, 14, 24) : new Insets(22, 32, 24, 32));
+            body.setSpacing(compact ? 16 : 22);
+            comboColumns.setHgap(compact ? 14 : 22);
+            rightCol.setSpacing(compact ? 10 : 14);
+            primaryBtn.setStyle(compact ? "-fx-font-size: 19px; -fx-min-height: 66px; -fx-padding: 0 18px;" : "");
+        });
+        root.widthProperty().addListener((obs, o, newW) -> {
+            double w = newW.doubleValue();
+            double rightW = Math.max(280, Math.min(410, w * 0.22));
+            rightCol.setMinWidth(rightW);
+            rightCol.setPrefWidth(rightW);
+            rightCol.setMaxWidth(rightW);
+        });
 
         showStep1.run();
         root.setTop(topArea);
-        root.setCenter(scroll);
+        root.setCenter(body);
         return root;
     }
 
+    private static void submitFamilyDeal(
+            Navigator nav, Section sec, List<Plot> chosen, ComboBuilderPane comboPane,
+            CustomizationForm guestForm, PricePanel pricePanel, Runnable fallbackToStep1
+    ) {
+        if (chosen == null || chosen.size() < Catalog.FAMILY_DEAL_MIN_PLOTS) {
+            fallbackToStep1.run();
+            return;
+        }
+        if (!guestForm.validateAll(false) || !comboPane.validateEpitaph()) {
+            nav.notifier().showErrorBanner("Please fix the highlighted fields before continuing.");
+            return;
+        }
+        List<String> occupants;
+        try {
+            occupants = parseOccupants(guestForm.occupantText(), chosen.size());
+        } catch (ValidationException ex) {
+            guestForm.setOccupantError(ex.getMessage());
+            nav.notifier().showErrorBanner("Please fix the highlighted fields before continuing.");
+            return;
+        }
+        nav.notifier().clearBanner();
+        Money total = pricePanel.update(sec,
+                chosen.get(0).id() + " to " + shortPos(chosen.get(chosen.size() - 1)) + " · " + chosen.size() + " plots",
+                chosen.size(), comboPane.selectedHeadstone(), comboPane.selectedAddOns());
+        OrderDraft draft = new OrderDraft(
+                sec, chosen,
+                Validator.requireText("buyerName", guestForm.buyerName()),
+                Validator.normalizePhone("contactNumber", guestForm.contactNumber()),
+                occupants,
+                comboPane.selectedHeadstone(),
+                Validator.validateEpitaph(comboPane.epitaph()),
+                comboPane.selectedAddOns(),
+                chosen.size() >= Catalog.FAMILY_DISCOUNT_MIN_PLOTS,
+                total
+        );
+        nav.push(() -> OrderConfirmScreen.build(nav, draft));
+    }
+
+    private static String shortPos(Plot plot) {
+        return String.format("R%d-%02d", plot.row(), plot.position());
+    }
+
     private static List<String> parseOccupants(String raw, int count) {
+        List<String> entered = new ArrayList<>();
+        if (raw != null && !raw.isBlank()) {
+            for (String part : raw.split(",", -1)) {
+                String trimmed = part.trim();
+                if (!trimmed.isEmpty()) { entered.add(trimmed); }
+            }
+        }
+        if (entered.size() > count) {
+            throw new ValidationException("occupantName",
+                    "You entered " + entered.size() + " names for " + count + " plots.");
+        }
         List<String> result = new ArrayList<>(count);
-        String[] parts = raw == null || raw.isBlank() ? new String[0] : raw.split(",");
         for (int i = 0; i < count; i++) {
-            String name = i < parts.length ? parts[i].trim() : "";
-            result.add(name.isEmpty() ? "To be determined" : name);
+            result.add(i < entered.size() ? entered.get(i) : "To be determined");
         }
         return result;
     }

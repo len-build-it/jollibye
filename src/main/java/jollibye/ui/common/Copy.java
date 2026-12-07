@@ -9,8 +9,6 @@ public final class Copy {
     public static final String SLOGAN = "Bida ang himlay.";
     public static final String TAGLINE = "A service to die for.";
     public static final String ATTRACT_CTA = "Dying to see you! Tap to start.";
-    public static final String DISCLAIMER_SHORT =
-            "Student project parody for CC 104. Not affiliated with or endorsed by any real company.";
     public static final String DISCLAIMER_FULL =
             "Jollibye is a fictional cemetery point-of-sale kiosk built as a student final project for CC 104 "
                     + "(Data Structures and Algorithms). It is an original classroom parody and is not affiliated with, "

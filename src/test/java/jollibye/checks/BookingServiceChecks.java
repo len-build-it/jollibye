@@ -43,7 +43,7 @@ public final class BookingServiceChecks implements Check {
         Assert.assertEquals(Money.ofPesos(206_500), placed.total(), "185k + 18k + 3.5k");
         Assert.assertEquals(PlotStatus.RESERVED, state.findPlot("HILL-R4-01").status(), "Plot becomes Reserved");
         Assert.assertEquals(pendingBefore + 1, state.pendingQueue().size(), "Added to pending queue");
-        Assert.assertTrue(state.hasActivity(), "Activity pushed");
+        Assert.assertNotNull(state.peekActivity(), "Activity pushed");
         Assert.assertEquals(1, store.saveCount(), "Saved once");
 
         // Double-booking same plot fails

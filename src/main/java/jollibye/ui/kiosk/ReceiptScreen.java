@@ -10,6 +10,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
+import jollibye.domain.AddOn;
 import jollibye.domain.Booking;
 import jollibye.domain.FamilyBundle;
 import jollibye.ui.common.Copy;
@@ -27,14 +28,29 @@ public final class ReceiptScreen {
     }
 
     public static Parent forBooking(Navigator nav, Booking booking) {
-        String detail = "Plot " + booking.plotId() + "  |  Buyer: " + booking.buyerName()
-                + "  |  Headstone: " + booking.headstone().displayName();
+        String addOns = booking.addOns().isEmpty()
+                ? "None"
+                : booking.addOns().stream().map(AddOn::displayName).collect(Collectors.joining(", "));
+        String detail = "Plot " + booking.plotId()
+                + "  |  Buyer: " + booking.buyerName()
+                + "  |  Occupant: " + booking.occupantName()
+                + "\nHeadstone: " + booking.headstone().displayName()
+                + "  |  Add-Ons: " + addOns;
         return build(nav, booking.id(), detail, booking.total().format(), null);
     }
 
     public static Parent forFamilyBundle(Navigator nav, FamilyBundle bundle) {
+        Booking lead = bundle.bookings().get(0);
         String plots = bundle.bookings().stream().map(Booking::plotId).collect(Collectors.joining(", "));
-        String detail = "Family Meal Deal (" + bundle.plotCount() + " plots): " + plots;
+        String occupants = bundle.bookings().stream().map(Booking::occupantName).collect(Collectors.joining(", "));
+        String addOns = lead.addOns().isEmpty()
+                ? "None"
+                : lead.addOns().stream().map(AddOn::displayName).collect(Collectors.joining(", "));
+        String detail = "Family Meal Deal (" + bundle.plotCount() + " plots): " + plots
+                + "\nBuyer: " + lead.buyerName()
+                + "  |  Occupants: " + occupants
+                + "\nHeadstone: " + lead.headstone().displayName()
+                + "  |  Add-Ons: " + addOns;
         String recursionNote = "Calculated recursively over the " + bundle.plotCount() + "-node bundle tree.";
         return build(nav, bundle.bundleId(), detail, bundle.totalPrice().format(), recursionNote);
     }

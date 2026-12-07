@@ -10,19 +10,16 @@ import jollibye.store.CemeteryState;
 import jollibye.store.DataStore;
 import jollibye.store.RecordSnapshot;
 
-import java.time.Clock;
 import java.util.List;
 import java.util.Objects;
 
 public final class ActivityService {
     private final CemeteryState state;
     private final DataStore store;
-    private final Clock clock;
 
-    public ActivityService(CemeteryState state, DataStore store, Clock clock) {
+    public ActivityService(CemeteryState state, DataStore store) {
         this.state = Objects.requireNonNull(state, "state must not be null");
         this.store = Objects.requireNonNull(store, "store must not be null");
-        this.clock = Objects.requireNonNull(clock, "clock must not be null");
     }
 
     public List<ActivityEntry> entriesNewestFirst() {
@@ -31,10 +28,6 @@ public final class ActivityService {
 
     public ActivityEntry peekLast() {
         return state.peekActivity();
-    }
-
-    public boolean hasEntries() {
-        return state.hasActivity();
     }
 
     public ActivityEntry undoLast() {
@@ -156,9 +149,5 @@ public final class ActivityService {
         if (plot != null) {
             plot.setStatus(status);
         }
-    }
-
-    public Clock clock() {
-        return clock;
     }
 }

@@ -8,8 +8,7 @@ import java.util.List;
 
 /**
  * UI-only product descriptions, highlights, and image mapping for the Jollibye POS kiosk.
- * Automatically uses AI-generated PNGs when present under /jollibye/images/ and falls back
- * to pure-Java ProductArtwork previews otherwise.
+ * Product photos live under /jollibye/images/.
  */
 public final class ProductCatalogUi {
     private ProductCatalogUi() {
@@ -79,32 +78,19 @@ public final class ProductCatalogUi {
     }
 
     public static Node sectionVisual(String sectionId, double width, double height, double radius) {
-        var photo = Images.coverFrame(section(sectionId).imagePath(), width, height, radius);
-        return photo != null ? photo : ProductArtwork.sectionArt(sectionId, width, height, radius);
+        return Images.coverFrame(section(sectionId).imagePath(), width, height, radius);
     }
 
     public static Node headstoneVisual(Headstone headstone, double width, double height, double radius) {
-        var photo = Images.fitFrame(headstone(headstone).imagePath(), width, height, radius);
-        return photo != null ? photo : ProductArtwork.headstoneArt(headstone, width, height, radius);
+        return Images.fitFrame(headstone(headstone).imagePath(), width, height, radius);
     }
 
     public static Node addOnVisual(AddOn addOn, double width, double height, double radius) {
-        var photo = Images.fitFrame(addOn(addOn).imagePath(), width, height, radius);
-        return photo != null ? photo : ProductArtwork.addOnArt(addOn, width, height, radius);
+        return Images.fitFrame(addOn(addOn).imagePath(), width, height, radius);
     }
 
     public static Node heroVisual(boolean familyDeal, double width, double height, double radius) {
-        String primary = familyDeal ? Images.HERO_FAMILY_DEAL : Images.HERO_SINGLE_PLOT;
-        var photo = Images.coverFrame(primary, width, height, radius);
-        if (photo != null) {
-            return photo;
-        }
-        String fallbackImg = familyDeal ? Images.SECTION_FAMT : Images.SECTION_HILL;
-        var secPhoto = Images.coverFrame(fallbackImg, width, height, radius);
-        if (secPhoto != null) {
-            return secPhoto;
-        }
-        return ProductArtwork.sectionArt(familyDeal ? "FAMT" : "HILL", width, height, radius);
+        return Images.coverFrame(familyDeal ? Images.HERO_FAMILY_DEAL : Images.HERO_SINGLE_PLOT, width, height, radius);
     }
 
     public record SectionMeta(String imagePath, String badgeText, String badgeStyle, String tagline, List<String> highlights) {

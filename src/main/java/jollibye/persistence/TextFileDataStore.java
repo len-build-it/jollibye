@@ -36,10 +36,6 @@ public final class TextFileDataStore implements DataStore {
         this.dataDir = dataDir;
     }
 
-    public Path dataDir() {
-        return dataDir;
-    }
-
     @Override
     public LoadReport load(CemeteryState state) {
         LoadReport report = new LoadReport();
@@ -101,7 +97,6 @@ public final class TextFileDataStore implements DataStore {
     ) {
         Path file = dataDir.resolve(fileName);
         if (!Files.exists(file)) {
-            report.addSeededFile(fileName);
             return new ArrayList<>(seedSupplier.get());
         }
         List<T> records = new ArrayList<>();

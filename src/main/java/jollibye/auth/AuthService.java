@@ -2,8 +2,6 @@ package jollibye.auth;
 
 import jollibye.domain.ValidationException;
 import jollibye.domain.Validator;
-import jollibye.store.CemeteryState;
-import jollibye.store.DataStore;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -19,9 +17,7 @@ public final class AuthService {
     private final Clock clock;
     private StaffSession currentSession;
 
-    public AuthService(CemeteryState state, DataStore store, Clock clock) {
-        Objects.requireNonNull(state, "state must not be null");
-        Objects.requireNonNull(store, "store must not be null");
+    public AuthService(Clock clock) {
         this.clock = Objects.requireNonNull(clock, "clock must not be null");
     }
 

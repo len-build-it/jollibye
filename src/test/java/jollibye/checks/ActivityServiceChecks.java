@@ -36,7 +36,7 @@ public final class ActivityServiceChecks implements Check {
         ApprovalService approvalService = new ApprovalService(state, store, FIXED_CLOCK);
         RecordsService recordsService = new RecordsService(state, store, FIXED_CLOCK);
         WaitlistService waitlistService = new WaitlistService(state, store, FIXED_CLOCK);
-        ActivityService activityService = new ActivityService(state, store, FIXED_CLOCK);
+        ActivityService activityService = new ActivityService(state, store);
 
         // 1. Undo ADD
         Booking added = bookingService.placeOrder("HILL-R4-02", "Test One", "09170001111", "Occ One",

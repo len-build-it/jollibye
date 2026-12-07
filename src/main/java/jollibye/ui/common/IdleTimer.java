@@ -26,8 +26,4 @@ public final class IdleTimer {
     public void restart() {
         timer.playFromStart();
     }
-
-    public void stop() {
-        timer.stop();
-    }
 }

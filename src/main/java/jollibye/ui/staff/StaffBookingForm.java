@@ -89,6 +89,7 @@ public final class StaffBookingForm {
         TextField buyerField = new TextField();
         Label buyerErr = new Label();
         TextField contactField = new TextField();
+        UiControls.applyPhoneFormatter(contactField);
         Label contactErr = new Label();
         TextField occupantField = new TextField();
         Label occupantErr = new Label();
@@ -205,8 +206,8 @@ public final class StaffBookingForm {
                             plotBox.getValue(), buyerField.getText(), contactField.getText(), occupantField.getText(),
                             headstoneBox.getValue(), epitaphArea.getText(), chosen, statusBox.getValue());
                 }
-                nav.notifier().showSuccess(Copy.bookingSavedBanner(saved.id()));
                 onDone.run();
+                nav.notifier().showSuccess(Copy.bookingSavedBanner(saved.id()));
             } catch (ValidationException ex) {
                 switch (ex.field()) {
                     case "plotId" -> UiControls.setFieldError(plotBox, plotErr, ex.getMessage());

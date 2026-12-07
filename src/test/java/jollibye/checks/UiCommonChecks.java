@@ -31,6 +31,6 @@ public final class UiCommonChecks implements Check {
         Assert.assertEquals("Bida ang himlay.", Copy.SLOGAN, "Slogan D-08");
         Assert.assertEquals("A service to die for.", Copy.TAGLINE, "Tagline D-08");
         Assert.assertTrue(Copy.DISCLAIMER_FULL.toLowerCase().contains("student"), "Full disclaimer states student parody");
-        Assert.assertTrue(Copy.DISCLAIMER_SHORT.toLowerCase().contains("parody"), "Short disclaimer states parody");
+        Assert.assertTrue(Copy.DISCLAIMER_FULL.toLowerCase().contains("parody"), "Full disclaimer states parody");
     }
 }

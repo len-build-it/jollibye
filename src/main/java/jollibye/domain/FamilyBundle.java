@@ -34,10 +34,6 @@ public final class FamilyBundle {
         return new BundleNode(bookings.get(index), buildChain(bookings, index + 1));
     }
 
-    public BundleNode root() {
-        return root;
-    }
-
     public String bundleId() {
         return root.booking().bundleId().isEmpty() ? root.booking().id() : root.booking().bundleId();
     }

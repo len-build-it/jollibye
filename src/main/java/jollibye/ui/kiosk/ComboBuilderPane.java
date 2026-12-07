@@ -1,13 +1,10 @@
 package jollibye.ui.kiosk;
 
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Node;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.Separator;
 import javafx.scene.control.TextArea;
-import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -18,32 +15,32 @@ import jollibye.domain.Catalog;
 import jollibye.domain.Headstone;
 import jollibye.domain.ValidationException;
 import jollibye.domain.Validator;
+import jollibye.ui.common.Images;
 import jollibye.ui.common.ProductCatalogUi;
 import jollibye.ui.common.UiControls;
 
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /**
- * Step 1 (Visual POS Combo Builder): Illustrated Headstone cards, live pure-Java HeadstonePreview
- * with epitaph editor, and Jollibee-style visual Add-On upsell cards.
+ * Reusable S05 / S07 Step 2 Combo Builder producing two non-scrolling columns:
+ * - Left column: 3 headstone cards, live HeadstonePreview beside the epitaph box, and wreath ribbons.
+ * - Middle column: AddOnListPane with 5 tappable add-on rows.
  */
 public final class ComboBuilderPane {
-    private final VBox root;
+    private final VBox leftColumn;
+    private final AddOnListPane addOnList;
     private final HeadstonePreview preview;
-    private final Map<Headstone, VBox> headstoneCards = new LinkedHashMap<>();
-    private final Map<Headstone, Label> headstoneStateLabels = new LinkedHashMap<>();
-    private final Map<AddOn, VBox> addOnCards = new LinkedHashMap<>();
-    private final Map<AddOn, Button> addOnButtons = new LinkedHashMap<>();
-    private final Set<AddOn> selectedAddOns = new LinkedHashSet<>();
+    private final WreathRibbonBar ribbonBar;
+    private final Map<Headstone, HeadstoneCardRef> headstoneCards = new LinkedHashMap<>();
     private final TextArea epitaphArea = new TextArea();
     private final Label epitaphCounter = new Label("0 / " + Validator.MAX_EPITAPH_LENGTH);
     private final Label epitaphErr = new Label();
+    private final Label hsSub = new Label("Required");
+    private final Label ideasLead = new Label("Need an idea? Tap one:");
     private final Runnable onChange;
+
     private Headstone selectedHeadstone = Headstone.GRANITE;
     private String occupantPreviewName = "";
     private String plotReference;
@@ -52,49 +49,42 @@ public final class ComboBuilderPane {
         this.plotReference = initialPlotRef == null ? "" : initialPlotRef;
         this.onChange = onChange;
         this.preview = new HeadstonePreview(this.plotReference);
-
-        Label hsHeading = new Label("1. Choose Your Headstone (Required)");
-        hsHeading.getStyleClass().add("h3");
-        Label hsSub = UiControls.wrapLabel("Tap a material below to preview how your monument will look.", "caption");
-
-        FlowPane headstoneGrid = new FlowPane(14, 14);
-        headstoneGrid.setAlignment(Pos.TOP_LEFT);
-        for (Headstone hs : Catalog.headstones()) {
-            VBox card = buildHeadstoneCard(hs);
-            headstoneCards.put(hs, card);
-            headstoneGrid.getChildren().add(card);
-        }
-
-        VBox epitaphCard = buildEpitaphBox();
-        HBox.setHgrow(epitaphCard, Priority.ALWAYS);
-        VBox previewView = preview.view();
-        previewView.setPrefWidth(340);
-        previewView.setMinWidth(Region.USE_PREF_SIZE);
-
-        HBox previewRow = new HBox(18, previewView, epitaphCard);
-        previewRow.setAlignment(Pos.TOP_LEFT);
-
-        Label upHeading = new Label("2. Would You Like to Upsize? (Optional Add-Ons)");
-        upHeading.getStyleClass().add("h3");
-        Label upSub = UiControls.wrapLabel("Add floral arrangements, candles, lifetime lawn care, or a family bench.", "caption");
-
-        FlowPane addOnGrid = new FlowPane(14, 14);
-        addOnGrid.setAlignment(Pos.TOP_LEFT);
-        for (AddOn addOn : Catalog.addOns()) {
-            VBox card = buildAddOnCard(addOn);
-            addOnCards.put(addOn, card);
-            addOnGrid.getChildren().add(card);
-        }
-
-        VBox hsSection = UiControls.card(hsHeading, hsSub, headstoneGrid, new Separator(), previewRow);
-        VBox upSection = UiControls.card(upHeading, upSub, addOnGrid);
-
-        root = new VBox(18, hsSection, upSection);
-        refreshSelectionStyles();
+        this.ribbonBar = new WreathRibbonBar(idea -> epitaphArea.setText(idea));
+        this.addOnList = new AddOnListPane(onChange);
+        this.leftColumn = buildLeftColumn();
+        refreshHeadstoneStyles();
     }
 
-    public VBox view() {
-        return root;
+    public VBox leftColumn() {
+        return leftColumn;
+    }
+
+    public VBox middleColumn() {
+        return addOnList.view();
+    }
+
+    public void setCompact(boolean compact) {
+        hsSub.setVisible(!compact);
+        hsSub.setManaged(!compact);
+        ideasLead.setVisible(!compact);
+        ideasLead.setManaged(!compact);
+
+        leftColumn.setSpacing(compact ? 10 : 14);
+        leftColumn.setStyle(compact ? "-fx-padding: 14px 16px;" : "-fx-padding: 20px 22px;");
+        epitaphArea.setPrefHeight(compact ? 64 : 96);
+        epitaphArea.setMinHeight(compact ? 64 : 96);
+        epitaphArea.setMaxHeight(compact ? 64 : 96);
+        ribbonBar.setCompact(compact);
+        addOnList.setCompact(compact);
+
+        for (HeadstoneCardRef ref : headstoneCards.values()) {
+            double h = compact ? 68 : 118;
+            ref.photo.setMinHeight(h);
+            ref.photo.setPrefHeight(h);
+            ref.photo.setMaxHeight(h);
+            ref.desc.setVisible(!compact);
+            ref.desc.setManaged(!compact);
+        }
     }
 
     public Headstone selectedHeadstone() {
@@ -102,7 +92,7 @@ public final class ComboBuilderPane {
     }
 
     public List<AddOn> selectedAddOns() {
-        return new ArrayList<>(selectedAddOns);
+        return addOnList.selectedAddOns();
     }
 
     public String epitaph() {
@@ -120,167 +110,163 @@ public final class ComboBuilderPane {
     }
 
     public boolean validateEpitaph() {
-        UiControls.setFieldError(epitaphArea, epitaphErr, null);
+        setEpitaphError(null);
         try {
             Validator.validateEpitaph(epitaphArea.getText());
             return true;
         } catch (ValidationException ex) {
-            UiControls.setFieldError(epitaphArea, epitaphErr, ex.getMessage());
+            setEpitaphError(ex.getMessage());
             return false;
         }
     }
 
     public void reset() {
         selectedHeadstone = Headstone.GRANITE;
-        selectedAddOns.clear();
+        addOnList.reset();
         epitaphArea.clear();
-        UiControls.setFieldError(epitaphArea, epitaphErr, null);
-        refreshSelectionStyles();
+        ribbonBar.syncText("");
+        setEpitaphError(null);
+        refreshHeadstoneStyles();
         preview.update(selectedHeadstone, occupantPreviewName, "", plotReference);
         if (onChange != null) {
             onChange.run();
         }
     }
 
-    private VBox buildHeadstoneCard(Headstone hs) {
-        ProductCatalogUi.HeadstoneMeta meta = ProductCatalogUi.headstone(hs);
-        Node art = ProductCatalogUi.headstoneVisual(hs, 212, 110, 12);
-        Label badge = UiControls.badge(meta.badgeText(), "badge-gold");
-        StackPane thumb = new StackPane(art, badge);
-        StackPane.setAlignment(badge, Pos.TOP_LEFT);
-        StackPane.setMargin(badge, new Insets(8));
-
-        Label name = new Label(hs.displayName());
-        name.getStyleClass().add("h3");
-        Label price = new Label(hs.price().format());
-        price.getStyleClass().addAll("body", "price-red");
-        Label desc = UiControls.wrapLabel(meta.summary(), "caption");
-
-        Label statePill = UiControls.badge("Tap to select", "badge-sample");
-        headstoneStateLabels.put(hs, statePill);
-
-        VBox card = new VBox(8, thumb, name, price, desc, UiControls.spacer(), statePill);
-        card.getStyleClass().add("pos-card");
-        card.setPrefWidth(240);
-        card.setMaxWidth(240);
-        card.setOnMouseClicked(e -> selectHeadstone(hs));
-        return card;
+    private void setEpitaphError(String message) {
+        boolean hasError = message != null && !message.isBlank();
+        epitaphArea.pseudoClassStateChanged(UiControls.ERROR_PSEUDO, hasError);
+        epitaphErr.setText(hasError ? message : "");
+        epitaphErr.setVisible(hasError);
     }
 
-    private VBox buildAddOnCard(AddOn addOn) {
-        ProductCatalogUi.AddOnMeta meta = ProductCatalogUi.addOn(addOn);
-        Node art = ProductCatalogUi.addOnVisual(addOn, 212, 108, 12);
+    private VBox buildLeftColumn() {
+        Label hsHeading = new Label("1. Choose your headstone");
+        hsHeading.setStyle("-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: -jb-ink;");
+        hsSub.getStyleClass().addAll("small", "muted");
+        HBox hsHeadRow = new HBox(8, hsHeading, hsSub);
+        hsHeadRow.setAlignment(Pos.BASELINE_LEFT);
 
-        Label name = UiControls.wrapLabel(addOn.displayName(), "field-label");
-        Label realItem = UiControls.wrapLabel("Includes: " + meta.realItem(), "caption");
-        realItem.setStyle("-fx-font-weight: bold; -fx-text-fill: -jb-sky-deep;");
+        GridPane stones = new GridPane();
+        stones.setHgap(12);
+        for (int i = 0; i < 3; i++) {
+            ColumnConstraints col = new ColumnConstraints();
+            col.setPercentWidth(100.0 / 3.0);
+            col.setHgrow(Priority.ALWAYS);
+            stones.getColumnConstraints().add(col);
+        }
+        int colIdx = 0;
+        for (Headstone hs : Catalog.headstones()) {
+            HeadstoneCardRef ref = buildHeadstoneCard(hs);
+            headstoneCards.put(hs, ref);
+            stones.add(ref.card, colIdx++, 0);
+        }
+
+        StackPane previewView = preview.view();
+        VBox epitaphBox = buildEpitaphBox();
+        HBox.setHgrow(epitaphBox, Priority.ALWAYS);
+
+        HBox engraveRow = new HBox(16, previewView, epitaphBox);
+        engraveRow.setMinHeight(110);
+        VBox.setVgrow(engraveRow, Priority.ALWAYS);
+
+        previewView.minWidthProperty().bind(engraveRow.widthProperty().multiply(0.38));
+        previewView.prefWidthProperty().bind(engraveRow.widthProperty().multiply(0.40));
+        previewView.maxWidthProperty().bind(engraveRow.widthProperty().multiply(0.42));
+
+        ideasLead.getStyleClass().addAll("small", "muted");
+        VBox ideaBar = new VBox(6, ideasLead, ribbonBar.view());
+
+        VBox col = new VBox(14, hsHeadRow, stones, engraveRow, ideaBar);
+        col.getStyleClass().add("card");
+        col.setStyle("-fx-padding: 20px 22px;");
+        col.setMinSize(0, 0);
+        return col;
+    }
+
+    private HeadstoneCardRef buildHeadstoneCard(Headstone hs) {
+        ProductCatalogUi.HeadstoneMeta meta = ProductCatalogUi.headstone(hs);
+        StackPane photo = Images.responsiveCoverPane(meta.imagePath(), 360, 220, 10, 0.50);
+        photo.setMinHeight(80);
+        photo.setPrefHeight(110);
+        photo.setMaxHeight(128);
+
+        Label name = new Label(hs.displayName());
+        name.setStyle("-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -jb-ink;");
+        Label price = new Label(hs.price().format());
+        price.setStyle("-fx-font-size: 16px; -fx-font-weight: 800; -fx-text-fill: -jb-red;");
         Label desc = UiControls.wrapLabel(meta.summary(), "caption");
-        Label price = new Label("+" + addOn.price().format());
-        price.getStyleClass().addAll("body", "price-red");
+        Label state = new Label("Tap to select");
+        state.setStyle("-fx-font-size: 13px; -fx-text-fill: -jb-muted;");
 
-        Button toggleBtn = UiControls.secondaryButton("+ Add", () -> toggleAddOn(addOn));
-        toggleBtn.getStyleClass().add("btn-compact");
-        toggleBtn.setMaxWidth(Double.MAX_VALUE);
-        addOnButtons.put(addOn, toggleBtn);
-
-        VBox card = new VBox(6, art, name, realItem, desc, price, UiControls.spacer(), toggleBtn);
+        VBox card = new VBox(4, photo, name, price, desc, UiControls.spacer(), state);
         card.getStyleClass().add("pos-card");
-        card.setPrefWidth(240);
-        card.setMaxWidth(240);
-        card.setOnMouseClicked(e -> {
-            if (e.getTarget() != toggleBtn) {
-                toggleAddOn(addOn);
-            }
-        });
-        return card;
+        card.setMinWidth(0);
+        card.setMaxWidth(Double.MAX_VALUE);
+        card.setOnMouseClicked(e -> selectHeadstone(hs));
+        return new HeadstoneCardRef(card, photo, desc, state);
     }
 
     private VBox buildEpitaphBox() {
-        Label title = new Label("Personal Epitaph (Optional)");
-        title.getStyleClass().add("field-label");
-        epitaphCounter.getStyleClass().add("caption");
-        HBox header = new HBox(10, title, UiControls.spacer(), epitaphCounter);
+        Label title = new Label("Personal epitaph (optional)");
+        title.setStyle("-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: -jb-ink;");
+        epitaphCounter.getStyleClass().addAll("small", "muted");
+        HBox header = new HBox(8, title, UiControls.spacer(), epitaphCounter);
         header.setAlignment(Pos.CENTER_LEFT);
 
-        epitaphArea.setPromptText("Type a short message to engrave (max 120 characters)...");
+        epitaphArea.setPromptText("Type a short message to engrave...");
         epitaphArea.setWrapText(true);
-        epitaphArea.setPrefHeight(108);
+        epitaphArea.setPrefHeight(90);
         epitaphArea.textProperty().addListener((obs, oldV, newV) -> {
             int len = newV == null ? 0 : newV.length();
             epitaphCounter.setText(len + " / " + Validator.MAX_EPITAPH_LENGTH);
             epitaphCounter.setStyle(len > Validator.MAX_EPITAPH_LENGTH
                     ? "-fx-text-fill: -jb-error; -fx-font-weight: bold;" : "");
+            ribbonBar.syncText(newV);
             preview.update(selectedHeadstone, occupantPreviewName, newV, plotReference);
         });
 
-        Label tip = UiControls.wrapLabel("Tip: Your message updates live on the headstone preview to the left.", "help");
+        Label tip = UiControls.wrapLabel("Your message updates live on the headstone preview.", "help");
         epitaphErr.getStyleClass().add("field-error");
         epitaphErr.setWrapText(true);
-        epitaphErr.setMinHeight(Region.USE_PREF_SIZE);
+        epitaphErr.setAlignment(Pos.TOP_LEFT);
+        epitaphErr.setMinHeight(40);
+        epitaphErr.setPrefHeight(40);
+        epitaphErr.setMaxHeight(40);
         epitaphErr.setVisible(false);
-        epitaphErr.setManaged(false);
+        epitaphErr.setManaged(true);
 
-        FlowPane ideas = new FlowPane(8, 8, UiControls.wrapLabel("Need an idea? Tap one:", "caption"));
-        for (String idea : new String[]{"Forever in our hearts", "Checked out, never forgotten", "Gone but never forgotten"}) {
-            Button chip = new Button(idea);
-            chip.getStyleClass().add("idea-chip");
-            chip.setOnAction(e -> epitaphArea.setText(idea));
-            ideas.getChildren().add(chip);
-        }
-
-        VBox box = new VBox(8, header, epitaphArea, ideas, tip, epitaphErr);
+        VBox box = new VBox(8, header, epitaphArea, tip, epitaphErr);
         box.setAlignment(Pos.TOP_LEFT);
+        box.setMinWidth(0);
         return box;
     }
 
     private void selectHeadstone(Headstone hs) {
         selectedHeadstone = hs;
-        refreshSelectionStyles();
+        refreshHeadstoneStyles();
         preview.update(selectedHeadstone, occupantPreviewName, epitaphArea.getText(), plotReference);
         if (onChange != null) {
             onChange.run();
         }
     }
 
-    private void toggleAddOn(AddOn addOn) {
-        if (!selectedAddOns.remove(addOn)) {
-            selectedAddOns.add(addOn);
-        }
-        refreshSelectionStyles();
-        if (onChange != null) {
-            onChange.run();
+    private void refreshHeadstoneStyles() {
+        for (Map.Entry<Headstone, HeadstoneCardRef> entry : headstoneCards.entrySet()) {
+            boolean sel = entry.getKey() == selectedHeadstone;
+            HeadstoneCardRef ref = entry.getValue();
+            ref.card.getStyleClass().remove("pos-card-selected");
+            if (sel) {
+                ref.card.getStyleClass().add("pos-card-selected");
+                ref.state.setText("Selected");
+                ref.state.setStyle("-fx-font-size: 13px; -fx-font-weight: 700; -fx-text-fill: -jb-red;");
+            } else {
+                ref.state.setText("Tap to select");
+                ref.state.setStyle("-fx-font-size: 13px; -fx-text-fill: -jb-muted;");
+            }
         }
     }
 
-    private void refreshSelectionStyles() {
-        for (Map.Entry<Headstone, VBox> entry : headstoneCards.entrySet()) {
-            boolean sel = entry.getKey() == selectedHeadstone;
-            VBox card = entry.getValue();
-            card.getStyleClass().remove("pos-card-selected");
-            Label state = headstoneStateLabels.get(entry.getKey());
-            if (sel) {
-                card.getStyleClass().add("pos-card-selected");
-                state.setText("Selected");
-                state.getStyleClass().setAll("badge", "badge-sold-out");
-            } else {
-                state.setText("Tap to select");
-                state.getStyleClass().setAll("badge", "badge-sample");
-            }
-        }
-        for (Map.Entry<AddOn, VBox> entry : addOnCards.entrySet()) {
-            boolean sel = selectedAddOns.contains(entry.getKey());
-            VBox card = entry.getValue();
-            Button btn = addOnButtons.get(entry.getKey());
-            card.getStyleClass().remove("pos-card-selected");
-            btn.getStyleClass().removeAll("btn-primary", "btn-secondary");
-            if (sel) {
-                card.getStyleClass().add("pos-card-selected");
-                btn.setText("Added (Tap to remove)");
-                btn.getStyleClass().add("btn-primary");
-            } else {
-                btn.setText("+ Add to Order");
-                btn.getStyleClass().add("btn-secondary");
-            }
-        }
+    private record HeadstoneCardRef(VBox card, StackPane photo, Label desc, Label state) {
     }
 }

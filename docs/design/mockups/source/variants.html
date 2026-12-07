@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="mock.css">
+<style>
+html, body { height: auto; overflow: visible; }
+body { padding: 40px 56px 56px; gap: 0; display: block; }
+h2.sec { font-size: 30px; font-weight: 800; margin: 8px 0 4px; }
+p.sec { color: var(--muted); font-size: 17px; margin-bottom: 22px; }
+.v { background: var(--surface); border-radius: 22px; box-shadow: 0 6px 18px rgba(43,26,18,.07); padding: 22px 26px 26px; margin-bottom: 22px; }
+.v h3 { font-size: 20px; font-weight: 800; display: flex; gap: 12px; align-items: baseline; margin-bottom: 4px; }
+.v h3 em { font-style: normal; color: var(--red); }
+.v .why { font-size: 15px; color: var(--muted); margin-bottom: 16px; max-width: 1100px; }
+.cap { display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.cap span { font-weight: 400; color: var(--muted); }
+
+/* ---------- A: lawn row ---------- */
+.lawn { position: relative; border-radius: 18px; padding: 22px 86px 16px 86px;
+  background: repeating-linear-gradient(90deg, #6DA846 0 64px, #64A03F 64px 128px); box-shadow: inset 0 0 0 3px #4F8A33; display: flex; align-items: flex-start; }
+.post { position: absolute; left: 18px; top: 26px; width: 54px; display: flex; flex-direction: column; align-items: center; }
+.post .sign { background: #8B5E3C; color: #FFF3DF; font: 800 13px "Segoe UI"; letter-spacing: .06em; padding: 6px 8px; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,.25); }
+.post .stick { width: 6px; height: 46px; background: #6E4A2E; }
+.plot { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.bed { width: 100%; height: 118px; border-radius: 10px; position: relative; display: flex; justify-content: center; }
+.bed svg.stone { position: absolute; top: 8px; width: 44px; height: 42px; }
+.bed .stone-img { position: absolute; top: 6px; width: 52px; height: 56px; border-radius: 26px 26px 4px 4px; background: url(../../../../src/main/resources/jollibye/images/headstone-granite.png) 50% 40% / 300% auto; box-shadow: 0 3px 5px rgba(0,0,0,.35); }
+.bed.open { border: 3px dashed rgba(255,255,255,.85); }
+.bed.taken { background: #568E36; box-shadow: inset 0 0 0 3px #3F6F26; }
+.bed.hold { background: #568E36; box-shadow: inset 0 0 0 3px var(--honey-edge); }
+.bed.yours { background: #5A9339; box-shadow: inset 0 0 0 4px #fff, 0 0 0 4px var(--red); }
+.bed .tag { position: absolute; bottom: 10px; font: 800 13px "Segoe UI"; padding: 4px 10px; border-radius: 6px; }
+.bed.hold .tag { background: var(--honey); color: var(--ink); transform: rotate(-4deg); }
+.bed.yours .tag { background: var(--red); color: #fff; }
+.bed .flowers { position: absolute; bottom: 14px; display: flex; gap: 3px; }
+.bed .flowers i { width: 9px; height: 9px; border-radius: 50%; background: #E8475D; box-shadow: 0 0 0 2px #FFD5DB; }
+.bed .flowers i:nth-child(2) { background: #FFCB3D; box-shadow: 0 0 0 2px #FFF0B8; }
+.plot .id { font: 800 17px "Segoe UI"; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.stones { flex: 0 0 34px; height: 118px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+.stones i { width: 22px; height: 14px; border-radius: 50%; background: #CFC6B8; box-shadow: inset 0 -2px 0 #A99F90; }
+.stones.yours i { background: #F4D9DD; box-shadow: inset 0 -2px 0 var(--red); }
+
+/* ---------- B: kitchen order rail ---------- */
+.rail-wrap { position: relative; padding-top: 22px; } .rail-wrap .rail { left: 54px; right: 54px; }
+.rail { position: absolute; left: 0; right: 0; top: 10px; height: 18px; border-radius: 9px; background: linear-gradient(#E9E6E1, #B9B3AA 55%, #8E877D); box-shadow: 0 3px 6px rgba(0,0,0,.18); }
+.railtag { position: absolute; top: 7px; z-index: 2; background: var(--ink); color: #fff !important; padding: 2px 8px; border-radius: 5px; font: 800 13px "Segoe UI"; letter-spacing: .06em; color: var(--muted); }
+.tickets { position: relative; display: flex; gap: 14px; padding: 0 18px; }
+.ticket { flex: 1; min-width: 0; position: relative; background: #FFFDF8; border-radius: 4px 4px 10px 10px; padding: 26px 10px 14px; text-align: center; box-shadow: 0 6px 14px rgba(43,26,18,.14); border-top: 4px solid #D8D2C8; }
+.ticket::before { content: ""; position: absolute; top: -14px; left: 50%; width: 20px; height: 20px; margin-left: -10px; border-radius: 4px; background: linear-gradient(#F1EFEA, #A8A196); }
+.ticket .row { font: 700 13px "Segoe UI"; color: var(--muted); letter-spacing: .04em; }
+.ticket .num { font: 900 46px "Segoe UI"; line-height: 1; color: var(--ink); margin: 2px 0 8px; }
+.ticket .stamp { display: inline-block; font: 900 15px "Segoe UI"; letter-spacing: .08em; padding: 4px 10px; border: 3px solid; border-radius: 6px; transform: rotate(-7deg); }
+.ticket.taken { background: #F1ECE4; } .ticket.taken .num { color: #8C7D70; } .ticket.taken .stamp { color: var(--occupied); }
+.ticket.hold .stamp { color: #8A5A00; }
+.ticket.open .stamp { color: var(--sky-deep); transform: rotate(4deg); }
+.ticket.yours { margin-top: 18px; border-top-color: var(--red); }
+.ticket.yours .stamp { color: var(--red); }
+.ticket .dash { position: absolute; left: 10px; right: 10px; bottom: 44px; border-top: 2px dashed #E2D8C8; }
+
+/* ---------- C: honeycomb flight ---------- */
+.comb { position: relative; height: 190px; }
+.comb svg.path { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cells { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 70px 0 110px; } .combtail { position: absolute; right: 6px; top: 82px; font: 800 13px "Segoe UI"; letter-spacing: .06em; color: #8A5A00; background: var(--honey-soft); padding: 4px 8px; border-radius: 6px; } .combhead { position: absolute; left: 16px; top: 150px; font: 800 13px "Segoe UI"; letter-spacing: .06em; color: #8A5A00; background: var(--honey-soft); padding: 4px 8px; border-radius: 6px; }
+.hex { width: 118px; height: 128px; position: relative; display: grid; place-items: center; }
+.hex svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hex .lab { position: relative; text-align: center; font: 800 18px "Segoe UI"; line-height: 1.15; }
+.hex .lab small { display: block; font-size: 13px; font-weight: 700; opacity: .85; }
+.comb img.bee { position: absolute; left: 4px; top: 38px; height: 104px; }
+
+/* ---------- Epitaph A: wreath ribbons ---------- */
+.ribbons { display: flex; flex-wrap: wrap; gap: 18px 26px; }
+.sash { position: relative; height: 72px; display: flex; align-items: center; padding: 0 58px; font: 700 21px Georgia, serif; color: #7A5B0C; letter-spacing: .01em; }
+.sash svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 6px rgba(43,26,18,.16)); }
+.sash span { position: relative; }
+.sash.on { color: #fff; }
+
+/* ---------- Epitaph B: sympathy cards ---------- */
+.cards { display: flex; gap: 26px; padding: 6px 4px 10px; }
+.note { position: relative; width: 300px; min-height: 108px; background: #FFFDF6; border-radius: 6px; padding: 22px 22px 16px; box-shadow: 0 8px 18px rgba(43,26,18,.12); font: 26px "Segoe Script", cursive; color: #3C2A1E; line-height: 1.2; }
+.note::after { content: ""; position: absolute; right: 0; top: 0; width: 0; height: 0; border-style: solid; border-width: 0 26px 26px 0; border-color: transparent var(--cream) var(--honey-soft) transparent; }
+.note svg { position: absolute; left: 16px; top: -12px; width: 46px; height: 20px; }
+.note.n1 { transform: rotate(-2deg); } .note.n2 { transform: rotate(1.5deg); } .note.n3 { transform: rotate(-1deg); }
+.note.on { box-shadow: 0 0 0 4px var(--red), 0 10px 22px rgba(199,37,62,.25); }
+.note .who { display: block; font: 600 13px "Segoe UI"; color: var(--muted); margin-top: 8px; }
+
+/* ---------- Epitaph C: engraving samples ---------- */
+.tabs { display: flex; gap: 22px; }
+.tablet { width: 290px; height: 112px; border-radius: 60px 60px 10px 10px / 34px 34px 10px 10px; display: grid; place-items: center; text-align: center; padding: 18px 26px 10px;
+  background: url(../../../../src/main/resources/jollibye/images/headstone-granite.png) 50% 42% / 330% auto; box-shadow: 0 8px 16px rgba(0,0,0,.22), inset 0 2px 0 rgba(255,255,255,.12);
+  font: 700 19px Georgia, serif; letter-spacing: .06em; text-transform: uppercase; color: #C9C5BD; text-shadow: 0 -1px 0 rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.18); }
+.tablet.marble { background-image: url(../../../../src/main/resources/jollibye/images/headstone-marble.png); color: #6E6A64; text-shadow: 0 1px 0 rgba(255,255,255,.9), 0 -1px 0 rgba(0,0,0,.35); }
+.tablet.on { box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--red), 0 10px 20px rgba(0,0,0,.25); color: #F0D98A; }
+.hint { font-size: 15px; color: var(--muted); margin-top: 12px; }
+</style></head>
+<body>
+<h2 class="sec">Plot row strip, three directions</h2>
+<p class="sec">Same data in all three: Row 1 of Family Terrace, 4 plots picked (R1-04 to R1-07). The "Row LinkedList" idea stays visible in each: a head, a next link between plots, and a tail.</p>
+
+<div class="v">
+  <h3><em>A</em> Lawn row</h3>
+  <p class="why">The row drawn as the real lawn from above, like the section photos. Open plots are chalk-lined, taken plots have a headstone and flowers, and the stepping stones between plots are the LinkedList "next" links. Your plots get the Jollibye red sash.</p>
+  <div class="cap">Row 1, head to tail <span>Your 4 plots are linked side by side</span></div>
+  <div class="lawn">
+    <div class="post"><span class="sign">HEAD</span><span class="stick"></span></div>
+    <div class="plot"><div class="bed taken"><span class="stone-img"></span><div class="flowers"><i></i><i></i><i></i></div></div><span class="id">R1-01</span></div>
+    <div class="stones"><i></i><i></i></div>
+    <div class="plot"><div class="bed hold"><span class="tag">Reserved</span></div><span class="id">R1-02</span></div>
+    <div class="stones"><i></i><i></i></div>
+    <div class="plot"><div class="bed open"></div><span class="id">R1-03</span></div>
+    <div class="stones"><i></i><i></i></div>
+    <div class="plot"><div class="bed yours"><span class="tag">Yours</span></div><span class="id">R1-04</span></div>
+    <div class="stones yours"><i></i><i></i></div>
+    <div class="plot"><div class="bed yours"><span class="tag">Yours</span></div><span class="id">R1-05</span></div>
+    <div class="stones yours"><i></i><i></i></div>
+    <div class="plot"><div class="bed yours"><span class="tag">Yours</span></div><span class="id">R1-06</span></div>
+    <div class="stones yours"><i></i><i></i></div>
+    <div class="plot"><div class="bed yours"><span class="tag">Yours</span></div><span class="id">R1-07</span></div>
+    <div class="stones"><i></i><i></i></div>
+    <div class="plot"><div class="bed open"></div><span class="id">R1-08</span></div>
+    <div class="post" style="left:auto;right:18px"><span class="sign">TAIL</span><span class="stick"></span></div>
+  </div>
+</div>
+
+<div class="v">
+  <h3><em>B</em> Kitchen order rail</h3>
+  <p class="why">Fast-food counter language: each plot is an order ticket clipped to the kitchen rail, and the rail is the linked row. Your plots hang lower and get a red "YOURS" stamp, like orders being called.</p>
+  <div class="cap">Row 1, head to tail <span>Your 4 plots are linked side by side</span></div>
+  <div class="rail-wrap"><div class="rail"></div><span class="railtag" style="left:0">HEAD</span><span class="railtag" style="right:0">TAIL</span>
+    <div class="tickets">
+      <div class="ticket taken"><div class="row">ROW 1</div><div class="num">01</div><span class="stamp">TAKEN</span></div>
+      <div class="ticket hold"><div class="row">ROW 1</div><div class="num">02</div><span class="stamp">ON HOLD</span></div>
+      <div class="ticket open"><div class="row">ROW 1</div><div class="num">03</div><span class="stamp">OPEN</span></div>
+      <div class="ticket yours"><div class="row">ROW 1</div><div class="num">04</div><span class="stamp">YOURS</span></div>
+      <div class="ticket yours"><div class="row">ROW 1</div><div class="num">05</div><span class="stamp">YOURS</span></div>
+      <div class="ticket yours"><div class="row">ROW 1</div><div class="num">06</div><span class="stamp">YOURS</span></div>
+      <div class="ticket yours"><div class="row">ROW 1</div><div class="num">07</div><span class="stamp">YOURS</span></div>
+      <div class="ticket open"><div class="row">ROW 1</div><div class="num">08</div><span class="stamp">OPEN</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="v">
+  <h3><em>C</em> Bye-Bee's flight path</h3>
+  <p class="why">The mascot leads: plots are honeycomb cells and Bye-Bee's dotted flight path is the "next" link from head to tail. Your plots fill with honey.</p>
+  <div class="cap">Row 1, head to tail <span>Your 4 plots are linked side by side</span></div>
+  <div class="comb">
+    <svg class="path" viewBox="0 0 1400 190" preserveAspectRatio="none"><path d="M70 95 C 160 30, 220 160, 300 95 S 460 30, 520 95 S 680 160, 740 95 S 900 30, 960 95 S 1120 160, 1180 95 S 1300 40, 1360 95" fill="none" stroke="#D99E0B" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
+    <img class="bee" src="../../../../src/main/resources/jollibye/images/byebee-wave.png"><span class="combhead">HEAD</span><span class="combtail">TAIL</span>
+    <div class="cells" id="cells"></div>
+  </div>
+</div>
+
+<h2 class="sec" style="margin-top:34px">Epitaph ideas, three directions</h2>
+<p class="sec">Same three suggestions, with "Forever in our hearts" shown as picked. Every option is at least 64px tall.</p>
+
+<div class="v">
+  <h3><em>A</em> Wreath ribbons</h3>
+  <p class="why">Borrowed from Filipino funeral flower stands: white satin sashes with gold lettering and notched tails. The picked one turns Jollibye red.</p>
+  <div class="cap">Need an idea? Tap one:</div>
+  <div class="ribbons" id="ribbons"></div>
+</div>
+
+<div class="v">
+  <h3><em>B</em> Sympathy cards</h3>
+  <p class="why">Each suggestion is a handwritten condolence card with a tiny halo doodle, tilted like cards tucked into a bouquet. The picked card gets a red outline.</p>
+  <div class="cap">Need an idea? Tap one:</div>
+  <div class="cards">
+    <div class="note n1 on"><svg viewBox="0 0 46 20"><ellipse cx="23" cy="10" rx="20" ry="6" fill="none" stroke="#4E9CC8" stroke-width="3"/></svg>Forever in our hearts<span class="who">Tap to use this</span></div>
+    <div class="note n2"><svg viewBox="0 0 46 20"><ellipse cx="23" cy="10" rx="20" ry="6" fill="none" stroke="#4E9CC8" stroke-width="3"/></svg>Gone but never forgotten<span class="who">Tap to use this</span></div>
+    <div class="note n3"><svg viewBox="0 0 46 20"><ellipse cx="23" cy="10" rx="20" ry="6" fill="none" stroke="#4E9CC8" stroke-width="3"/></svg>Checked out, never forgotten<span class="who">Tap to use this</span></div>
+  </div>
+</div>
+
+<div class="v">
+  <h3><em>C</em> Engraving samples</h3>
+  <p class="why">Each suggestion is a small stone tablet cut from the existing granite and marble headstone photos, showing how the words will actually look carved, so it previews the result before you tap. The picked tablet's letters turn gold.</p>
+  <div class="cap">Need an idea? Tap one:</div>
+  <div class="tabs"><div class="tablet on">Forever in our hearts</div><div class="tablet marble">Gone but never forgotten</div><div class="tablet">Checked out, never forgotten</div></div>
+</div>
+
+<script>
+// honeycomb cells
+const st = [['01','Taken','oc'],['02','On hold','rs'],['03','Open','av'],['04','Yours','y'],['05','Yours','y'],['06','Yours','y'],['07','Yours','y'],['08','Open','av']];
+const fill = { oc: ['#5B4636','#3E2F24','#fff'], rs: ['#FFF4CF','#D99E0B','#7A4B00'], av: ['#FFFFFF','#1F5F8B','#1F5F8B'], y: ['#FFCB3D','#C7253E','#2B1A12'] };
+const cells = document.getElementById('cells');
+st.forEach(([n, s, k]) => {
+  const [f, line, txt] = fill[k];
+  const dash = k === 'rs' ? 'stroke-dasharray="8 6"' : '';
+  cells.insertAdjacentHTML('beforeend', `<div class="hex"><svg viewBox="0 0 118 128"><polygon points="59,4 113,34 113,94 59,124 5,94 5,34" fill="${f}" stroke="${line}" stroke-width="${k==='y'?6:4}" ${dash} stroke-linejoin="round"/></svg><div class="lab" style="color:${txt}">R1-${n}<small>${s}</small></div></div>`);
+});
+// ribbons
+const r = document.getElementById('ribbons');
+['Forever in our hearts','Gone but never forgotten','Checked out, never forgotten'].forEach((t, i) => {
+  const on = i === 0;
+  const base = on ? ['#D8344C','#C7253E','#A81D33'] : ['#FFFFFF','#F3ECDF','#FFFFFF'];
+  const edge = on ? '#FFCB3D' : '#C9A227';
+  r.insertAdjacentHTML('beforeend', `<div class="sash${on?' on':''}"><svg viewBox="0 0 100 72" preserveAspectRatio="none">
+    <defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${base[0]}"/><stop offset=".5" stop-color="${base[1]}"/><stop offset="1" stop-color="${base[2]}"/></linearGradient></defs>
+    <polygon points="0,0 100,0 94,36 100,72 0,72 6,36" fill="url(#g${i})"/>
+    <line x1="2" y1="8" x2="98" y2="8" stroke="${edge}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <line x1="2" y1="64" x2="98" y2="64" stroke="${edge}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  </svg><span>${t}</span></div>`);
+});
+</script>
+</body></html>

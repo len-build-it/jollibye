@@ -4,8 +4,11 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
+import javafx.scene.control.Separator;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -44,7 +47,7 @@ public final class AboutScreen {
         HBox cardBody = new HBox(28, mascot, textCol);
         cardBody.setAlignment(Pos.CENTER_LEFT);
 
-        VBox card = UiControls.card(cardBody);
+        VBox card = UiControls.card(cardBody, new Separator(), buildTeamBlock());
         card.setMaxWidth(980);
 
         VBox center = new VBox(card);
@@ -53,5 +56,40 @@ public final class AboutScreen {
         root.setCenter(UiControls.cleanScroll(center));
 
         return root;
+    }
+
+    private static VBox buildTeamBlock() {
+        Label teamHeading = new Label("Team");
+        teamHeading.getStyleClass().add("h3");
+        Label schoolNote = UiControls.wrapLabel(
+                "CC 104 - Data Structures and Algorithms  |  College of Computer Studies, Aklan State University - Kalibo",
+                "small", "muted");
+
+        GridPane grid = new GridPane();
+        grid.setHgap(28);
+        grid.setVgap(8);
+        ColumnConstraints c1 = new ColumnConstraints();
+        c1.setPercentWidth(55);
+        ColumnConstraints c2 = new ColumnConstraints();
+        c2.setPercentWidth(45);
+        grid.getColumnConstraints().addAll(c1, c2);
+
+        String[][] members = {
+                {"Lenard Angelo Olajay", "Team Lead"},
+                {"Jan Aris Andrade", "Contributor"},
+                {"Charles Francis Dela Ostia", "Contributor"},
+                {"Rutherford Balandra", "Design"},
+                {"Kenji Alvarez Neuvo", "Contributor"}
+        };
+        for (int i = 0; i < members.length; i++) {
+            Label name = new Label(members[i][0]);
+            name.getStyleClass().add("body");
+            name.setStyle("-fx-font-weight: 700;");
+            Label role = new Label(members[i][1]);
+            role.getStyleClass().addAll("body", "muted");
+            grid.add(name, 0, i);
+            grid.add(role, 1, i);
+        }
+        return new VBox(10, teamHeading, schoolNote, grid);
     }
 }

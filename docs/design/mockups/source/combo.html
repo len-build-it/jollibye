@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="mock.css">
+<style>
+.col { display: flex; flex-direction: column; gap: 20px; min-width: 0; min-height: 0; }
+.colA { flex: 1.35; } .colB { flex: 1; } .colC { width: clamp(330px, 21vw, 420px); flex: none; }
+.panel { padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.panel h2 { font-size: clamp(21px, 1.35vw, 26px); font-weight: 800; }
+.panel h2 small { font-size: 16px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.stones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.stone { border: 2px solid var(--line); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.stone img { width: 100%; height: clamp(84px, 11vh, 140px); object-fit: cover; border-radius: 10px; }
+.stone b { font-size: 19px; }
+.stone .price { font-size: 17px; }
+.stone.on { border: 3px solid var(--red); background: var(--red-soft); }
+.stone .pick { font-size: 14px; font-weight: 700; color: var(--red); }
+.stone .tap { font-size: 14px; color: var(--muted); }
+.engrave { flex: 1; display: flex; gap: 18px; min-height: 0; }
+.preview { width: 42%; border-radius: 16px; overflow: hidden; position: relative; background: url(../../../../src/main/resources/jollibye/images/headstone-granite.png) center/cover; }
+.preview .txt { position: absolute; left: 22%; right: 22%; top: 30%; text-align: center; color: #EDE6DA; font-family: Georgia, serif; }
+.preview .txt .s { font-size: 11px; letter-spacing: .08em; }
+.preview .txt .n { font-size: clamp(16px, 1.25vw, 24px); line-height: 1.15; margin: 4px 0; }
+.preview .txt .e { font-size: clamp(11px, .8vw, 15px); font-style: italic; }
+.ep { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ep label { font-weight: 700; font-size: 17px; display: flex; justify-content: space-between; }
+.ep label span { font-weight: 400; color: var(--muted); font-size: 15px; }
+.ep .box { height: 96px; border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 18px; }
+.ideas { display: flex; flex-wrap: wrap; gap: 10px; } .ideabar { display: flex; flex-direction: column; gap: 8px; flex: none; }
+.idea { height: 64px; padding: 0 20px; border-radius: 999px; background: var(--honey-soft); border: 1.5px solid var(--honey-edge); display: inline-flex; align-items: center; font-size: 16px; font-weight: 600; }
+.addons { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+.addon { flex: 1; max-height: 120px; min-height: 64px; display: flex; align-items: center; gap: 14px; border: 2px solid var(--line); border-radius: 16px; padding: 8px 14px 8px 8px; }
+.addon img { height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.addon .t { flex: 1; min-width: 0; }
+.addon .t b { font-size: 18px; display: block; }
+.addon .t span { font-size: 15px; color: var(--muted); }
+.addon .p { font-weight: 800; font-size: 17px; white-space: nowrap; }
+.addon .box { width: 40px; height: 40px; border-radius: 10px; border: 2.5px solid var(--line-strong); display: grid; place-items: center; flex: none; }
+.addon.on { border-color: var(--red); background: var(--red-soft); }
+.addon.on .box { background: var(--red); border-color: var(--red); }
+.addon .box svg { width: 22px; height: 22px; }
+.colC .btn { flex: none; }
+.addon .t em { display: none; font-style: normal; color: var(--red); font-weight: 800; font-size: 15px; }
+.tray-total { flex-direction: column; align-items: flex-start; gap: 2px; }
+@media (max-height: 800px) {
+  .colA { flex: 1.5; } .colC { width: 290px; }
+  .stone .desc, .ideas-lead { display: none; } .stone img { height: 70px; }
+  .preview { width: 30%; } .ep .box { height: 64px; padding: 16px 14px; }
+  .idea { font-size: 14px; padding: 0 12px; } .colC .btn-xl { font-size: 21px; padding: 0 16px; }
+  .addon .t span, .addon > .p { display: none; } .addon .t em { display: block; } .addon .t b { font-size: 17px; }
+  .tray { padding: 18px; gap: 10px; } .tray-row { font-size: 15px; } .tray-total .price { font-size: 30px; }
+  .panel h2 small { display: none; }
+}
+</style></head>
+<body>
+<div class="top"><img class="logo" src="../../../../src/main/resources/jollibye/images/logo.png"><h1>Customize Order - GRDN-R4-06</h1>
+  <button class="btn btn-secondary">Back</button><button class="btn btn-honey">Home</button></div>
+<div class="steps">
+  <div class="step done"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Choose Neighborhood</div><span class="step-line done"></span>
+  <div class="step done"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Pick Plot</div><span class="step-line done"></span>
+  <div class="step now"><span class="dot">3</span>Build Combo</div><span class="step-line"></span>
+  <div class="step"><span class="dot">4</span>Guest Details</div><span class="step-line"></span>
+  <div class="step"><span class="dot">5</span>Review</div>
+</div>
+<main>
+  <div class="col colA">
+    <section class="card panel" style="flex:1">
+      <h2>1. Choose your headstone <small>Required</small></h2>
+      <div class="stones">
+        <div class="stone on"><img src="../../../../src/main/resources/jollibye/images/headstone-granite.png"><b>Granite</b><span class="price">&#8369;18,000.00</span><span class="desc muted" style="font-size:14px">Polished dark charcoal upright stone.</span><span class="pick">Selected</span></div>
+        <div class="stone"><img src="../../../../src/main/resources/jollibye/images/headstone-marble.png"><b>Marble</b><span class="price">&#8369;25,000.00</span><span class="desc muted" style="font-size:14px">Sculpted pure white veined marble.</span><span class="tap">Tap to select</span></div>
+        <div class="stone"><img src="../../../../src/main/resources/jollibye/images/headstone-bronze.png"><b>Bronze plaque</b><span class="price">&#8369;12,000.00</span><span class="desc muted" style="font-size:14px">Flush-mounted cast bronze tablet.</span><span class="tap">Tap to select</span></div>
+      </div>
+      <div class="engrave">
+        <div class="preview"><div class="txt"><div class="s">IN LOVING MEMORY</div><div class="n">To be determined</div><div class="e">Forever loved</div></div></div>
+        <div class="ep">
+          <label>Personal epitaph (optional) <span>13 / 120</span></label>
+          <div class="box">Forever loved</div>
+          <span class="muted" style="font-size:15px">Your message updates live on the headstone preview.</span>
+        </div>
+      </div>
+    <div class="ideabar"><span class="muted ideas-lead" style="font-size:15px">Need an idea? Tap one:</span><div class="ideas"><span class="idea">Forever in our hearts</span><span class="idea">Gone but never forgotten</span><span class="idea">Checked out, never forgotten</span></div></div>
+    </section>
+  </div>
+  <div class="col colB">
+    <section class="card panel" style="flex:1">
+      <h2>2. Would you like to upsize? <small>Optional</small></h2>
+      <div class="addons">
+        <div class="addon on"><img src="../../../../src/main/resources/jollibye/images/addon-spookghetti.png"><div class="t"><b>Jolly Spook-ghetti</b><span>Flowers</span><em>+&#8369;3,500.00</em></div><span class="p">+&#8369;3,500.00</span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="addon on"><img src="../../../../src/main/resources/jollibye/images/addon-peachpie.png"><div class="t"><b>Rest in Peach Mango Pie</b><span>Candle set</span><em>+&#8369;1,200.00</em></div><span class="p">+&#8369;1,200.00</span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="addon"><img src="../../../../src/main/resources/jollibye/images/addon-burialsteak.png"><div class="t"><b>Burial Steak</b><span>Lifetime lawn care</span><em>+&#8369;15,000.00</em></div><span class="p">+&#8369;15,000.00</span><span class="box"></span></div>
+        <div class="addon"><img src="../../../../src/main/resources/jollibye/images/addon-tombburger.png"><div class="t"><b>Tomb-burger</b><span>Photo plate</span><em>+&#8369;4,800.00</em></div><span class="p">+&#8369;4,800.00</span><span class="box"></span></div>
+        <div class="addon"><img src="../../../../src/main/resources/jollibye/images/addon-coffinjoy.png"><div class="t"><b>Coffinjoy Bucket</b><span>Family visit bench</span><em>+&#8369;8,000.00</em></div><span class="p">+&#8369;8,000.00</span><span class="box"></span></div>
+      </div>
+    </section>
+  </div>
+  <div class="col colC">
+    <section class="card tray">
+      <div class="tray-head"><img src="../../../../src/main/resources/jollibye/images/section-grdn.png"><div><b>Your Order Tray</b><span class="muted" style="font-size:15px">Garden of Rest &middot; GRDN-R4-06</span></div></div>
+      <hr>
+      <div class="tray-row"><span>Garden of Rest x1</span><span>&#8369;95,000.00</span></div>
+      <div class="tray-row"><span>Headstone: Granite</span><span>&#8369;18,000.00</span></div>
+      <div class="tray-row"><span>+ Jolly Spook-ghetti</span><span>&#8369;3,500.00</span></div>
+      <div class="tray-row"><span>+ Rest in Peach Mango Pie</span><span>&#8369;1,200.00</span></div>
+      <hr>
+      <div class="tray-total"><span class="muted">Estimated total</span><span class="price">&#8369;117,700.00</span></div>
+    </section>
+    <div style="flex:1"></div>
+    <button class="btn btn-primary btn-xl btn-block">Next: Guest Details
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button class="btn btn-secondary btn-block">Clear Fields</button>
+  </div>
+</main>
+</body></html>
