@@ -1,7 +1,7 @@
 # Implementation Plan: Final QA fixes
 
 Created: 2026-12-07T08:40:00+08:00
-Updated: 2026-12-07T08:58:42+08:00
+Updated: 2026-12-07T09:01:50+08:00
 Revision: 1
 Status: Approved
 Source of findings: [../reviews/QA_FINAL_USER_TEST.md](../reviews/QA_FINAL_USER_TEST.md), with screenshots in `docs/reviews/qa-final-2026-12-07/`.
@@ -122,23 +122,23 @@ Checkpoint message: `fix: tidy staff login, dashboard, records toolbars, and abo
 
 ## Phase 4: Release build and final check
 
-State: Approved
+State: Complete
 
 ### Tasks
 
-- [ ] Run `.\scripts\package.ps1` to rebuild `out\jollibye.jar`.
-- [ ] Copy the new JAR to `out\windows\dist\Jollibye\app\jollibye.jar`, then rebuild `out\windows\Jollibye-Windows.zip` from `out\windows\dist\Jollibye` with an empty `backend` folder, as the current zip is laid out.
-- [ ] Unzip into a temporary folder, start `Jollibye.exe`, confirm it stays running for 10 seconds with no errors, then stop it.
-- [ ] Rerun `.\scripts\smoke.ps1 -JarPath <temporary copy of the JAR>`.
+- [x] Run `.\scripts\package.ps1` to rebuild `out\jollibye.jar`.
+- [x] Copy the new JAR to `out\windows\dist\Jollibye\app\jollibye.jar`, then rebuild `out\windows\Jollibye-Windows.zip` from `out\windows\dist\Jollibye` with an empty `backend` folder, as the current zip is laid out.
+- [x] Unzip into a temporary folder, start `Jollibye.exe`, confirm it stays running for 10 seconds with no errors, then stop it.
+- [x] Rerun `.\scripts\smoke.ps1 -JarPath <temporary copy of the JAR>`.
 
 ### Verification
 
-- [ ] Evidence in `docs/evidence/QA-FIX-04.md` with commands, results, and the zip size and timestamp.
-- [ ] `HANDOFF.md` lists what Len still needs to check by hand.
+- [x] Evidence in `docs/evidence/QA-FIX-04.md` with commands, results, and the zip size and timestamp.
+- [x] `HANDOFF.md` lists what Len still needs to check by hand.
 
 ### Review and checkpoint
 
-- [ ] Same gates as Phase 1; `out/` is git-ignored, so this commit holds only the evidence and handoff updates.
+- [x] Same gates as Phase 1; `out/` is git-ignored, so this commit holds only the evidence and handoff updates.
 
 Checkpoint message: `chore: rebuild release jar and windows zip after final QA fixes`
 

@@ -1,8 +1,8 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-12-07T08:58:42+08:00
-State: QA_FIX_PLAN r1 Phase 3 complete; starting Phase 4 on branch claude/project-thread-ll0hn5
+Updated: 2026-12-07T09:01:50+08:00
+State: QA_FIX_PLAN r1 Phases 1 to 4 complete on branch claude/project-thread-ll0hn5; awaiting Len manual check and merge decision
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
 
@@ -116,6 +116,7 @@ The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 5
 - 2026-12-07T08:40:38+08:00 QA Fix Phase 1 (`docs/evidence/QA-FIX-01.md`): `Navigator` now stores live `Parent` nodes in history for `back()` (Findings 1, 23) and `OrderConfirmScreen` places `Edit Order`, `Grand Total`, and `Confirm & Place Order` in a fixed footer bar outside the `ScrollPane` (Finding 2). `.\scripts\check.ps1` passed 16 checks with zero warnings, `.\scripts\responsive-test.ps1` passed across 1280x720, 1366x768, and 1920x1080 including the S08 Confirm bounds check with all 5 add-ons, and temporary-copy verification confirmed single-plot and Family Meal Deal state survives Back and Edit Order.
 - 2026-12-07T08:54:21+08:00 QA Fix Phase 2 (`docs/evidence/QA-FIX-02.md`): fixed Findings 3, 4, 5, 6, 8, 10, 11, 12, 13, 16, 17, 20, 24, and 25 across kiosk forms, banners, Plot Menu, Plot Map, Order Tray, Order Rail, Review, and Receipt while keeping the recursion note verbatim. `.\scripts\check.ps1` passed 16 checks with zero warnings, `.\scripts\responsive-test.ps1` passed across all 3 viewports including kiosk primary-button no-ellipsis checks, and temporary-copy verification (`Phase2Verify`) passed at 1366x768 and 1920x1080.
 - 2026-12-07T08:58:42+08:00 QA Fix Phase 3 (`docs/evidence/QA-FIX-03.md`): fixed Findings 7, 9, 14, 15, 18, 19, and 21 across Staff Login, Dashboard KPI grid, segmented toggles and sidebar CSS, Bookings/Plots search hints, `µs` timing labels, Waitlists disabled offer button, error alert header graphic, and About team credits. `.\scripts\check.ps1` passed 16 checks with zero warnings, `.\scripts\responsive-test.ps1` passed across all 3 viewports, and temporary-copy verification (`Phase3Verify`) passed at 1366x768 and 1920x1080.
+- 2026-12-07T09:01:50+08:00 QA Fix Phase 4 (`docs/evidence/QA-FIX-04.md`): ran `.\scripts\check.ps1` (16 passed, 0 failed, zero warnings), `.\scripts\responsive-test.ps1` (passed across 1280x720, 1366x768, and 1920x1080), `.\scripts\package.ps1` (`out\jollibye.jar`, 22,330,585 bytes), copied the JAR into `out\windows\dist\Jollibye\app\jollibye.jar` and rebuilt `out\windows\Jollibye-Windows.zip` (65,089,240 bytes) with an empty `Jollibye\backend\` directory, confirmed unzipped `Jollibye.exe` ran 10 seconds cleanly in a temp directory, and confirmed `.\scripts\smoke.ps1` passed 10 seconds on a temp JAR copy.
 
 ## QA fix progress
 
@@ -123,8 +124,8 @@ The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 5
 | --- | --- | --- |
 | 1 Edit Order keeps the order, Review fits the screen | Complete | `fix: keep kiosk order state on back and keep the review button on screen` (`71627fc`) |
 | 2 Kiosk ordering fixes | Complete | `fix: tidy kiosk validation, order tray, review, receipt, and banners from final QA` (`abfbf8d`) |
-| 3 Staff back-office fixes and About credits | Complete | `fix: tidy staff login, dashboard, records toolbars, and about credits from final QA` |
-| 4 Release build and final check | Not started | - |
+| 3 Staff back-office fixes and About credits | Complete | `fix: tidy staff login, dashboard, records toolbars, and about credits from final QA` (`cb4acad`) |
+| 4 Release build and final check | Complete | `chore: rebuild release jar and windows zip after final QA fixes` |
 
 ## Pending Len checks
 
@@ -138,6 +139,7 @@ Gemini adds each check that needs a person here, with its phase and evidence fil
 - Phase 9 (`docs/evidence/PHASE-09.md`, `docs/evidence/WALKTHROUGH.md`): Build the IntelliJ JAR artifact (`Build > Build Artifacts`), run the full live walkthrough including the UI close-and-reopen check, capture S01 to S27 screenshots at 1920 by 1080 into `docs/evidence/screenshots/`, and note any visual defects.
 - Phase 10 (`docs/evidence/PHASE-10.md`): Insert screenshots and team names into `docs/deliverables/DOCUMENTATION.md` and export to PDF; build the PowerPoint from `docs/deliverables/PRESENTATION.md`; fill presenter assignments in `docs/team/TEAM_GUIDE.md`.
 - Redesign walkthrough (`docs/evidence/REDESIGN-01.md` to `REDESIGN-04.md`): Run `java -jar out\jollibye.jar` live and test clicking through S02 Home, S03 Plot Menu filters and Family Meal Deal tile, S04 Plot Map selection/re-selection, S05 wreath ribbon picks (red sash transition) and add-on row toggles, and S07 four-step Family Meal Deal with the Kitchen order rail.
+- Final QA fixes (`docs/evidence/QA-FIX-01.md` to `QA-FIX-04.md`): Run the rebuilt `Jollibye.exe` once from `out\windows\dist\Jollibye\Jollibye.exe` (or unzip `out\windows\Jollibye-Windows.zip` into a scratch folder), verify Back from Build Combo keeps the Plot Map pick, Edit Order on S08 keeps single-plot and Family Deal state, S08 Review footer and breakdown stay visible without scrolling at your display resolution, S09 receipt shows occupants, add-ons, and the recursion sentence, banners push content down without covering controls and dismiss on navigation, wrong Staff Login shows a single inline password error, Dashboard KPI cards fill the row/grid evenly, Bookings/Plots search hints and `µs` timings read cleanly, Waitlists disables Offer Freed Plot when `SUNR` has no freed plots, and About shows the Team block; then retake any changed documentation screenshots and decide whether to merge `claude/project-thread-ll0hn5` into `main`.
 
 ## Blockers and attempts
 
@@ -149,5 +151,5 @@ Do not reset a count on a new session or silently reinterpret a failed check as 
 
 ## Next action
 
-Gemini executes QA_FIX_PLAN r1 phases 1 to 4 on branch `claude/project-thread-ll0hn5`, following the phase gate above and never staging `META-INF/MANIFEST.MF` or `backend/jollibye_data.sql`.
-After phase 4, Len runs the rebuilt `Jollibye.exe` once, retakes any documentation screenshots that changed, and decides whether to merge into `main`.
+QA_FIX_PLAN r1 Phases 1 to 4 are complete on branch `claude/project-thread-ll0hn5`, with `out\jollibye.jar` and `out\windows\Jollibye-Windows.zip` rebuilt and verified.
+Len runs the rebuilt `Jollibye.exe` once by hand, retakes any documentation screenshots that changed, and decides whether to merge into `main` (and remember pending items 26/27 from `QA_FINAL_USER_TEST.md` remain intentionally out of scope of `QA_FIX_PLAN` r1).
