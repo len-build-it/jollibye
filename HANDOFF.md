@@ -1,7 +1,7 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-12-07T09:01:50+08:00
+Updated: 2026-12-07T10:51:45+08:00
 State: QA_FIX_PLAN r1 Phases 1 to 4 complete on branch claude/project-thread-ll0hn5; awaiting Len manual check and merge decision
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
@@ -150,6 +150,11 @@ Gemini adds each check that needs a person here, with its phase and evidence fil
 Do not reset a count on a new session or silently reinterpret a failed check as passing.
 
 ## Next action
+
+The `chore: track Impeccable tooling and configuration` checkpoint records the existing Impeccable setup on this branch.
+PowerShell parsed all four JSON configuration files, and `bash -n` passed for both POSIX launchers.
+The staged whitespace check reported existing whitespace in three vendored reference documents in each copy, and the vendored content was preserved.
+The build-generated manifest and local SQL export remain uncommitted.
 
 QA_FIX_PLAN r1 Phases 1 to 4 are complete on branch `claude/project-thread-ll0hn5`, with `out\jollibye.jar` and `out\windows\Jollibye-Windows.zip` rebuilt and verified.
 Len runs the rebuilt `Jollibye.exe` once by hand, retakes any documentation screenshots that changed, and decides whether to merge into `main` (and remember pending items 26/27 from `QA_FINAL_USER_TEST.md` remain intentionally out of scope of `QA_FIX_PLAN` r1).
