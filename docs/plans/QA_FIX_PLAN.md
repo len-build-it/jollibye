@@ -1,7 +1,7 @@
 # Implementation Plan: Final QA fixes
 
 Created: 2026-12-07T08:40:00+08:00
-Updated: 2026-12-07T08:40:00+08:00
+Updated: 2026-12-07T08:40:38+08:00
 Revision: 1
 Status: Approved
 Source of findings: [../reviews/QA_FINAL_USER_TEST.md](../reviews/QA_FINAL_USER_TEST.md), with screenshots in `docs/reviews/qa-final-2026-12-07/`.
@@ -28,33 +28,33 @@ Launching the app rewrites `backend/jollibye_data.sql`, so run the app only from
 ## Phase 1: Edit Order keeps the order, and Review fits the screen
 
 Findings: 1, 2, 23.
-State: Approved
+State: Complete
 
 ### Tasks
 
-- [ ] Make Back and Edit Order return to the same live screen instead of rebuilding it.
+- [x] Make Back and Edit Order return to the same live screen instead of rebuilding it.
   Today `Navigator.back()` pops a `Supplier<Parent>` and calls `get()`, so `CustomizeOrderScreen` and `FamilyDealScreen` come back empty.
   Preferred fix: keep the previous screen's `Parent` in `Navigator`'s history (for example a `Deque<Parent>` alongside or instead of the factories) and show it again on `back()`.
   Before changing it, check every `push` caller (About, Plot Menu, Plot Map, Customize, Family Deal, Waitlist, Staff Login, Order Confirm) and confirm that restoring the old node is correct for each; `showRoot` must still clear history.
-- [ ] Confirm that Edit Order from S08 returns to the step the customer left (Guest Details or Family Details) with headstone, epitaph, ribbon, add-ons, plots, and typed fields intact.
-- [ ] Confirm that Back from Build Combo to the Plot Map keeps the selected plot (finding 23).
-- [ ] Rework the S08 `OrderConfirmScreen` layout so the Grand Total, Edit Order, and Confirm & Place Order stay visible without scrolling at 1280x720 and 1366x768, with all seven add-ons selected.
+- [x] Confirm that Edit Order from S08 returns to the step the customer left (Guest Details or Family Details) with headstone, epitaph, ribbon, add-ons, plots, and typed fields intact.
+- [x] Confirm that Back from Build Combo to the Plot Map keeps the selected plot (finding 23).
+- [x] Rework the S08 `OrderConfirmScreen` layout so the Grand Total, Edit Order, and Confirm & Place Order stay visible without scrolling at 1280x720 and 1366x768, with all seven add-ons selected.
   Acceptable approaches: a fixed footer bar holding the total and both buttons below the scrolling details, or a two-column layout at heights of 800px or less.
-- [ ] Extend `ResponsiveLayoutTest` so S08 with seven add-ons fails if the Confirm button's bounds fall outside the viewport at any of the three sizes.
+- [x] Extend `ResponsiveLayoutTest` so S08 with seven add-ons fails if the Confirm button's bounds fall outside the viewport at any of the three sizes.
 
 ### Verification
 
-- [ ] `.\scripts\check.ps1` passes all 16 checks with zero warnings.
-- [ ] `.\scripts\responsive-test.ps1` passes at 1280x720, 1366x768, and 1920x1080, including the new S08 check.
-- [ ] Reproduce findings 1 and 23 in the running app from a temporary copy folder and record that the state now survives.
-- [ ] Evidence in `docs/evidence/QA-FIX-01.md` with commands, results, PH-time timestamps, and screenshots.
+- [x] `.\scripts\check.ps1` passes all 16 checks with zero warnings.
+- [x] `.\scripts\responsive-test.ps1` passes at 1280x720, 1366x768, and 1920x1080, including the new S08 check.
+- [x] Reproduce findings 1 and 23 in the running app from a temporary copy folder and record that the state now survives.
+- [x] Evidence in `docs/evidence/QA-FIX-01.md` with commands, results, PH-time timestamps, and screenshots.
 
 ### Review and checkpoint
 
-- [ ] Review correctness, scope, and unrelated changes against the "Diff review checklist" in IMPLEMENTATION_PLAN r2.
-- [ ] Update this plan, the evidence file, and `HANDOFF.md`.
-- [ ] Stage only this phase's paths by name and inspect `git diff --cached --stat`.
-- [ ] Commit and confirm the hash with `git log -1 --format=%H`.
+- [x] Review correctness, scope, and unrelated changes against the "Diff review checklist" in IMPLEMENTATION_PLAN r2.
+- [x] Update this plan, the evidence file, and `HANDOFF.md`.
+- [x] Stage only this phase's paths by name and inspect `git diff --cached --stat`.
+- [x] Commit and confirm the hash with `git log -1 --format=%H`.
 
 Checkpoint message: `fix: keep kiosk order state on back and keep the review button on screen`
 

@@ -20,6 +20,7 @@ import jollibye.booking.ApprovalService;
 import jollibye.booking.BookingService;
 import jollibye.domain.AddOn;
 import jollibye.domain.Booking;
+import jollibye.domain.Catalog;
 import jollibye.domain.Headstone;
 import jollibye.domain.Plot;
 import jollibye.domain.Section;
@@ -131,10 +132,10 @@ public final class ResponsiveLayoutTest {
 
         Section grdn = state.findSection("GRDN");
         Plot plot = state.findPlot("GRDN-R4-06");
+        List<AddOn> allAddOns = Catalog.addOns();
         OrderDraft draft = new OrderDraft(grdn, List.of(plot), "Ana Dela Cruz", "09171234567",
-                List.of("To be determined"), Headstone.MARBLE, "Forever loved",
-                List.of(AddOn.JOLLY_SPOOK_GHETTI, AddOn.REST_IN_PEACH_MANGO_PIE, AddOn.BURIAL_STEAK),
-                false, grdn.basePrice().add(Headstone.MARBLE.price()));
+                List.of("To be determined"), Headstone.MARBLE, "Forever loved", allAddOns,
+                false, Catalog.calculateBookingTotal(grdn.basePrice(), Headstone.MARBLE, allAddOns, false));
         Booking sampleBooking = state.bookings().get(0);
 
         Map<String, Supplier<Parent>> screens = new LinkedHashMap<>();
@@ -195,6 +196,7 @@ public final class ResponsiveLayoutTest {
     private static void checkLayout(String screen, int w, int h, Parent root, List<String> issues) {
         List<Node> all = new ArrayList<>();
         collect(root, all);
+        boolean confirmFound = false;
         for (Node n : all) {
             if (!n.isVisible() || !n.isManaged()) {
                 continue;
@@ -203,6 +205,13 @@ public final class ResponsiveLayoutTest {
                 Bounds b = btn.localToScene(btn.getBoundsInLocal());
                 if (b.getWidth() <= 0 || b.getHeight() <= 0) {
                     continue;
+                }
+                if (screen.startsWith("S08-") && btn.getText() != null && btn.getText().contains("Confirm")) {
+                    confirmFound = true;
+                    if (b.getMinX() < 0 || b.getMaxX() > w || b.getMinY() < 0 || b.getMaxY() > h) {
+                        issues.add(screen + " @" + w + "x" + h + ": Confirm button outside viewport ["
+                                + Math.round(b.getMinY()) + ".." + Math.round(b.getMaxY()) + "] vs height " + h);
+                    }
                 }
                 if (b.getMinX() < -2 || b.getMaxX() > w + 2) {
                     issues.add(screen + " @" + w + "x" + h + ": Button '" + btn.getText()
@@ -222,6 +231,9 @@ public final class ResponsiveLayoutTest {
                     }
                 }
             }
+        }
+        if (screen.startsWith("S08-") && !confirmFound) {
+            issues.add(screen + " @" + w + "x" + h + ": Confirm button not found");
         }
     }
 
@@ -247,7 +259,7 @@ public final class ResponsiveLayoutTest {
 
     private static boolean isRedesignedScreen(String key) {
         return key.startsWith("S02-") || key.startsWith("S03-") || key.startsWith("S04-")
-                || key.startsWith("S05-") || key.startsWith("S07-");
+                || key.startsWith("S05-") || key.startsWith("S07-") || key.startsWith("S08-");
     }
 
     private static void saveSnapshot(Scene scene, Path target) throws IOException {

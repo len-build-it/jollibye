@@ -16,7 +16,7 @@ public final class Navigator {
     private final StackPane contentHost;
     private final Services services;
     private final Notifier notifier;
-    private final Deque<Supplier<Parent>> history = new ArrayDeque<>();
+    private final Deque<Parent> history = new ArrayDeque<>();
     private final SecretClickTracker secretClicks = new SecretClickTracker();
 
     private Supplier<Parent> attractFactory;
@@ -28,7 +28,7 @@ public final class Navigator {
     private Supplier<Parent> familyDealFactory;
     private Supplier<Parent> waitlistFactory;
 
-    private Supplier<Parent> currentFactory;
+    private Parent currentNode;
 
     public Navigator(StackPane contentHost, Services services, Notifier notifier) {
         this.contentHost = contentHost;
@@ -66,22 +66,22 @@ public final class Navigator {
 
     public void showRoot(Supplier<Parent> factory) {
         history.clear();
-        currentFactory = factory;
-        contentHost.getChildren().setAll(factory.get());
+        currentNode = factory.get();
+        contentHost.getChildren().setAll(currentNode);
     }
 
     public void push(Supplier<Parent> factory) {
-        if (currentFactory != null) {
-            history.push(currentFactory);
+        if (currentNode != null) {
+            history.push(currentNode);
         }
-        currentFactory = factory;
-        contentHost.getChildren().setAll(factory.get());
+        currentNode = factory.get();
+        contentHost.getChildren().setAll(currentNode);
     }
 
     public void back() {
         if (!history.isEmpty()) {
-            currentFactory = history.pop();
-            contentHost.getChildren().setAll(currentFactory.get());
+            currentNode = history.pop();
+            contentHost.getChildren().setAll(currentNode);
         } else {
             goHome();
         }

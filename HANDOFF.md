@@ -1,8 +1,8 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-12-07T08:40:00+08:00
-State: Final QA fixes approved (docs/plans/QA_FIX_PLAN.md r1); Phase 1 not started; work on branch claude/project-thread-ll0hn5
+Updated: 2026-12-07T08:40:38+08:00
+State: QA_FIX_PLAN r1 Phase 1 complete; starting Phase 2 on branch claude/project-thread-ll0hn5
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
 
@@ -113,12 +113,13 @@ The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 5
 
 - 2026-12-07 final QA user test (Claude Code, `docs/reviews/QA_FINAL_USER_TEST.md`): every customer and staff flow completed at 1920x1080, 1366x768, and 1536x864 with correct totals; 27 findings ranked, 2 High (Edit Order wipes the order; S08 Confirm below the fold at 1366x768).
   Tested against the release JAR and Windows zip from scratch copies of `data/` and `backend/`; the repository's data files were not touched.
+- 2026-12-07T08:40:38+08:00 QA Fix Phase 1 (`docs/evidence/QA-FIX-01.md`): `Navigator` now stores live `Parent` nodes in history for `back()` (Findings 1, 23) and `OrderConfirmScreen` places `Edit Order`, `Grand Total`, and `Confirm & Place Order` in a fixed footer bar outside the `ScrollPane` (Finding 2). `.\scripts\check.ps1` passed 16 checks with zero warnings, `.\scripts\responsive-test.ps1` passed across 1280x720, 1366x768, and 1920x1080 including the S08 Confirm bounds check with all 5 add-ons, and temporary-copy verification confirmed single-plot and Family Meal Deal state survives Back and Edit Order.
 
 ## QA fix progress
 
 | QA_FIX_PLAN phase | State | Checkpoint commit |
 | --- | --- | --- |
-| 1 Edit Order keeps the order, Review fits the screen | Not started | - |
+| 1 Edit Order keeps the order, Review fits the screen | Complete | `fix: keep kiosk order state on back and keep the review button on screen` |
 | 2 Kiosk ordering fixes | Not started | - |
 | 3 Staff back-office fixes and About credits | Not started | - |
 | 4 Release build and final check | Not started | - |

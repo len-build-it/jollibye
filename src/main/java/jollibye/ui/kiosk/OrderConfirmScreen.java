@@ -84,26 +84,43 @@ public final class OrderConfirmScreen {
         );
 
         Label totalLabel = new Label("Grand Total");
-        totalLabel.getStyleClass().add("h3");
+        totalLabel.getStyleClass().addAll("small", "muted");
         Label totalVal = new Label(draft.totalPrice().format());
-        totalVal.getStyleClass().addAll("h1", "price-red");
+        totalVal.getStyleClass().add("price-red");
+        totalVal.setStyle("-fx-font-size: 28px; -fx-font-weight: 800; -fx-text-fill: -jb-red;");
         totalVal.setMinWidth(Region.USE_PREF_SIZE);
-        HBox totalRow = new HBox(16, totalLabel, UiControls.spacer(), totalVal);
-        totalRow.setAlignment(Pos.CENTER_LEFT);
+        VBox totalBox = new VBox(2, totalLabel, totalVal);
+        totalBox.setAlignment(Pos.CENTER_RIGHT);
 
         Button editBtn = UiControls.secondaryBackButton("Edit Order", nav::back);
+        editBtn.setMinWidth(Region.USE_PREF_SIZE);
         Button confirmBtn = UiControls.primaryButton("Confirm & Place Order", () -> placeOrder(nav, draft));
+        confirmBtn.setMinWidth(Region.USE_PREF_SIZE);
 
-        HBox actions = new HBox(16, editBtn, UiControls.spacer(), confirmBtn);
-        actions.setAlignment(Pos.CENTER);
+        HBox footerInner = new HBox(20, editBtn, UiControls.spacer(), totalBox, confirmBtn);
+        footerInner.setAlignment(Pos.CENTER_LEFT);
+        footerInner.setMaxWidth(920);
+        HBox.setHgrow(footerInner, Priority.ALWAYS);
 
-        VBox card = UiControls.card(heading, visualStrip, new Separator(), details, new Separator(), totalRow, actions);
+        HBox footerBar = new HBox(footerInner);
+        footerBar.setAlignment(Pos.CENTER);
+        footerBar.setPadding(new Insets(12, 32, 12, 32));
+        footerBar.setStyle("-fx-background-color: -jb-surface; "
+                + "-fx-border-color: -jb-line transparent transparent transparent; -fx-border-width: 2 0 0 0;");
+
+        VBox card = UiControls.card(heading, visualStrip, new Separator(), details);
         card.setMaxWidth(920);
 
         VBox center = new VBox(card);
         center.setAlignment(Pos.TOP_CENTER);
-        center.setPadding(new Insets(22, 36, 32, 36));
+        center.setPadding(new Insets(18, 36, 24, 36));
         root.setCenter(UiControls.cleanScroll(center));
+        root.setBottom(footerBar);
+        root.heightProperty().addListener((obs, o, newH) -> {
+            boolean compact = newH.doubleValue() <= 800;
+            footerBar.setPadding(compact ? new Insets(8, 24, 8, 24) : new Insets(12, 32, 12, 32));
+            center.setPadding(compact ? new Insets(14, 28, 18, 28) : new Insets(22, 36, 28, 36));
+        });
         return root;
     }
 
