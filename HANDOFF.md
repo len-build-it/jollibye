@@ -1,8 +1,8 @@
 # Current handoff
 
 Created: 2026-11-25T09:50:00+08:00
-Updated: 2026-12-06T13:01:30+08:00
-State: Approved Kiosk UI Redesign (KIOSK_REDESIGN r1) complete and verified; local out/jollibye.jar rebuilt and smoke-tested; branch claude/project-thread-8ijody ready for Len walkthrough and merge
+Updated: 2026-12-07T08:40:00+08:00
+State: Final QA fixes approved (docs/plans/QA_FIX_PLAN.md r1); Phase 1 not started; work on branch claude/project-thread-ll0hn5
 Feature: FEAT-001 to FEAT-010, all features in one plan
 Implementing agent: Gemini
 
@@ -14,7 +14,8 @@ Read these in order, then inspect actual Git status before acting; prior chat me
 2. [docs/SPEC_INDEX.md](docs/SPEC_INDEX.md) for every current document.
 3. [docs/product/OVERVIEW.md](docs/product/OVERVIEW.md) r5, [CONSTRAINTS.md](docs/product/CONSTRAINTS.md) r8, [DATA_MODEL.md](docs/product/DATA_MODEL.md) r4, and [ARCHITECTURE.md](docs/product/ARCHITECTURE.md) r5.
 4. [docs/plans/IMPLEMENTATION_PLAN.md](docs/plans/IMPLEMENTATION_PLAN.md) r2, the single plan for all features, especially "Execution by Gemini" and "Architecture guardrails".
-5. [docs/design/DESIGN_HANDOFF.md](docs/design/DESIGN_HANDOFF.md) for what each screen S01 to S27 shows, [docs/design/KIOSK_REDESIGN.md](docs/design/KIOSK_REDESIGN.md) r1 for the approved kiosk layout redesign and custom components, and `src/main/resources/jollibye/jollibye.css` for the style classes.
+5. [docs/plans/QA_FIX_PLAN.md](docs/plans/QA_FIX_PLAN.md) r1, the current work, and the findings it fixes in [docs/reviews/QA_FINAL_USER_TEST.md](docs/reviews/QA_FINAL_USER_TEST.md).
+6. [docs/design/DESIGN_HANDOFF.md](docs/design/DESIGN_HANDOFF.md) for what each screen S01 to S27 shows, [docs/design/KIOSK_REDESIGN.md](docs/design/KIOSK_REDESIGN.md) r1 for the approved kiosk layout redesign and custom components, and `src/main/resources/jollibye/jollibye.css` for the style classes.
 
 Useful skills in `.agents/skills/`: `implementation-plan`, `clean-code`, `clean-architecture`, `ponytail`, and `code-complete`.
 They guide how to write code; they never override the approved documents or this handoff.
@@ -36,8 +37,9 @@ On 2026-11-25 Len asked for Gemini to run every phase without a stop between pha
 | ARCHITECTURE | r5 | Chat, 2026-11-21T17:11:32+08:00 |
 | IMPLEMENTATION_PLAN | r2, including D-01 to D-22 and the Gemini execution rules | Chat, 2026-11-25T10:00:27+08:00; outline earlier in chat, 2026-11-25T09:35:52+08:00 |
 | KIOSK_REDESIGN | r1, covering five redesigned kiosk screens, kitchen order rail, wreath ribbons, and 4-step Family Meal Deal | Len approval recorded on 2026-12-06 in `docs/design/mockups/GEMINI_PROMPT.md` |
+| QA_FIX_PLAN | r1, findings 1 to 21, 23, 24, and 25 of QA_FINAL_USER_TEST.md; findings 22, 26, and 27 excluded | Len in the project thread, 2026-12-07T08:27:43+08:00, asking for a Gemini handoff to fix the QA issues |
 
-Allowed phases: 1 to 10 of IMPLEMENTATION_PLAN r2, in order, with no routine stop between them.
+Allowed phases: 1 to 10 of IMPLEMENTATION_PLAN r2 (complete), then phases 1 to 4 of QA_FIX_PLAN r1, in order, with no routine stop between them.
 A phase may start only after the previous phase's checkpoint commit is confirmed in Git.
 Architecture and behavior changes return to Len; this handoff cannot override the linked specs.
 
@@ -109,6 +111,18 @@ The PNG art was rendered from the canvas SVGs with headless Chromium at 480 by 5
   - Phase 4 (`ac19ec8`, `docs/evidence/REDESIGN-04.md`): Redesigned S07 Family Meal Deal (`FamilyDealScreen.java`, `FamilyPlotPickerPane.java`, `OrderRailStrip.java`) into four steps (`Pick Plots`, `Build Combo`, `Family Details`, `Review`) with Direction B Kitchen order rail (`order-rail.png`, `order-ticket-blank.png`, `HEAD`/`TAIL` tags, rotated `TAKEN`/`ON HOLD`/`OPEN`/`YOURS` stamps) built directly from each row's `LinkedList<Plot>` walk.
   - Release build verification on 2026-12-06T13:00:59+08:00: `.\scripts\check.ps1` passed 16 checks (zero warnings), `.\scripts\responsive-test.ps1` passed across 1280x720, 1366x768, and 1920x1080, `.\scripts\package.ps1` rebuilt `out\jollibye.jar` (local, git-ignored), and `.\scripts\smoke.ps1` confirmed `java -jar jollibye.jar` ran 10 seconds with zero stderr exceptions from a temporary copy folder without modifying `data\` or `backend\jollibye_data.sql`.
 
+- 2026-12-07 final QA user test (Claude Code, `docs/reviews/QA_FINAL_USER_TEST.md`): every customer and staff flow completed at 1920x1080, 1366x768, and 1536x864 with correct totals; 27 findings ranked, 2 High (Edit Order wipes the order; S08 Confirm below the fold at 1366x768).
+  Tested against the release JAR and Windows zip from scratch copies of `data/` and `backend/`; the repository's data files were not touched.
+
+## QA fix progress
+
+| QA_FIX_PLAN phase | State | Checkpoint commit |
+| --- | --- | --- |
+| 1 Edit Order keeps the order, Review fits the screen | Not started | - |
+| 2 Kiosk ordering fixes | Not started | - |
+| 3 Staff back-office fixes and About credits | Not started | - |
+| 4 Release build and final check | Not started | - |
+
 ## Pending Len checks
 
 Gemini adds each check that needs a person here, with its phase and evidence file.
@@ -132,4 +146,5 @@ Do not reset a count on a new session or silently reinterpret a failed check as 
 
 ## Next action
 
-Len runs the live interactive walkthrough on the redesigned kiosk (`java -jar out\jollibye.jar`), captures final screenshots for `docs/deliverables/DOCUMENTATION.md` and the presentation, decides whether to merge `claude/project-thread-8ijody` into `main`, and resolves the existing uncommitted `backend/jollibye_data.sql` edit.
+Gemini executes QA_FIX_PLAN r1 phases 1 to 4 on branch `claude/project-thread-ll0hn5`, following the phase gate above and never staging `META-INF/MANIFEST.MF` or `backend/jollibye_data.sql`.
+After phase 4, Len runs the rebuilt `Jollibye.exe` once, retakes any documentation screenshots that changed, and decides whether to merge into `main`.
