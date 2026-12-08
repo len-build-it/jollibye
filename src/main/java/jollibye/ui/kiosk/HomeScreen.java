@@ -79,7 +79,7 @@ public final class HomeScreen {
         shade.setStyle("-fx-background-color: linear-gradient(to right, rgba(43,26,18,0.78) 0%, "
                 + "rgba(43,26,18,0.45) 42%, rgba(43,26,18,0) 70%); -fx-background-radius: 26px;");
 
-        Label heading = new Label(Copy.SLOGAN);
+        Label heading = UiControls.wrapLabel(Copy.TAGLINE);
         heading.setStyle("-fx-font-size: 64px; -fx-font-weight: 800; -fx-text-fill: white;");
 
         Label subtitle = UiControls.wrapLabel(Copy.HOME_SUBTITLE);
@@ -119,6 +119,8 @@ public final class HomeScreen {
             subtitle.setStyle("-fx-font-size: " + (compact ? "19px" : "24px") + "; -fx-text-fill: #FFF3DF;");
             meta.setStyle("-fx-font-size: " + (compact ? "15px" : "18px") + "; -fx-font-weight: 600; -fx-text-fill: #FFE7A3;");
             copy.setSpacing(compact ? 10 : 16);
+            // The tagline must stay on one line on large screens.
+            copy.setMaxWidth(compact ? 760 : 980);
             StackPane.setMargin(mascot, new Insets(0, compact ? 42 : 90, compact ? 14 : 28, 0));
         });
         return banner;

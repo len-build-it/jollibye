@@ -100,7 +100,7 @@ public final class SeedData {
 
         // Signature booking B-0042 Ana Dela Cruz on HILL-R2-07
         list.add(make("B-0042", "HILL-R2-07", "Ana Dela Cruz", "09178880042", "Juan Dela Cruz",
-                Headstone.MARBLE, "Bida ang himlay, forever loved",
+                Headstone.MARBLE, "A service to die for, forever loved",
                 List.of(AddOn.JOLLY_SPOOK_GHETTI, AddOn.BURIAL_STEAK),
                 base.get("HILL"), BookingStatus.APPROVED, t.plusDays(13), "", false));
 

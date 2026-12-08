@@ -32,7 +32,6 @@ public final class AboutScreen {
         ImageView mascot = Images.view(Images.BYEBEE_CELEBRATE, 170);
 
         Label title = UiControls.wrapLabel(Copy.BRAND_NAME + " - " + Copy.TAGLINE, "h2", "price-red");
-        Label slogan = UiControls.wrapLabel("\"" + Copy.SLOGAN + "\"", "h3");
         Label disclaimerTitle = new Label("Student Parody Disclaimer");
         disclaimerTitle.getStyleClass().add("h3");
         Label disclaimerBody = UiControls.wrapLabel(Copy.DISCLAIMER_FULL, "body");
@@ -40,7 +39,7 @@ public final class AboutScreen {
                 "Built with Java 21 and JavaFX (BellSoft Liberica Full JDK 21) for CC 104: Data Structures and Algorithms.",
                 "small", "muted");
 
-        VBox textCol = new VBox(12, title, slogan, disclaimerTitle, disclaimerBody, courseNote);
+        VBox textCol = new VBox(12, title, disclaimerTitle, disclaimerBody, courseNote);
         textCol.setAlignment(Pos.CENTER_LEFT);
         HBox.setHgrow(textCol, Priority.ALWAYS);
 

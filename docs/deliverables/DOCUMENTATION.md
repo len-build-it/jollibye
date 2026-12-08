@@ -29,7 +29,7 @@ Each line below is one centered, bold line on the cover.
 
 **Jollibye: A Fast-Food Parody Cemetery Kiosk for Plot Reservation and Record Management, in Java and JavaFX**
 
-The tagline of the kiosk is "A service to die for." and the slogan is "Bida ang himlay."
+The tagline of the kiosk is "A service to die for."
 
 Student parody notice: Jollibye is an original student project for CC 104.
 It is not affiliated with, sponsored by, or endorsed by a real company.
@@ -174,7 +174,7 @@ The data in the screenshots is fictional.
 
 ![S01 Attract screen](../evidence/screenshots/S01-attract.png)
 
-**S01 Attract screen.** The kiosk shows this screen when nobody uses it. A photo of the memorial park fills the screen. A card in the center shows the logo with Bye-Bee, the slogan, the tagline, and the "Dying to see you! Tap to start." button. A tap opens the home screen. The "Staff Login" link is in the bottom-right corner.
+**S01 Attract screen.** The kiosk shows this screen when nobody uses it. A photo of the memorial park fills the screen. A card in the center shows the logo with Bye-Bee, the tagline, and the "Dying to see you! Tap to start." button. A tap opens the home screen. The "Staff Login" link is in the bottom-right corner.
 
 ![S02 Home screen](../evidence/screenshots/S02-home.png)
 

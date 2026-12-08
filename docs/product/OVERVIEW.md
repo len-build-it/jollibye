@@ -121,7 +121,6 @@ Payment is simulated; the kiosk tells the customer to pay at the front counter, 
 
 Open:
 - Final parody menu item names; Coffinjoy Bucket, Tomb-burger, Burial Steak, Jolly Spook-ghetti, and Rest in Peach Mango Pie are proposed.
-- Final slogan; "Bida ang himlay" is proposed.
 - Whether the instructor is comfortable with a parody of a real brand.
 - Which two sorting algorithms to implement; merge sort and insertion sort are proposed.
 - The secret staff trigger; clicking the logo five times or pressing `Ctrl+Shift+A` is proposed.

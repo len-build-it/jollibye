@@ -37,7 +37,7 @@ They stay inside the approved architecture; Len approved them with revision 2, a
 | D-05 | Sections and prices: Premium Hillside `HILL` ₱185,000 (40 plots), Garden of Rest `GRDN` ₱95,000 (60), Sunrise Lawn `SUNR` ₱120,000 (36, seeded sold out), Family Terrace `FAMT` ₱140,000 (16), Quiet Corner `QUIE` ₱65,000 (24); 176 plots in total. |
 | D-06 | Headstones: Granite ₱18,000, Marble ₱25,000, Bronze plaque ₱12,000; one is required. |
 | D-07 | Add-ons: Jolly Spook-ghetti (flowers) ₱3,500, Rest in Peach Mango Pie (candle set) ₱1,200, Burial Steak (lifetime lawn care) ₱15,000, Tomb-burger (photo plate) ₱4,800, Coffinjoy Bucket (family visit bench) ₱8,000. |
-| D-08 | The slogan is "Bida ang himlay." and the tagline stays "A service to die for." |
+| D-08 | The only tagline is "A service to die for."; there is no separate slogan. |
 | D-09 | The epitaph is optional and at most 120 characters. |
 | D-10 | A Family Meal Deal is 2 to 6 Available plots next to each other in one row, found by walking the row's linked list; each plot gets its own booking, all share `bundleId` equal to the lead booking's ID, and every plot in a deal of 3 or more gets 10% off its section base price. |
 | D-11 | The bundle tree has the lead booking as its root; each next plot in row order is the child of the one before it, so the tree is a chain that recursion walks; total and plot count are computed recursively over it. |

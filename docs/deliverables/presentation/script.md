@@ -48,7 +48,7 @@ The ad has seven beats, and the pitch keeps the same order:
 | --- | --- | --- |
 | 1. A relatable problem: a bored worker looks at a clock that reads 12:00 | 0 to 1 s | Slide 1 |
 | 2. A friend walks in with the answer on a tray | 1 to 2 s | Slide 2 |
-| 3. Brand card: logo, product name, and slogan | 2 to 4.5 s | Slide 3 |
+| 3. Brand card: logo, product name, and tagline | 2 to 4.5 s | Slide 3 |
 | 4. Fast camera push through the store | 4.5 to 7 s | Slide 4 |
 | 5. Two quick "Pinaka" supers, one benefit each, with close-up food shots | 7 to 10 s | Slides 5 to 7 |
 | 6. The joy moment: people eat and smile | 10 to 12 s | Slide 8 |
@@ -67,8 +67,8 @@ Say slides 1 and 2 slowly, speed up from slide 3, and say slide 9 loud, all toge
 [SAY] Then her cousin walks in with good news: "Ana! There's a kiosk now. No line, no logbook, no account!"
 
 ### Slide 3 (all five, 0:05) - brand card
-[SLIDE] Logo, Bye-Bee, and "Bida ang himlay!"
-[SAY] (all, like a jingle) Jollibye! Bida ang himlay!
+[SLIDE] Logo, Bye-Bee, and "A service to die for."
+[SAY] (all, like a jingle) Jollibye! A service to die for!
 
 ### Slide 4 (Presenter A, 0:20) - what it is
 [SLIDE] "Order up front. Crew in the back.": the kiosk and the staff back office.
@@ -142,7 +142,7 @@ Each step pairs what to click with one "under the hood" line.
 
 ### Slide 11 (Presenter A, 0:05)
 [SLIDE] Hillside photo: "Together again, side by side."
-[SAY] Ana's family is together again, side by side. Jollibye: bida ang himlay! We're happy to take your questions.
+[SAY] Ana's family is together again, side by side. Jollibye: a service to die for. We're happy to take your questions.
 
 ## Hidden fallback slides
 
