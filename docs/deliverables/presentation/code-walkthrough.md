@@ -54,7 +54,7 @@ Use the diagrams that already exist in `docs/deliverables/FLOWCHARTS.md`; do not
 
 **POINT AT:** each box, from the UI down to the text files
 
-> **SAY:** Before the code, here is how Jollibye is built. It has layers. On top is the UI, the kiosk and staff screens in JavaFX. The screens never touch data directly; they call services, one service per job, like booking, approvals, waitlist, records, and undo. The services work on the domain, our plots, bookings, and money, and on our own search and sort algorithms. At the bottom, the persistence layer saves everything to text files.
+> **SAY:** Before the code, here is how Jollibye is built. It has layers. On top is the UI, the kiosk and staff screens in JavaFX. The screens never touch data directly; they call services, one service per job, like booking, approvals, waitlist, records, and undo. The services work on the domain, our plots, bookings, and money, and on our own search and sort algorithms. At the bottom, the persistence layer saves everything to five text files, which are the real storage. It also writes an SQL export, `backend/jollibye_data.sql`, a copy of the same data as INSERT statements, which our instructor allowed.
 
 > **SAY:** The arrows only point one way, inward. So we can change a screen without breaking the data, and our check runner fails the build if a layer reaches where it shouldn't.
 
@@ -68,7 +68,7 @@ Use the diagrams that already exist in `docs/deliverables/FLOWCHARTS.md`; do not
 
 **POINT AT:** the folders, top to bottom
 
-> **SAY:** And here are the same layers as folders. `ui` has the screens. `booking`, `waitlist`, `records`, `activity`, `analytics`, and `auth` are the services. `domain` is the data model, `algorithms` has our searches and sorts, `store` holds all the data in memory, and `persistence` reads and writes the files. Launcher and App wire it all together, so that's where we start.
+> **SAY:** And here are the same layers as folders. `ui` has the screens. `booking`, `waitlist`, `records`, `activity`, `analytics`, and `auth` are the services. `domain` is the data model, `algorithms` has our searches and sorts, `store` holds all the data in memory, and `persistence` reads and writes the text files and the SQL export. Launcher and App wire it all together, so that's where we start.
 
 **DO:** Close the Project panel again (Alt+1).
 
