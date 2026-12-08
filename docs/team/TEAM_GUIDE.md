@@ -62,7 +62,7 @@ Staff log in to review the analytics dashboard, manage bookings and plots, appro
 All searching and sorting is hand-written in `src/main/java/jollibye/algorithms/`; `src/test/java/jollibye/checks/ArchitectureChecks.java` automatically fails if any product file calls built-in Java sort or binary search methods.
 
 - `LinearSearch.java` (O(n)): checks every record one by one against a predicate; powers free-text search in `BookingsView` and `PlotsView`.
-- `BinarySearch.java` (O(log n)): searches an ID-sorted copy (sorted first by `MergeSort`) by halving the range each step; includes both iterative `indexOf` and recursive `indexOfRecursive`.
+- `BinarySearch.java` (O(log n)): searches an ID-sorted copy (sorted first by `MergeSort`) by halving the range each step; uses iterative `indexOf` for Find Booking by ID and recursive `indexOfRecursive` for Find Plot by ID.
 - `MergeSort.java` (O(n log n)): recursive divide-and-conquer sort that is stable and returns a new sorted list without mutating the input.
 - `InsertionSort.java` (O(n^2) worst case, O(n) nearly sorted): stable sort that inserts each element into its proper position in the sorted prefix.
 - `SortAlgorithm.java`: enum letting staff switch between Merge Sort and Insertion Sort while the UI status bar displays the algorithm name and elapsed time (`TimedResult.java`).

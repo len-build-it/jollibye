@@ -88,14 +88,14 @@ final class RecordQueryHelper {
     static TimedResult<Plot> findPlotById(List<Plot> plots, String plotId) {
         long start = System.nanoTime();
         if (plotId == null || plotId.isBlank()) {
-            return new TimedResult<>(null, "Binary Search", System.nanoTime() - start);
+            return new TimedResult<>(null, "Recursive Binary Search", System.nanoTime() - start);
         }
         String target = plotId.trim().toUpperCase(Locale.ROOT);
         Comparator<Plot> byId = Comparator.comparing(p -> p.id().toUpperCase(Locale.ROOT));
         List<Plot> sorted = MergeSort.sort(plots, byId);
         Plot key = new Plot(target, "KEY", 1, 1, PlotStatus.AVAILABLE);
-        int idx = BinarySearch.indexOf(sorted, key, byId);
-        return new TimedResult<>(idx >= 0 ? sorted.get(idx) : null, "Binary Search", System.nanoTime() - start);
+        int idx = BinarySearch.indexOfRecursive(sorted, key, byId);
+        return new TimedResult<>(idx >= 0 ? sorted.get(idx) : null, "Recursive Binary Search", System.nanoTime() - start);
     }
 
     static TimedResult<List<Plot>> sortPlots(
