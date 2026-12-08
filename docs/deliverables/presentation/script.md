@@ -88,7 +88,7 @@ Say slides 1 and 2 slowly, speed up from slide 3, and say slide 9 loud, all toge
 
 ### Slide 1 (Presenter A, 0:40) - meet Ana, and her pain
 
-**SLIDE:** "Twelve noon. Still in line." with the 12:00 clock.
+**SLIDE:** Five clean story slides from `story-slides.pptx`: "Meet Ana.", "Lolo's one wish: the hillside.", "12:00 Still in line.", "Come back tomorrow?", and Tita Baby's message. Click to the next one on each new sentence.
 
 **ACT:** Say it slowly. At "twelve noon," rest your chin on your hand and look up at the clock, like the opening shot of the ad.
 
@@ -96,7 +96,7 @@ Say slides 1 and 2 slowly, speed up from slide 3, and say slide 9 loud, all toge
 
 ### Slide 2 (Presenter B as the cousin, 0:10) - the swoop
 
-**SLIDE:** "There's a kiosk now!" with the kiosk screenshot.
+**SLIDE:** Story slide 6, surprised Ana: "There's Jollibye now!"
 
 **ACT:** Presenter B rushes in from the side, holding up a phone, like the friend with the tray in the ad.
 
