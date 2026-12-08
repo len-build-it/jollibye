@@ -1,9 +1,9 @@
 # Jollibye presentation script
 
 Created: 2026-12-06T02:20:00+08:00
-Updated: 2026-12-08T21:15:00+08:00
-Revision: 7
-Status: Draft for Len's review; revision 6 added Ana's persona and a story intro; revision 7 names the presenters, as Len asked on 2026-12-08T21:01:11+08:00 (Kenji takes the recipe slide, Len's pick at 21:02), and follows the 6 clean story slides
+Updated: 2026-12-08T21:10:00+08:00
+Revision: 8
+Status: Draft for Len's review; revision 6 added Ana's persona and a story intro; revision 7 names the presenters, as Len asked on 2026-12-08T21:01:11+08:00 (Kenji takes the recipe slide, Len's pick at 21:02), and follows the 6 clean story slides; revision 8 adds bold labels, indented SAY lines, and dividers for easy reading
 
 - Event: CC 104 final project presentation and live demonstration
 - Audience: the CC 104 instructor, who grades, and classmates
@@ -87,173 +87,249 @@ The ad has seven beats, and the pitch keeps the same order:
 The ad starts slow and quiet, gets faster after the brand card, and is loudest at the end card.
 Say the story slides slowly, speed up from the logo slide, and say the end card loud, all together.
 
-### Story slide 1 (Rutherford, 0:08) - meet Ana
+---
+
+### Story slide 1: Meet Ana
+
+**Who:** Rutherford | **Time:** 0:08
 
 **SLIDE:** "Meet Ana."
 
-**ACT:** Say it slowly and quietly.
+**ACT:** _Say it slowly and quietly._
 
-**SAY:** Meet Ana Dela Cruz. Thirty-four, the panganay, the family fixer.
+> **SAY:** Meet Ana Dela Cruz. Thirty-four, the panganay, the family fixer.
 
-### Story slide 2 (Rutherford, 0:08) - Lolo's wish
+---
+
+### Story slide 2: Lolo's wish
+
+**Who:** Rutherford | **Time:** 0:08
 
 **SLIDE:** "Lolo's one wish: the hillside."
 
-**SAY:** Last week, Lolo Juan passed away. His one wish? The hillside, with the whole family close by.
+> **SAY:** Last week, Lolo Juan passed away. His one wish? The hillside, with the whole family close by.
 
-### Story slide 3 (Rutherford, 0:08) - 8:00 to 12:00
+---
+
+### Story slide 3: 8:00 to 12:00
+
+**Who:** Rutherford | **Time:** 0:08
 
 **SLIDE:** "8:00", then "12:00", "Still in line."
 
-**ACT:** At "twelve noon," rest your chin on your hand and look up at the clock, like the opening shot of the ad.
+**ACT:** _At "twelve noon," rest your chin on your hand and look up at the clock, like the opening shot of the ad._
 
-**SAY:** So Ana filed a leave and lined up at eight in the morning. Now it's twelve noon. Still in line.
+> **SAY:** So Ana filed a leave and lined up at eight in the morning. Now it's twelve noon. Still in line.
 
-### Story slide 4 (Rutherford, 0:08) - the logbook
+---
+
+### Story slide 4: The logbook
+
+**Who:** Rutherford | **Time:** 0:08
 
 **SLIDE:** "Come back tomorrow?"
 
-**SAY:** The clerk flips through an old logbook. "Ma'am, the hillside might be full. Come back tomorrow?"
+> **SAY:** The clerk flips through an old logbook. "Ma'am, the hillside might be full. Come back tomorrow?"
 
-### Story slide 5 (Rutherford, 0:06) - Tita's message
+---
+
+### Story slide 5: Tita's message
+
+**Who:** Rutherford | **Time:** 0:06
 
 **SLIDE:** Tita Baby's chat bubble: "Ana, side by side ha!"
 
-**SAY:** And her phone keeps buzzing. Tita Baby, from Dubai: "Ana, side by side ha!"
+> **SAY:** And her phone keeps buzzing. Tita Baby, from Dubai: "Ana, side by side ha!"
 
-### Story slide 6 (Aris as the cousin, 0:10) - the swoop
+---
+
+### Story slide 6: The swoop
+
+**Who:** Aris as the cousin | **Time:** 0:10
 
 **SLIDE:** Surprised Ana: "There's Jollibye now!"
 
-**ACT:** Aris rushes in from the side, holding up a phone, like the friend with the tray in the ad.
+**ACT:** _Aris rushes in from the side, holding up a phone, like the friend with the tray in the ad._
 
-**SAY:** (Aris) Ana! Why are you still in line? There's Jollibye now! No line, no logbook, no account!
+> **SAY (Aris):** Ana! Why are you still in line? There's Jollibye now! No line, no logbook, no account!
 
-### Logo slide (all five, 0:05) - brand card
+---
+
+### Logo slide: Brand card
+
+**Who:** all five | **Time:** 0:05
 
 **SLIDE:** Logo, Bye-Bee, and "A service to die for."
 
-**SAY:** (all, like a jingle) Jollibye! A service to die for!
+> **SAY (All, like a jingle):** Jollibye! A service to die for!
 
-### "Order up front" slide (Aris, 0:15) - the intro
+---
+
+### "Order up front" slide: The intro
+
+**Who:** Aris | **Time:** 0:15
 
 **SLIDE:** "Order up front. Crew in the back.": the kiosk and the staff back office.
 
-**ACT:** From here on, speed up.
+**ACT:** _From here on, speed up._
 
-**SAY:** Jollibye is a Java 21 and JavaFX booking kiosk for a memorial park. Ana orders up front, with no account and no line. In the back, the crew manages, searches, and sorts every booking. Charles?
+> **SAY:** Jollibye is a Java 21 and JavaFX booking kiosk for a memorial park. Ana orders up front, with no account and no line. In the back, the crew manages, searches, and sorts every booking. Charles?
 
-### Menu slide (Charles, 0:12) - first "Pinaka" super
+---
+
+### Menu slide: First "Pinaka" super
+
+**Who:** Charles | **Time:** 0:12
 
 **SLIDE:** "Today's menu": five sections with prices; Sunrise Lawn is sold out.
 
-**SUPER:** Pinaka-presko!
+**SUPER:** **Pinaka-presko!**
 
-**SAY:** Pinaka-presko! Every section, every price, and every open plot on one screen, from sixty-five thousand pesos. No more "come back tomorrow." Sold out? Join the waitlist.
+> **SAY:** Pinaka-presko! Every section, every price, and every open plot on one screen, from sixty-five thousand pesos. No more "come back tomorrow." Sold out? Join the waitlist.
 
-### Deal slide (Charles, 0:12) - second "Pinaka" super
+---
+
+### Deal slide: Second "Pinaka" super
+
+**Who:** Charles | **Time:** 0:12
 
 **SLIDE:** Family Meal Deal poster with "10% OFF, 3+ plots".
 
-**SUPER:** Pinaka-sulit!
+**SUPER:** **Pinaka-sulit!**
 
-**SAY:** Pinaka-sulit! Lolo, Lola, and someday Tita Baby, side by side. Book two to six plots in a row, and take ten percent off for three or more. Kenji?
+> **SAY:** Pinaka-sulit! Lolo, Lola, and someday Tita Baby, side by side. Book two to six plots in a row, and take ten percent off for three or more. Kenji?
 
-### Recipe slide (Kenji, 0:18) - the secret recipe
+---
+
+### Recipe slide: The secret recipe
+
+**Who:** Kenji | **Time:** 0:18
 
 **SLIDE:** "Our secret recipe": ArrayList, Linked List, Stack, and Queue, each with its job.
 
-**SUPER:** Pinaka-solid!
+**SUPER:** **Pinaka-solid!**
 
-**SAY:** Pinaka-solid! Our secret recipe is four data structures, an ArrayList, a Linked List, a Stack, and a Queue, plus searches and sorts we wrote ourselves. You'll see every one of them working in the demo. Charles?
+> **SAY:** Pinaka-solid! Our secret recipe is four data structures, an ArrayList, a Linked List, a Stack, and a Queue, plus searches and sorts we wrote ourselves. You'll see every one of them working in the demo. Charles?
 
-### Reviews slide (Charles, 0:05) - the joy moment
+---
+
+### Reviews slide: The joy moment
+
+**Who:** Charles | **Time:** 0:05
 
 **SLIDE:** "What our residents say": five-star joke reviews over the dashboard numbers.
 
-**SAY:** Our residents? One hundred percent retention. Nobody has ever left!
+> **SAY:** Our residents? One hundred percent retention. Nobody has ever left!
 
-### End card (all five, 0:05)
+---
+
+### End card
+
+**Who:** all five | **Time:** 0:05
 
 **SLIDE:** "Let's try it live!"
 
-**SUPER:** Plots from P65,000
+**SUPER:** **Plots from P65,000**
 
-**SAY:** (all, loud) Jollibye! A service to die for!
+> **SAY (All, loud):** Jollibye! A service to die for!
 
-**SAY:** (Charles) So let's order! Len, take it away.
+> **SAY (Charles):** So let's order! Len, take it away.
 
 **DO:** Switch the screen to the running app.
+
+---
 
 ## Part 2: live demo, about 3 minutes (Len, app on screen)
 
 Each step pairs what to click with one "under the hood" line.
 
-### Kiosk, about 1 min 25 s
+---
 
-1. (0:20) Tap the welcome screen, Start My Order, then Premium Hillside, and open the plot map.
+### Kiosk
 
-   **SAY:** Let's be Ana. Each row on this map is a Linked List of plots, walked in order, so the kiosk always knows who your neighbors are.
+**Who:** Len | **Time:** about 1 min 25 s
 
-2. (0:30) Pick an Available plot, Build Your Combo, choose a headstone and one add-on, leave a field blank and press order, then press Clear Fields, fill the form, and place the order.
+1. **(0:20)** Tap the welcome screen, Start My Order, then Premium Hillside, and open the plot map.
 
-   **SAY:** Every field checks itself and says what's wrong, and Clear Fields resets the form; the new booking is added to our ArrayList of bookings and lands in the Pending Approvals Queue.
+   > **SAY:** Let's be Ana. Each row on this map is a Linked List of plots, walked in order, so the kiosk always knows who your neighbors are.
 
-3. (0:25) Back on Home, open Family Meal Deal and choose 4 plots in Family Terrace, then read the total.
+2. **(0:30)** Pick an Available plot, Build Your Combo, choose a headstone and one add-on, leave a field blank and press order, then press Clear Fields, fill the form, and place the order.
 
-   **SAY:** Now Ana books Lola and the family next to each other. The deal total is recursive: this plot's price plus the total of the rest, and the base case is the last plot, with nothing after it. Three or more plots take ten percent off.
+   > **SAY:** Every field checks itself and says what's wrong, and Clear Fields resets the form; the new booking is added to our ArrayList of bookings and lands in the Pending Approvals Queue.
 
-4. (0:10) Press Ctrl+Shift+A and log in.
+3. **(0:25)** Back on Home, open Family Meal Deal and choose 4 plots in Family Terrace, then read the total.
 
-   **SAY:** Staff sign in through a hidden login.
+   > **SAY:** Now Ana books Lola and the family next to each other. The deal total is recursive: this plot's price plus the total of the rest, and the base case is the last plot, with nothing after it. Three or more plots take ten percent off.
 
-### Back office, about 1 min
+4. **(0:10)** Press Ctrl+Shift+A and log in.
 
-5. (0:10) The Dashboard opens.
+   > **SAY:** Staff sign in through a hidden login.
 
-   **SAY:** The dashboard sums revenue, occupancy, and the queues from the same records.
+---
 
-6. (0:15) Open Pending Approvals and press Approve Next.
+### Back office
 
-   **SAY:** Approvals are a Queue: first in, first out, so the first family to order is approved first.
+**Who:** Len | **Time:** about 1 min
 
-7. (0:20) Open Bookings, search "Dela Cruz", then Find by ID "B-0042".
+5. **(0:10)** The Dashboard opens.
 
-   **SAY:** There's Ana's order. A name uses Linear Search, checking every record, O of n. An ID uses Binary Search on the list sorted by ID, halving it every step, O of log n.
+   > **SAY:** The dashboard sums revenue, occupancy, and the queues from the same records.
 
-8. (0:15) Sort by Total Price with Merge Sort descending, then Insertion Sort ascending.
+6. **(0:15)** Open Pending Approvals and press Approve Next.
 
-   **SAY:** Both sorts are our own code, Merge Sort at O of n log n and Insertion Sort at O of n squared, and the timer shows how long each took. No built-in sort anywhere.
+   > **SAY:** Approvals are a Queue: first in, first out, so the first family to order is approved first.
 
-### Records, undo, and exit, about 35 s
+7. **(0:20)** Open Bookings, search "Dela Cruz", then Find by ID "B-0042".
 
-9. (0:15) Open Add to show the form and close it, update Ana's headstone, then Delete a record: Cancel once, then Yes.
+   > **SAY:** There's Ana's order. A name uses Linear Search, checking every record, O of n. An ID uses Binary Search on the list sorted by ID, halving it every step, O of log n.
 
-   **SAY:** Add, view, update, and delete all work on this one table, and nothing is deleted without an "Are you sure?"
+8. **(0:15)** Sort by Total Price with Merge Sort descending, then Insertion Sort ascending.
 
-10. (0:10) Press Undo Last Action and show the deleted record is back.
+   > **SAY:** Both sorts are our own code, Merge Sort at O of n log n and Insertion Sort at O of n squared, and the timer shows how long each took. No built-in sort anywhere.
 
-    **SAY:** Every change is pushed on a Stack, so Undo pops the newest one first, and it refuses if someone edited that record since.
+---
 
-11. (0:10) Press Exit System and confirm.
+### Records, undo, and exit
 
-    **SAY:** Exit saves everything to five text files, plus an SQL export our instructor allowed. Rutherford? (Relaunching to show the data is still there is skip-if-short-on-time.)
+**Who:** Len | **Time:** about 35 s
+
+9. **(0:15)** Open Add to show the form and close it, update Ana's headstone, then Delete a record: Cancel once, then Yes.
+
+   > **SAY:** Add, view, update, and delete all work on this one table, and nothing is deleted without an "Are you sure?"
+
+10. **(0:10)** Press Undo Last Action and show the deleted record is back.
+
+    > **SAY:** Every change is pushed on a Stack, so Undo pops the newest one first, and it refuses if someone edited that record since.
+
+11. **(0:10)** Press Exit System and confirm.
+
+    > **SAY:** Exit saves everything to five text files, plus an SQL export our instructor allowed. Rutherford? (Relaunching to show the data is still there is skip-if-short-on-time.)
 
 **DO:** Switch the screen back to the slides, on the crew slide.
 
+---
+
 ## Part 3: close, about 10 seconds (slides)
 
-### Crew slide (Rutherford, 0:05)
+---
+
+### Crew slide
+
+**Who:** Rutherford | **Time:** 0:05
 
 **SLIDE:** "Meet the crew": five name tags.
 
-**SAY:** That's our crew: Lenard Angelo Olajay, Jan Aris Andrade, Charles Francis Dela Ostia, Rutherford Balandra, and Kenji Alvarez Neuvo.
+> **SAY:** That's our crew: Lenard Angelo Olajay, Jan Aris Andrade, Charles Francis Dela Ostia, Rutherford Balandra, and Kenji Alvarez Neuvo.
 
-### Hillside slide (Rutherford, 0:05)
+---
+
+### Hillside slide
+
+**Who:** Rutherford | **Time:** 0:05
 
 **SLIDE:** Hillside photo: "Together again, side by side."
 
-**SAY:** Lolo got his hillside, the family is side by side, and Ana got her weekend back. Jollibye: a service to die for. We're happy to take your questions.
+> **SAY:** Lolo got his hillside, the family is side by side, and Ana got her weekend back. Jollibye: a service to die for. We're happy to take your questions.
 
 ## Hidden fallback slides
 
