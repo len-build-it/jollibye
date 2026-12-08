@@ -1,9 +1,9 @@
 # Jollibye presentation script
 
 Created: 2026-12-06T02:20:00+08:00
-Updated: 2026-12-06T22:55:00+08:00
-Revision: 4
-Status: Draft for Len's review; revision 4 rebuilds the 2-minute pitch on the beats of the reference ad Len sent on 2026-12-06; the demo and close are unchanged from revision 3
+Updated: 2026-12-08T20:05:00+08:00
+Revision: 5
+Status: Draft for Len's review; revision 4 rebuilds the 2-minute pitch on the beats of the reference ad Len sent on 2026-12-06; revision 5 matches the rebuilt deck and splits the work across all five members
 
 - Event: CC 104 final project presentation and live demonstration
 - Audience: the CC 104 instructor, who grades, and classmates
@@ -29,8 +29,9 @@ Status: Draft for Len's review; revision 4 rebuilds the 2-minute pitch on the be
 | Presenter A [add: name] | Pitch opening (slides 1, 2, and 4) and the close (slides 10 and 11) | about 55 s |
 | Presenter B [add: name] | Pitch second half (slides 5 to 8, and the hand-off on slide 9) | about 1 min |
 | Presenter C [add: name] | Demo part 1: the kiosk, the Family Meal Deal, and staff login | about 1 min 25 s |
-| Presenter D [add: name] | Demo part 2: the back office | about 1 min 35 s |
-| All four | The jingle on slide 3 and the tagline on slide 9 | about 10 s |
+| Presenter D [add: name] | Demo part 2: dashboard, approvals queue, search, and sort | about 1 min |
+| Presenter E [add: name] | Demo part 3: add, view, update, delete, undo, and exit | about 35 s |
+| All five | The jingle on slide 3 and the tagline on slide 9 | about 10 s |
 
 Before presenting, delete the `data/` folder so the app starts with fresh seed data, open the app on the welcome screen, and keep the staff login ready (credentials are shared privately, never on a slide).
 Rehearse with a timer at least twice; if the demo runs long, skip the lines marked "skip if short on time".
@@ -65,7 +66,7 @@ Say slides 1 and 2 slowly, speed up from slide 3, and say slide 9 loud, all toge
 [SLIDE] Plot photo: "No long lines. No lost logbooks."
 [SAY] Then her cousin walks in with good news: "Ana! There's a kiosk now. No line, no logbook, no account!"
 
-### Slide 3 (all four, 0:05) - brand card
+### Slide 3 (all five, 0:05) - brand card
 [SLIDE] Logo, Bye-Bee, and "Bida ang himlay!"
 [SAY] (all, like a jingle) Jollibye! Bida ang himlay!
 
@@ -92,7 +93,7 @@ Say slides 1 and 2 slowly, speed up from slide 3, and say slide 9 loud, all toge
 [SLIDE] "What our residents say": five-star joke reviews over the dashboard numbers.
 [SAY] And our residents love it: one hundred percent customer retention. Nobody has ever left!
 
-### Slide 9 (all four, 0:10) - end card
+### Slide 9 (all five, 0:10) - end card
 [SLIDE] "Try it live. Order now!"
 [SUPER] Plots from P65,000
 [SAY] (all, loud) Jollibye! Pinaka-payapa na, pinasulit pa!
@@ -114,7 +115,7 @@ Each step pairs what to click with one "under the hood" line.
 4. (0:10) Press Ctrl+Shift+A and log in.
    [SAY] Staff sign in through a hidden login. Over to Presenter D.
 
-### Presenter D, about 1 min 35 s
+### Presenter D, about 1 min
 
 5. (0:10) The Dashboard opens.
    [SAY] The dashboard sums revenue, occupancy, and the queues from the same records.
@@ -124,8 +125,10 @@ Each step pairs what to click with one "under the hood" line.
    [SAY] A name uses Linear Search, checking every record, O of n. An ID uses Binary Search on the list sorted by ID, halving it every step, O of log n.
 8. (0:15) Sort by Total Price with Merge Sort descending, then Insertion Sort ascending.
    [SAY] Both sorts are our own code, Merge Sort at O of n log n and Insertion Sort at O of n squared, and the timer shows how long each took. No built-in sort anywhere.
+### Presenter E, about 35 s
+
 9. (0:15) Open Add to show the form and close it, update Ana's headstone, then Delete a record: Cancel once, then Yes.
-   [SAY] Add, view, update, and delete all work on this one table, and nothing is deleted without an "Are you sure?"
+   [SAY] (Presenter D) Over to Presenter E. (Presenter E) Add, view, update, and delete all work on this one table, and nothing is deleted without an "Are you sure?"
 10. (0:10) Press Undo Last Action and show the deleted record is back.
     [SAY] Every change is pushed on a Stack, so Undo pops the newest one first, and it refuses if someone edited that record since.
 11. (0:10) Press Exit System and confirm.
@@ -134,8 +137,8 @@ Each step pairs what to click with one "under the hood" line.
 ## Part 3: close, about 10 seconds (slides)
 
 ### Slide 10 (Presenter A, 0:05)
-[SLIDE] "Meet the crew": four name tags.
-[SAY] That's our crew: [add: the four names].
+[SLIDE] "Meet the crew": five name tags.
+[SAY] That's our crew: Lenard Angelo Olajay, Jan Aris Andrade, Charles Francis Dela Ostia, Rutherford Balandra, and Kenji Alvarez Neuvo.
 
 ### Slide 11 (Presenter A, 0:05)
 [SLIDE] Hillside photo: "Together again, side by side."
@@ -148,7 +151,7 @@ Slides 12 to 22 follow the demo order (plot map, combo, order number, recursion,
 Slide 23 maps every brief feature to the presenter who demos it, slide 24 shows the 16 automated check suites, and slide 25 is the old "Lolo picked his long ago" photo.
 
 ## Placeholders
-- [add: name] for Presenters A to D, here and on the crew slide.
+- [add: name] for Presenters A to E; Len decides who takes which part. The crew slide already shows all five names.
 
 ## Likely instructor questions
 - Why not `Collections.sort()`? The brief requires hand-written sorts, so `MergeSort` and `InsertionSort` live in `jollibye/algorithms/`, table header sorting is off, and `ArchitectureChecks` fails the build if product code calls a built-in sort.
