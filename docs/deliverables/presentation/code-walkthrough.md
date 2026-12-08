@@ -1,12 +1,13 @@
 # Jollibye code walkthrough in IntelliJ
 
-Created: 2026-12-08T21:45:00+08:00
-Revision: 1
+Created: 2026-12-08T21:30:00+08:00
+Revision: 2
+Updated: 2026-12-08T21:35:00+08:00
 Status: Draft for Len's review
 
 - When: after the pitch slides, before or after the live demo (Len decides)
 - Who: Len
-- Time: about 4 minutes for the 10 main stops; the stops marked "extra" add about 1 minute
+- Time: about 4 minutes 15 seconds for stops 0 to 10; the stops marked "extra" add about 1 minute
 - Goal: show how the program flows underneath, and where each data structure and algorithm lives
 - Line numbers: taken from the code on 2026-12-08; if a file changes, use Ctrl+F on the quoted text instead
 
@@ -26,15 +27,39 @@ Status: Draft for Len's review
 
 ## The flow in one sentence
 
-The app starts in `App`, loads the text files into `CemeteryState`, and every screen calls a service; each service changes the lists, queues, and stack in `CemeteryState`, then saves to the text files.
+The program starts at `main` in `Launcher.java`, which starts `App`; `App` loads the text files into `CemeteryState`, and every screen calls a service; each service changes the lists, queues, and stack in `CemeteryState`, then saves to the text files.
+
+```
+Launcher.main  ->  App.start  ->  TextFileDataStore.load  ->  CemeteryState
+                                                                 ^
+   screens (ui/kiosk, ui/staff)  ->  services (BookingService, ApprovalService, ...)
+                                                                 |
+                                                     TextFileDataStore.save
+```
 
 ---
 
-### Stop 1: Where the program starts
+### Stop 0: The main method, where Java starts
+
+**Who:** Len | **Time:** 0:15
+
+**FILE:** `src/main/java/jollibye/Launcher.java`
+
+**OPEN:** Ctrl+N `Launcher`
+
+**GO TO:** lines 9 to 11
+
+**POINT AT:** `Application.launch(App.class, args)` on line 10
+
+> **SAY:** Every Java program starts at main, and ours is here in Launcher. It has one job: line 10 tells JavaFX to launch our App class. Let's follow it. (Press Ctrl+B on `App` to jump there.)
+
+---
+
+### Stop 1: App starts and loads the data
 
 **Who:** Len | **Time:** 0:25
 
-**OPEN:** Ctrl+N `App`
+**OPEN:** Ctrl+B on `App` from Launcher, or Ctrl+N `App` (`src/main/java/jollibye/App.java`)
 
 **GO TO:** lines 47 to 67
 
@@ -50,7 +75,7 @@ The app starts in `App`, loads the text files into `CemeteryState`, and every sc
 
 **Who:** Len | **Time:** 0:25
 
-**OPEN:** Ctrl+N `CemeteryState`
+**OPEN:** Ctrl+N `CemeteryState` (`src/main/java/jollibye/store/CemeteryState.java`)
 
 **GO TO:** lines 29 to 37
 
@@ -64,13 +89,13 @@ The app starts in `App`, loads the text files into `CemeteryState`, and every sc
 
 **Who:** Len | **Time:** 0:20
 
-**GO TO:** `CemeteryState` lines 75 to 86
+**GO TO:** `CemeteryState` (same file) lines 75 to 86
 
 **POINT AT:** `MergeSort.sort(plots, plotOrder)` on line 80, then `rowList.add(plot)` on line 84
 
 > **SAY:** When the data loads, we sort every plot by section, row, and position with our own Merge Sort, then add each plot to the end of its row's Linked List. So each row is a chain of plots in their real order, and each plot knows its neighbors.
 
-**EXTRA (0:10):** Ctrl+N `PlotMapScreen`, line 145: `for (Plot plot : rowPlots)` walks the Linked List to draw one row of the map.
+**EXTRA (0:10):** Ctrl+N `PlotMapScreen` (`src/main/java/jollibye/ui/kiosk/PlotMapScreen.java`), line 145: `for (Plot plot : rowPlots)` walks the Linked List to draw one row of the map.
 
 ---
 
@@ -78,7 +103,7 @@ The app starts in `App`, loads the text files into `CemeteryState`, and every sc
 
 **Who:** Len | **Time:** 0:30
 
-**OPEN:** Ctrl+N `BookingService`
+**OPEN:** Ctrl+N `BookingService` (`src/main/java/jollibye/booking/BookingService.java`)
 
 **GO TO:** lines 39 to 83 (`placeOrder`)
 
@@ -92,11 +117,11 @@ The app starts in `App`, loads the text files into `CemeteryState`, and every sc
 
 **Who:** Len | **Time:** 0:30
 
-**GO TO:** `BookingService` lines 132 and 134
+**GO TO:** `BookingService` (same file) lines 132 and 134
 
 > **SAY:** For the Family Meal Deal, line 132 checks for three or more plots, and line 134 takes ten percent off each plot's base price.
 
-**OPEN:** Ctrl+N `FamilyBundle`
+**OPEN:** Ctrl+N `FamilyBundle` (`src/main/java/jollibye/domain/FamilyBundle.java`)
 
 **GO TO:** lines 45 to 50 (`sumPrice`)
 
@@ -110,7 +135,7 @@ The app starts in `App`, loads the text files into `CemeteryState`, and every sc
 
 **Who:** Len | **Time:** 0:20
 
-**OPEN:** Ctrl+N `ApprovalService`
+**OPEN:** Ctrl+N `ApprovalService` (`src/main/java/jollibye/booking/ApprovalService.java`)
 
 **GO TO:** lines 39 to 67 (`approveNext`)
 
@@ -118,7 +143,7 @@ The app starts in `App`, loads the text files into `CemeteryState`, and every sc
 
 > **SAY:** Approve Next calls poll on line 40. It takes the booking at the front of the Queue, so the first family to order is always approved first. Line 50 changes the status to Approved, and line 57 pushes the action on the undo Stack.
 
-**EXTRA (0:10):** Ctrl+N `WaitlistService`: line 50 `queue.offer(entry)` joins the back of a sold-out section's waitlist, and line 68 `queue.poll()` offers a freed plot to the person at the front.
+**EXTRA (0:10):** Ctrl+N `WaitlistService` (`src/main/java/jollibye/waitlist/WaitlistService.java`): line 50 `queue.offer(entry)` joins the back of a sold-out section's waitlist, and line 68 `queue.poll()` offers a freed plot to the person at the front.
 
 ---
 
@@ -126,7 +151,7 @@ The app starts in `App`, loads the text files into `CemeteryState`, and every sc
 
 **Who:** Len | **Time:** 0:35
 
-**OPEN:** Ctrl+N `RecordQueryHelper`
+**OPEN:** Ctrl+N `RecordQueryHelper` (`src/main/java/jollibye/records/RecordQueryHelper.java`)
 
 **GO TO:** lines 27 to 38 (`searchBookings`)
 
@@ -138,7 +163,7 @@ The app starts in `App`, loads the text files into `CemeteryState`, and every sc
 
 > **SAY:** Find by ID uses Binary Search, but Binary Search only works on sorted data. So line 48 sorts the list by ID with our Merge Sort first, and line 52 runs the Binary Search.
 
-**OPEN:** Ctrl+B on `indexOf` to jump to `BinarySearch`, lines 21 to 35
+**OPEN:** Ctrl+B on `indexOf` to jump to `BinarySearch` (`src/main/java/jollibye/algorithms/BinarySearch.java`), lines 21 to 35
 
 > **SAY:** Low and high mark the range. Line 24 finds the middle. If the middle ID is too small, line 30 moves low up; if it's too big, line 32 moves high down. Every step throws away half the list, so it's O of log n.
 
@@ -148,7 +173,7 @@ The app starts in `App`, loads the text files into `CemeteryState`, and every sc
 
 **Who:** Len | **Time:** 0:40
 
-**OPEN:** Ctrl+N `MergeSort`
+**OPEN:** Ctrl+N `MergeSort` (`src/main/java/jollibye/algorithms/MergeSort.java`)
 
 **GO TO:** lines 19 to 28
 
@@ -156,13 +181,13 @@ The app starts in `App`, loads the text files into `CemeteryState`, and every sc
 
 > **SAY:** Merge Sort is recursive too. Line 22 is the base case: a list of zero or one item is already sorted. Otherwise, lines 26 and 27 split the list in half and sort each half, and line 28 merges them back in order. That's O of n log n.
 
-**OPEN:** Ctrl+N `InsertionSort`
+**OPEN:** Ctrl+N `InsertionSort` (`src/main/java/jollibye/algorithms/InsertionSort.java`)
 
 **GO TO:** lines 23 to 31
 
 > **SAY:** Insertion Sort takes one item at a time, and the while loop on line 26 shifts bigger items to the right until the item fits. It's O of n squared at worst, but fast when the list is nearly sorted.
 
-**OPEN:** Ctrl+N `SortAlgorithm`, lines 24 to 28
+**OPEN:** Ctrl+N `SortAlgorithm` (`src/main/java/jollibye/algorithms/SortAlgorithm.java`), lines 24 to 28
 
 > **SAY:** The staff screen just picks one of these two. And the timer you saw in the demo is System.nanoTime, taken before and after the sort in RecordQueryHelper.
 
@@ -172,13 +197,13 @@ The app starts in `App`, loads the text files into `CemeteryState`, and every sc
 
 **Who:** Len | **Time:** 0:30
 
-**OPEN:** Ctrl+N `CemeteryState`
+**OPEN:** Ctrl+N `CemeteryState` (`src/main/java/jollibye/store/CemeteryState.java`)
 
 **GO TO:** lines 185 to 194
 
 > **SAY:** Every change is pushed on the Stack, and peek and pop always take the newest one.
 
-**OPEN:** Ctrl+N `ActivityService`
+**OPEN:** Ctrl+N `ActivityService` (`src/main/java/jollibye/activity/ActivityService.java`)
 
 **GO TO:** lines 33 to 49 (`undoLast`), then lines 71 to 74
 
@@ -190,13 +215,13 @@ The app starts in `App`, loads the text files into `CemeteryState`, and every sc
 
 **Who:** Len | **Time:** 0:25
 
-**OPEN:** Ctrl+N `TextFileDataStore`
+**OPEN:** Ctrl+N `TextFileDataStore` (`src/main/java/jollibye/persistence/TextFileDataStore.java`)
 
 **GO TO:** lines 77 to 89 (`save`), then lines 136 to 149
 
 > **SAY:** Save writes five text files, one per record type. Each file is first written to a temporary file on line 144, then moved over the real file on line 146. So if the app crashes halfway, the old file is still whole.
 
-**EXTRA (0:10):** Ctrl+N `StaffShell`, lines 118 to 128: Exit System asks "Are you sure?", saves, and only then calls `Platform.exit()` on line 126.
+**EXTRA (0:10):** Ctrl+N `StaffShell` (`src/main/java/jollibye/ui/staff/StaffShell.java`), lines 118 to 128: Exit System asks "Are you sure?", saves, and only then calls `Platform.exit()` on line 126.
 
 ---
 
