@@ -46,7 +46,6 @@ These rules are firm.
 Use these as placeholder copy and mark them as samples:
 
 - Menu items: Coffinjoy Bucket, Tomb-burger, Burial Steak, Jolly Spook-ghetti, and Rest in Peach Mango Pie.
-- Slogan: "Bida ang himlay."
 - Sections: for example "Premium Hillside" with ID `HILL`.
 - Prices are in Philippine pesos and are placeholders until the catalog is decided.
 

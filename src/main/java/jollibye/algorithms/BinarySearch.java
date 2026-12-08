@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Hand-written Binary Search (iterative primary, plus recursive variant for demonstration).
+ * Hand-written Binary Search: iterative indexOf (Find Booking by ID) and recursive indexOfRecursive (Find Plot by ID).
  * Requires the input list to be sorted according to the supplied Comparator.
  * Repeatedly compares the target key with the middle element and discards half of the range.
  * Time complexity: O(log n) worst and average case, O(1) best case.

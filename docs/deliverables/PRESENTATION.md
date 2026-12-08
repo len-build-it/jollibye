@@ -12,7 +12,7 @@ Status: Ready for Len to build PowerPoint slides and assign presenter names
 
 ## Slide 1: Title and Parody Disclaimer
 
-- **Talking points**: Introduce Jollibye ("Bida ang himlay." / "A service to die for."), a cemetery plot reservation and management kiosk built in Java 21 + JavaFX for CC 104.
+- **Talking points**: Introduce Jollibye ("A service to die for."), a cemetery plot reservation and management kiosk built in Java 21 + JavaFX for CC 104.
   State clearly that Jollibye is an original student parody with original Bye-Bee artwork and fictional data, not affiliated with any real company.
 - **Live demo step**: Show S01 Attract Screen (`AttractScreen.java`) running full screen with Bye-Bee waving and the disclaimer at the bottom.
 

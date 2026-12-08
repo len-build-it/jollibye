@@ -44,7 +44,7 @@ All images reside in `src/main/resources/jollibye/images/` and are exposed as co
 
 ### 2. S02 Home (`HomeScreen`)
 
-- The hero banner fills roughly 60 percent of the main content height with the park photo, dark gradient scrim, headline (`Bida ang himlay.`), subtitle, XL red `Start My Order` button with forward arrow, meta summary line, and waving Bye-Bee.
+- The hero banner fills roughly 60 percent of the main content height with the park photo, dark gradient scrim, headline (`A service to die for.`), subtitle, XL red `Start My Order` button with forward arrow, meta summary line, and waving Bye-Bee.
 - Below the hero sit three tiles in one row: Family Meal Deal with photo and honey `Build Family Deal` button, `Sold out?` with `Join Queue` and sorry Bye-Bee, and `About Jollibye` with `Read About` and celebrating Bye-Bee.
 - The `NOW SERVING` badge and the header Back button are removed; the `Staff Login` link remains in the bottom-right corner.
 

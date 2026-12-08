@@ -66,10 +66,10 @@ import java.util.function.Supplier;
 
 /**
  * Live JavaFX responsive layout verifier covering all Kiosk (S01-S11) and Staff (S12-S21) screens
- * across 1280x720, 1366x768, and 1920x1080 viewports. Captures 1280x720 preview PNGs into out/responsive-preview/.
+ * across 1280x720, 1366x768, 1536x864, and 1920x1080 viewports. Captures 1280x720 preview PNGs into out/responsive-preview/.
  */
 public final class ResponsiveLayoutTest {
-    private static final int[][] VIEWPORTS = { {1280, 720}, {1366, 768}, {1920, 1080} };
+    private static final int[][] VIEWPORTS = { {1280, 720}, {1366, 768}, {1536, 864}, {1920, 1080} };
     private static final Clock FIXED_CLOCK = Clock.fixed(Instant.parse("2026-11-25T05:30:00Z"), ZoneOffset.ofHours(8));
 
     private ResponsiveLayoutTest() {
@@ -104,7 +104,7 @@ public final class ResponsiveLayoutTest {
             failure.get().printStackTrace(System.err);
             System.exit(1);
         }
-        System.out.println("[PASS] ResponsiveLayoutTest: all Kiosk and Staff screens verified at 1280x720, 1366x768, and 1920x1080.");
+        System.out.println("[PASS] ResponsiveLayoutTest: all Kiosk and Staff screens verified at 1280x720, 1366x768, 1536x864, and 1920x1080.");
     }
 
     private static void runSuite() throws IOException {
@@ -197,6 +197,7 @@ public final class ResponsiveLayoutTest {
         List<Node> all = new ArrayList<>();
         collect(root, all);
         boolean confirmFound = false;
+        boolean staffLoginFound = false;
         for (Node n : all) {
             if (!n.isVisible() || !n.isManaged()) {
                 continue;
@@ -211,6 +212,14 @@ public final class ResponsiveLayoutTest {
                     if (b.getMinX() < 0 || b.getMaxX() > w || b.getMinY() < 0 || b.getMaxY() > h) {
                         issues.add(screen + " @" + w + "x" + h + ": Confirm button outside viewport ["
                                 + Math.round(b.getMinY()) + ".." + Math.round(b.getMaxY()) + "] vs height " + h);
+                    }
+                }
+                if ((screen.startsWith("S01-") || screen.startsWith("S02-")) && "Staff Login".equals(btn.getText())) {
+                    staffLoginFound = true;
+                    if (b.getMinX() < 0 || b.getMaxX() > w || b.getMinY() < 0 || b.getMaxY() > h) {
+                        issues.add(screen + " @" + w + "x" + h + ": Staff Login button outside the scene ["
+                                + Math.round(b.getMinX()) + "," + Math.round(b.getMinY()) + ".."
+                                + Math.round(b.getMaxX()) + "," + Math.round(b.getMaxY()) + "]");
                     }
                 }
                 if (screen.startsWith("S") && !screen.startsWith("S12") && !screen.startsWith("S17")
@@ -242,6 +251,9 @@ public final class ResponsiveLayoutTest {
         }
         if (screen.startsWith("S08-") && !confirmFound) {
             issues.add(screen + " @" + w + "x" + h + ": Confirm button not found");
+        }
+        if ((screen.startsWith("S01-") || screen.startsWith("S02-")) && !staffLoginFound) {
+            issues.add(screen + " @" + w + "x" + h + ": Staff Login button not found");
         }
     }
 

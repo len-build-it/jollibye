@@ -204,7 +204,7 @@ INSERT INTO plots (id, section_id, row_no, position_number, status) VALUES
 -- Sample Bookings
 INSERT INTO bookings (id, plot_id, buyer_name, contact_number, occupant_name, headstone_code, epitaph, total_centavos, status, created_at, bundle_id, is_bundle_lead) VALUES
     ('B-0021', 'HILL-R1-01', 'Roberto Santos', '09171110001', 'Lola Remedios Santos', 'MARBLE', 'Forever smiling', 22850000, 'OCCUPIED', '2026-11-11 09:00:00', NULL, FALSE),
-    ('B-0042', 'HILL-R2-07', 'Ana Dela Cruz', '09178880042', 'Juan Dela Cruz', 'MARBLE', 'Bida ang himlay, forever loved', 22850000, 'APPROVED', '2026-11-23 09:00:00', NULL, FALSE),
+    ('B-0042', 'HILL-R2-07', 'Ana Dela Cruz', '09178880042', 'Juan Dela Cruz', 'MARBLE', 'A service to die for, forever loved', 22850000, 'APPROVED', '2026-11-23 09:00:00', NULL, FALSE),
     ('B-0043', 'HILL-R3-02', 'Marco Pascual', '09189990043', 'To be determined', 'GRANITE', 'Planning ahead', 20780000, 'PENDING', '2026-11-24 10:00:00', NULL, FALSE);
 
 INSERT INTO booking_add_ons (booking_id, add_on_code, price_centavos) VALUES

@@ -1,12 +1,11 @@
 package jollibye.ui.common;
 
 /**
- * Single home for all Jollibye parody voice, slogans, disclaimers, and UI copy.
+ * Single home for all Jollibye parody voice, the tagline, disclaimers, and UI copy.
  * Services stay strictly plain facts; all cheerful fast-food cemetery puns live here.
  */
 public final class Copy {
     public static final String BRAND_NAME = "Jollibye";
-    public static final String SLOGAN = "Bida ang himlay.";
     public static final String TAGLINE = "A service to die for.";
     public static final String ATTRACT_CTA = "Dying to see you! Tap to start.";
     public static final String DISCLAIMER_FULL =
