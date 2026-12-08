@@ -1,8 +1,8 @@
 # Jollibye - CC 104 Final Project Documentation
 
 Created: 2026-11-25T11:02:30+08:00
-Updated: 2026-12-07T07:25:00+08:00
-Revision: 3
+Updated: 2026-12-08T21:40:00+08:00
+Revision: 4
 Status: Draft for Len to review; the Word and PDF files are built from this file with the college capstone template layout and 1.5 line spacing
 Writing standard: ASD-STE100 Simplified Technical English (short sentences, active voice, one topic for each sentence)
 
@@ -166,15 +166,15 @@ The live headstone preview draws the customer's epitaph on the photo of the sele
 
 ### 6.2 Screenshots
 
-We captured these screenshots from the real JavaFX screens at 1920 by 1080 pixels on 2026-12-06.
-A capture tool drove the real screens with the seed data and the in-memory store.
+We captured these screenshots from the real JavaFX screens at 1920 by 1080 pixels on 2026-12-08.
+A capture tool drove the real screens with the seed data in a temporary data folder, so the real records did not change.
 The data in the screenshots is fictional.
 
 #### Customer kiosk
 
 ![S01 Attract screen](../evidence/screenshots/S01-attract.png)
 
-**S01 Attract screen.** The kiosk shows this screen when nobody uses it. A photo of the memorial park fills the screen. A card in the center shows the logo with Bye-Bee, the tagline, and the "Dying to see you! Tap to start." button. A tap opens the home screen. The "Staff Login" link is in the bottom-right corner.
+**S01 Attract screen.** The kiosk shows this screen when nobody uses it. A photo of the memorial park fills the screen. A card in the center shows the logo with Bye-Bee, the tagline ribbon, and the "Dying to see you! Tap to start." button. A tap opens the home screen. The "Staff Login" link is in the bottom-right corner.
 
 ![S02 Home screen](../evidence/screenshots/S02-home.png)
 
@@ -186,7 +186,7 @@ The data in the screenshots is fictional.
 
 ![S04 Plot map](../evidence/screenshots/S04-plot-map.png)
 
-**S04 Plot map.** The map shows each row of plots in physical sequence. The color of each plot shows its status: Available, Reserved, or Occupied.
+**S04 Plot map.** The map shows each row of plots in physical sequence. The color of each plot shows its status: Available, Reserved, or Occupied. Here the customer selected plot R1-03. The panel on the right shows the selected plot and the Build Combo button.
 
 ![S05 Customize order](../evidence/screenshots/S05-customize.png)
 
@@ -236,7 +236,7 @@ The data in the screenshots is fictional.
 
 ![S16 Sort control](../evidence/screenshots/S16-sort-control.png)
 
-**S16 Sort control.** Here the staff sorted the bookings by Total Price, in descending sequence, with Insertion Sort. The line above the table shows the algorithm and the time that it used, in microseconds.
+**S16 Sort control.** Here the staff sorted the bookings by Total Price, in descending sequence, with Merge Sort. The line above the table shows the algorithm and the time that it used, in microseconds.
 
 ![S17 Staff booking form](../evidence/screenshots/S17-booking-form.png)
 
@@ -266,7 +266,7 @@ The data in the screenshots is fictional.
 
 ![S23 Error dialog](../evidence/screenshots/S23-error-dialog.png)
 
-**S23 Error dialog.** An incorrect password shows the "Login Failed" dialog. The dialog stays open until the user closes it.
+**S23 Error dialog.** When staff click Update and no booking is selected, the "No Selection" error dialog opens. The dialog stays open until the user closes it.
 
 ![S24 Confirmation dialog](../evidence/screenshots/S24-confirm-dialog.png)
 
@@ -278,7 +278,7 @@ The data in the screenshots is fictional.
 
 ![S26 Undo refused](../evidence/screenshots/S26-undo-refused.png)
 
-**S26 Undo refused.** If the record changed after the action, the system does not undo it. For this screenshot, the capture tool changed the contact number of booking B-0043 directly in memory after the approval. This is the same as a change outside the activity log.
+**S26 Undo refused.** If the record changed after the action, the system does not undo it. For this screenshot, the capture tool changed the occupant name of booking B-0043 directly in memory after the approval. This is the same as a change outside the activity log.
 
 ![S27 Empty state](../evidence/screenshots/S27-empty-state.png)
 
