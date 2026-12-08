@@ -1,13 +1,13 @@
 # Jollibye code walkthrough in IntelliJ
 
 Created: 2026-12-08T21:30:00+08:00
-Revision: 2
-Updated: 2026-12-08T21:35:00+08:00
+Revision: 3
+Updated: 2026-12-08T21:42:00+08:00
 Status: Draft for Len's review
 
 - When: after the pitch slides, before or after the live demo (Len decides)
 - Who: Len
-- Time: about 4 minutes 15 seconds for stops 0 to 10; the stops marked "extra" add about 1 minute
+- Time: about 1 minute for the architecture (Part A), then about 4 minutes 15 seconds for the code (stops 0 to 10); the stops marked "extra" add about 1 minute
 - Goal: show how the program flows underneath, and where each data structure and algorithm lives
 - Line numbers: taken from the code on 2026-12-08; if a file changes, use Ctrl+F on the quoted text instead
 
@@ -36,6 +36,47 @@ Launcher.main  ->  App.start  ->  TextFileDataStore.load  ->  CemeteryState
                                                                  |
                                                      TextFileDataStore.save
 ```
+
+## Part A: The architecture first, about 1 minute
+
+Show the big picture before any code, so the room knows where each class fits.
+Use the diagrams that already exist in `docs/deliverables/FLOWCHARTS.md`; do not draw new ones.
+
+**SETUP:** The diagrams are Mermaid. In IntelliJ, open Settings, then Languages & Frameworks, then Markdown, and turn on Mermaid under Markdown Extensions. Open `FLOWCHARTS.md` and switch to the Preview view. If the preview fails on the day, open the same diagrams on the flowchart page: https://claude.ai/artifact/2oUGnMZb3TLb4geJjYdEF7
+
+---
+
+### Stop A1: The layers
+
+**Who:** Len | **Time:** 0:30
+
+**FILE:** `docs/deliverables/FLOWCHARTS.md`, section 1, "Layered architecture"
+
+**POINT AT:** each box, from the UI down to the text files
+
+> **SAY:** Before the code, here is how Jollibye is built. It has layers. On top is the UI, the kiosk and staff screens in JavaFX. The screens never touch data directly; they call services, one service per job, like booking, approvals, waitlist, records, and undo. The services work on the domain, our plots, bookings, and money, and on our own search and sort algorithms. At the bottom, the persistence layer saves everything to text files.
+
+> **SAY:** The arrows only point one way, inward. So we can change a screen without breaking the data, and our check runner fails the build if a layer reaches where it shouldn't.
+
+---
+
+### Stop A2: The layers in the project tree
+
+**Who:** Len | **Time:** 0:20
+
+**OPEN:** the Project panel (Alt+1), then expand `src/main/java/jollibye`
+
+**POINT AT:** the folders, top to bottom
+
+> **SAY:** And here are the same layers as folders. `ui` has the screens. `booking`, `waitlist`, `records`, `activity`, `analytics`, and `auth` are the services. `domain` is the data model, `algorithms` has our searches and sorts, `store` holds all the data in memory, and `persistence` reads and writes the files. Launcher and App wire it all together, so that's where we start.
+
+**DO:** Close the Project panel again (Alt+1).
+
+**EXTRA (0:20):** In `FLOWCHARTS.md`, section 6, "Placing an order across the layers", shows one order going from the kiosk screen to the service, the state, and the files. Use it if you want a preview of Stop 4.
+
+---
+
+## Part B: The code, from main
 
 ---
 
