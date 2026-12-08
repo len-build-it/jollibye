@@ -58,8 +58,9 @@ The self-checks run with the **Checks** run configuration, or with `scripts\chec
 
 ## Data
 
-- Records are saved in plain text files in a `data` folder next to where the app runs.
-- On the first run there is no `data` folder, so the app starts with sample data and creates the folder when you save.
+- Records are saved in plain text files in a `data` folder next to `jollibye.jar` or `Jollibye.exe`, wherever the app is started from.
+- On the first run there is no `data` folder, so the app creates it with sample data.
+- If that folder cannot be written, for example under Program Files, the app uses a `Jollibye` folder in your user folder instead.
 - Delete the `data` folder to reset to the sample data.
 - The app also writes `backend\jollibye_data.sql`, an SQL copy of all records that matches `backend\schema.sql`.
   It is refreshed when the app starts and closes, and with the button on the staff dashboard.

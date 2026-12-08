@@ -15,6 +15,8 @@ import jollibye.analytics.AnalyticsService;
 import jollibye.auth.AuthService;
 import jollibye.booking.ApprovalService;
 import jollibye.booking.BookingService;
+import jollibye.persistence.AppHome;
+import jollibye.store.PersistenceException;
 import jollibye.persistence.SqlExporter;
 import jollibye.persistence.TextFileDataStore;
 import jollibye.records.RecordsService;
@@ -35,6 +37,7 @@ import jollibye.ui.staff.StaffSection;
 import jollibye.ui.staff.StaffShell;
 import jollibye.waitlist.WaitlistService;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
 
@@ -46,10 +49,20 @@ public class App extends Application {
     @Override
     public void start(Stage stage) {
         Clock clock = Clock.systemDefaultZone();
-        TextFileDataStore store = new TextFileDataStore(Path.of("data"));
-        SqlExporter sqlExporter = new SqlExporter(Path.of("backend", "jollibye_data.sql"));
+        Path home = AppHome.resolve(App.class);
+        Path dataDir = home.resolve("data");
+        boolean firstRun = !Files.isDirectory(dataDir);
+        TextFileDataStore store = new TextFileDataStore(dataDir);
+        SqlExporter sqlExporter = new SqlExporter(home.resolve("backend").resolve("jollibye_data.sql"));
         CemeteryState state = new CemeteryState();
         LoadReport loadReport = store.load(state);
+        if (firstRun) {
+            try {
+                store.save(state); // seed the data folder so it exists before the first exit
+            } catch (PersistenceException ex) {
+                System.err.println("[App] Could not create the data folder: " + ex.getMessage());
+            }
+        }
         sqlExporter.export(state);
 
         Services services = new Services(

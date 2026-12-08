@@ -16,6 +16,7 @@ public final class CheckRunner {
         checks.add(new FamilyBundleChecks());
         checks.add(new PersistenceChecks());
         checks.add(new SqlExporterChecks());
+        checks.add(new AppHomeChecks());
         checks.add(new BookingServiceChecks());
         checks.add(new ApprovalServiceChecks());
         checks.add(new RecordsServiceChecks());
